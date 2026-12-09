@@ -46,6 +46,7 @@ import org.telegram.divo.components.navigation.PopupMenuItem
 import org.telegram.divo.components.inputs.RoundedGlassButton
 import org.telegram.divo.components.inputs.RoundedGlassContainer
 import org.telegram.divo.screen.profile.ProfileViewState
+import org.telegram.divo.common.featureflags.DivoFeatureFlags
 import org.telegram.divo.style.AppTheme
 import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
@@ -128,15 +129,20 @@ fun ToolBarContent(
     val buttonIconColor = lerp(Color.White, Color.Black, transitionProgress)
     val buttonBorderColor = lerp(AppTheme.colors.onBackground.copy(alpha = 0.1f), Color.Transparent, transitionProgress)
 
-    val options = listOf(
-        PopupMenuItem(R.string.FindSimilarProfiles, onFindSimilarProfiles, R.drawable.ic_divo_face_rec),
-        PopupMenuItem(R.string.ReportThisProfile, onReportProfile, R.drawable.ic_divo_report),
-        if (uiState.isBlocked) {
-            PopupMenuItem(R.string.DivoUnblockUser, onUnblockProfile, R.drawable.ic_divo_block)
-        } else {
-            PopupMenuItem(R.string.BlockProfile, onBlockProfile, R.drawable.ic_divo_block)
+    val options = buildList {
+        // «Найти похожие» — Face Recognition, выключенный фича-флагом из админки.
+        if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION)) {
+            add(PopupMenuItem(R.string.FindSimilarProfiles, onFindSimilarProfiles, R.drawable.ic_divo_face_rec))
         }
-    )
+        add(PopupMenuItem(R.string.ReportThisProfile, onReportProfile, R.drawable.ic_divo_report))
+        add(
+            if (uiState.isBlocked) {
+                PopupMenuItem(R.string.DivoUnblockUser, onUnblockProfile, R.drawable.ic_divo_block)
+            } else {
+                PopupMenuItem(R.string.BlockProfile, onBlockProfile, R.drawable.ic_divo_block)
+            }
+        )
+    }
 
     val editOptions = remember(uiState.userId, uiState.hasWorkHistory) {
         buildList {

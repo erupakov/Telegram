@@ -301,6 +301,7 @@ public class ApplicationLoader extends Application {
         }
 
         org.telegram.divo.analytics.DivoAnalytics.INSTANCE.init(); //DIVO
+        org.telegram.divo.common.featureflags.DivoFeatureFlags.INSTANCE.refresh(); //DIVO: флаги из админки (fail-closed)
 
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("app start time = " + (startTime = SystemClock.elapsedRealtime()));

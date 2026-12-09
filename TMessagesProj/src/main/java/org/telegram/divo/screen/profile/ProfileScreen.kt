@@ -58,6 +58,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.telegram.divo.analytics.AnalyticsEvent
 import org.telegram.divo.analytics.DivoAnalytics
+import org.telegram.divo.common.featureflags.DivoFeatureFlags
 import org.telegram.divo.common.controllers.AppSnackbarHost
 import org.telegram.divo.common.controllers.AppSnackbarHostState
 import org.telegram.divo.common.controllers.SnackbarEvent.Error
@@ -159,7 +160,9 @@ fun ProfileScreen(
                     is ProfileEffect.NavigateToEvent -> onEventClicked(effect.eventId)
                     is ProfileEffect.NavigateToApplyConfirmation -> onNavigateToApplyConfirmation(effect.eventId)
                     is ProfileEffect.ShowWithdrawConfirmation -> { withdrawEventId = effect.eventId }
-                    is ProfileEffect.NavigateToFindSimilarProfiles -> onFindSimilarProfiles(effect.photoUrl, effect.profileId)
+                    is ProfileEffect.NavigateToFindSimilarProfiles -> if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION)) {
+                        onFindSimilarProfiles(effect.photoUrl, effect.profileId)
+                    }
                     is ProfileEffect.NavigateToEditLinks -> onEditLinksClicked()
                     ProfileEffect.ShowAppearances -> onNavigateToAppearances(viewModel.state.value.physicalParams)
                     ProfileEffect.NavigateToCreateEvent -> onEventCreateClicked()
