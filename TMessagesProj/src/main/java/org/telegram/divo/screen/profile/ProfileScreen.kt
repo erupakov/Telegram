@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -125,6 +126,18 @@ fun ProfileScreen(
 
     LaunchedEffect(uiState.isLoading) {
         if (!uiState.isLoading) isRefreshing = false
+    }
+
+    // Удалённое организатором событие должно исчезнуть из активных у смотрящих:
+    // тихо обновляем блок событий при возврате на экран (первый resume пропускаем).
+    var isFirstEventsResume by remember { mutableStateOf(true) }
+    LifecycleResumeEffect(Unit) {
+        if (isFirstEventsResume) {
+            isFirstEventsResume = false
+        } else {
+            viewModel.refreshEventsSilently()
+        }
+        onPauseOrDispose { }
     }
 
     LaunchedEffect(Unit) {
