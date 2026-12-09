@@ -55,9 +55,6 @@ interface EventService {
     @POST("event/{id}/close-applications")
     suspend fun closeApplications(@Path("id") id: Int): EventDetailsResponse
 
-    @POST("event/{id}/cancel")
-    suspend fun cancelEvent(@Path("id") id: Int): EmptyResponse
-
     @POST("event/{id}/set-favourite")
     suspend fun setFavourite(@Path("id") id: Int): EmptyResponse
 

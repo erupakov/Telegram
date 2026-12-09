@@ -65,7 +65,6 @@ import org.telegram.divo.components.navigation.TransparentToolBarContent
 import org.telegram.divo.screen.event_details.components.AboutCard
 import org.telegram.divo.screen.event_details.components.AddressCard
 import org.telegram.divo.screen.event_details.components.displayText
-import org.telegram.divo.screen.event_details.components.CancelEventConfirmationDialog
 import org.telegram.divo.screen.event_details.components.CapacityCard
 import org.telegram.divo.screen.event_details.components.CloseApplicationsConfirmationDialog
 import org.telegram.divo.screen.event_details.components.DeleteEventConfirmationDialog
@@ -228,7 +227,6 @@ private fun EventDetailsContent(
 
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showCloseAppsDialog by remember { mutableStateOf(false) }
-    var showCancelDialog by remember { mutableStateOf(false) }
 
     if (showDeleteDialog) {
         DeleteEventConfirmationDialog(
@@ -248,17 +246,6 @@ private fun EventDetailsContent(
             onConfirm = {
                 showCloseAppsDialog = false
                 onIntent(EventDetailsIntent.OnCloseApplicationsConfirmed)
-            }
-        )
-    }
-
-    if (showCancelDialog) {
-        CancelEventConfirmationDialog(
-            eventName = uiState.eventDetails?.title.orEmpty(),
-            onDismissRequest = { showCancelDialog = false },
-            onConfirm = {
-                showCancelDialog = false
-                onIntent(EventDetailsIntent.OnCancelEventConfirmed)
             }
         )
     }
@@ -362,7 +349,6 @@ private fun EventDetailsContent(
         if (!isClosed) {
             options.add(PopupMenuItem(R.string.CloseApplicationsEvent, { showCloseAppsDialog = true; showMenu = false }, R.drawable.ic_divo_close_20))
         }
-        options.add(PopupMenuItem(R.string.CancelEvent, { showCancelDialog = true; showMenu = false }, R.drawable.ic_divo_report))
         options.add(PopupMenuItem(R.string.DeleteEvent, { showDeleteDialog = true; showMenu = false }, R.drawable.ic_divo_cart))
 
         DivoPopupMenu(

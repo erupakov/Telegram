@@ -31,7 +31,6 @@ sealed class EventDetailsIntent : ViewIntent {
     data object OnBackClicked : EventDetailsIntent()
     data object OnEditEventClick : EventDetailsIntent()
     data object OnCloseApplicationsConfirmed : EventDetailsIntent()
-    data object OnCancelEventConfirmed : EventDetailsIntent()
     data object OnDeleteEventConfirmed : EventDetailsIntent()
     data object OnParamsClick : EventDetailsIntent()
     data object OnLikeClicked : EventDetailsIntent()
