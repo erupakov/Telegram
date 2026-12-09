@@ -288,9 +288,6 @@
     <string name="CloseApplicationsEvent">Close applications</string>
     <string name="CloseApplicationsTitle">Close applications?</string>
     <string name="CloseApplicationsDescription">Are you sure you want to close applications for \"%s\"?</string>
-    <string name="CancelEvent">Cancel event</string>
-    <string name="CancelEventTitle">Cancel event?</string>
-    <string name="CancelEventDescription">Are you sure you want to cancel \"%s\"? All applications will be withdrawn.</string>
     <string name="EventStatusApplicationsClosed">Applications closed</string>
     <string name="EventStatusApplicationsClosedDate">Applications closed %1$s</string>
     <string name="DeleteEvent">Delete</string>
@@ -323,7 +320,7 @@
 
     <!--models screen-->
     <string name="Models">Models</string>
-    <string name="NewTalents">New talents</string>
+    <string name="NewTalents">Talents</string>
     <string name="Agencies">Agencies</string>
 
     <string name="DivoAgencyModelRepresentedBy">This model is currently

@@ -291,9 +291,6 @@
     <string name="CloseApplicationsEvent">Закрыть подачу заявок</string>
     <string name="CloseApplicationsTitle">Закрыть подачу заявок?</string>
     <string name="CloseApplicationsDescription">Вы уверены, что хотите закрыть подачу заявок на \"%s\"? Никто больше не сможет подать заявку.</string>
-    <string name="CancelEvent">Отменить мероприятие</string>
-    <string name="CancelEventTitle">Отменить мероприятие?</string>
-    <string name="CancelEventDescription">Вы уверены, что хотите отменить \"%s\"? Все заявки будут отозваны.</string>
     <string name="DeleteEvent">Удалить</string>
     <string name="DeleteEventTitle">Удалить \"%s\"?</string>
     <string name="DeleteEventDescription">Это действие нельзя отменить. Все заявки будут аннулированы.</string>
@@ -327,7 +324,7 @@
 
     <!--models screen-->
     <string name="Models">Модели</string>
-    <string name="NewTalents">Новые лица</string>
+    <string name="NewTalents">Таланты</string>
     <string name="Agencies">Агентства</string>
 
     <string name="DivoAgencyModelRepresentedBy">В данный момент модель

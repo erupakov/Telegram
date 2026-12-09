@@ -294,9 +294,6 @@ um modelo</string>
     <string name="CloseApplicationsEvent">Encerrar inscrições</string>
     <string name="CloseApplicationsTitle">Encerrar inscrições?</string>
     <string name="CloseApplicationsDescription">Tem certeza de que deseja encerrar as inscrições para \"%s\"? Ninguém mais poderá se inscrever.</string>
-    <string name="CancelEvent">Cancelar evento</string>
-    <string name="CancelEventTitle">Cancelar evento?</string>
-    <string name="CancelEventDescription">Tem certeza de que deseja cancelar \"%s\"? Todas as inscrições serão retiradas.</string>
     <string name="DeleteEvent">Excluir</string>
     <string name="DeleteEventTitle">Excluir \"%s\"?</string>
     <string name="DeleteEventDescription">Esta ação não pode ser desfeita. Todas as inscrições serão canceladas.</string>
@@ -328,7 +325,7 @@ um novo</string>
 
     <!--models screen-->
     <string name="Models">Modelos</string>
-    <string name="NewTalents">Novos talentos</string>
+    <string name="NewTalents">Talentos</string>
     <string name="Agencies">Agências</string>
 
     <string name="DivoAgencyModelRepresentedBy">Este modelo é atualmente

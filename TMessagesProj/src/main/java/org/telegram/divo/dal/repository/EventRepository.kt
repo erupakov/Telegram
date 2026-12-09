@@ -92,13 +92,6 @@ class EventRepository(
         if (it is DivoResult.Success) _eventsUpdatedFlow.emit(Unit)
     }
 
-    suspend fun cancelEvent(id: Int): DivoResult<Unit> = resultOf {
-        service.cancelEvent(id)
-        Unit
-    }.also {
-        if (it is DivoResult.Success) _eventsUpdatedFlow.emit(Unit)
-    }
-
     suspend fun setFavourite(id: Int): DivoResult<Unit> = resultOf {
         service.setFavourite(id)
         Unit
