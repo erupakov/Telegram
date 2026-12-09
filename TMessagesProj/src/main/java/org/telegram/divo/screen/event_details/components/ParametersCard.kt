@@ -67,26 +67,17 @@ fun ParametersCard(
                             value = TargetGender.labelFor(param.targetGender) ?: param.targetGender
                         )
                     }
-                    ParameterItem(
-                        label = stringResource(ParametersType.WEIGHT.labelRes()),
-                        value = MeasuringUnits.formatStoredRange(
-                            ParametersType.WEIGHT,
-                            param.weightFrom,
-                            param.weightTo,
-                            param.measuringSystem,
-                        )
-                    )
-                }
-                Spacer(Modifier.width(10.dp))
-                Column(
-                    modifier = Modifier.weight(1f)
-                ) {
                     if (param.ageFrom != null && param.ageTo != null) {
                         ParameterItem(
                             label = stringResource(R.string.LabelAge),
                             value = stringResource(R.string.AgeRange, param.ageFrom, param.ageTo)
                         )
                     }
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
                     ParameterItem(
                         label = stringResource(ParametersType.WAIST.labelRes()),
                         value = MeasuringUnits.formatStoredRange(

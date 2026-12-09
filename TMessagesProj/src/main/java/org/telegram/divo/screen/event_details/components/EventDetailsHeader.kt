@@ -48,6 +48,7 @@ import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import org.telegram.divo.components.media.DivoAsyncImage
 import org.telegram.divo.common.compose.clickableWithoutRipple
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.common.utils.toEventDisplayDate
 import org.telegram.divo.common.utils.toShortString
 import org.telegram.divo.components.inputs.DivoChip
@@ -344,7 +345,7 @@ private fun formatEventSubtitle(event: EventDetails): String {
 
     if (!event.cost.isNullOrEmpty() && (event.cost.toDoubleOrNull() ?: 0.0) > 0.0) {
         val formattedCost = event.cost.toDoubleOrNull()?.toInt()?.toString() ?: event.cost
-        subtitle += " · $$formattedCost"
+        subtitle += " · ${DivoCurrencies.symbolOf(event.currency)} $formattedCost"
     }
 
     return subtitle

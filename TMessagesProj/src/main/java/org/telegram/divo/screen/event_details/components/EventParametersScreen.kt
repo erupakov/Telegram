@@ -103,15 +103,6 @@ fun EventParametersScreen(
                     )
                 }
                 ParameterItem(
-                    label = stringResource(ParametersType.WEIGHT.labelRes()),
-                    value = MeasuringUnits.formatStoredRange(
-                        ParametersType.WEIGHT,
-                        params?.weightFrom,
-                        params?.weightTo,
-                        params?.measuringSystem,
-                    )
-                )
-                ParameterItem(
                     label = stringResource(ParametersType.HEIGHT.labelRes()),
                     value = MeasuringUnits.formatStoredRange(
                         ParametersType.HEIGHT,

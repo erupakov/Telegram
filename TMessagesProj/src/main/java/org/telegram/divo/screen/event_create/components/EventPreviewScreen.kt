@@ -62,6 +62,7 @@ import org.telegram.divo.common.controllers.AppSnackbarHost
 import org.telegram.divo.common.controllers.AppSnackbarHostState
 import org.telegram.divo.components.media.DivoAsyncImage
 import org.telegram.divo.common.controllers.SnackbarEvent
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.common.utils.toMonthDayFormat
 import org.telegram.divo.common.utils.toShortString
 import org.telegram.divo.components.inputs.DivoChip
@@ -301,7 +302,7 @@ private fun State.toEventModelAttributes(): EventModelAttributes {
 
     val (ageFrom, ageTo) = parseRange(ParametersType.AGE)
     val (heightFrom, heightTo) = parseRange(ParametersType.HEIGHT)
-    val (weightFrom, weightTo) = parseRange(ParametersType.WEIGHT)
+    // Вес убран из параметров события — в превью его не показываем.
     val (breastFrom, breastTo) = parseRange(ParametersType.BREAST_SIZE)
     val (waistFrom, waistTo) = parseRange(ParametersType.WAIST)
     val (hipsFrom, hipsTo) = parseRange(ParametersType.HIPS)
@@ -315,8 +316,8 @@ private fun State.toEventModelAttributes(): EventModelAttributes {
             ?: listOf("male", "female"),
         heightFrom = heightFrom,
         heightTo = heightTo,
-        weightFrom = weightFrom,
-        weightTo = weightTo,
+        weightFrom = null,
+        weightTo = null,
         breastSizeFrom = breastFrom,
         breastSizeTo = breastTo,
         waistFrom = waistFrom,
@@ -411,7 +412,9 @@ private fun PreviewHeader(
                 if (state.isPaid) {
                     DivoChip(
                         modifier = Modifier.height(27.dp),
-                        text = state.selectedPaymentType?.title ?: stringResource(R.string.EventPaid),
+                        // Берём словарный title «Paid», а не selectedPaymentType:
+                        // он по умолчанию Free и в превью давал «Бесплатно» при включённой оплате.
+                        text = state.paymentTypes.find { it.id == 1 }?.title ?: stringResource(R.string.EventPaid),
                         resId = R.drawable.ic_divo_paid,
                         background = Color.White.copy(alpha = 0.3f),
                         textColor = Color.White,
@@ -443,7 +446,7 @@ private fun PreviewHeader(
                 }
                 if (state.isPaid && state.eventRate.isNotBlank()) {
                     if (isNotEmpty()) append(" · ")
-                    append("$ ${state.eventRate}")
+                    append("${DivoCurrencies.symbolOf(state.currency)} ${state.eventRate}")
                 }
             }
             if (dateLabel.isNotBlank()) {

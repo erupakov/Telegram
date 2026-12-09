@@ -271,9 +271,16 @@
     <string name="EventNotRequired">Не требуется</string>
     <string name="EventApplicationDeadlineDate">Дата окончания приема заявок *</string>
     <string name="EventApplicationDeadlineTime">Время окончания приема заявок *</string>
-    <string name="EventPaid">Оплачивается</string>
+    <string name="EventPaid">Оплата за работу</string>
     <string name="EventRate">Ставка</string>
     <string name="EventRatePlaceholder">100</string>
+    <string name="EventCurrency">Валюта</string>
+    <string name="EventCurrencyUsd">Доллар</string>
+    <string name="EventCurrencyEur">Евро</string>
+    <string name="EventCurrencyJpy">Йена</string>
+    <string name="EventCurrencyGbp">Фунт</string>
+    <string name="EventCurrencyMxn">Песо</string>
+    <string name="EventCurrencyBrl">Реал</string>
     <string name="EventPublicEvent">Публичное мероприятие</string>
     <string name="EventVisibleToAllUsers">Видно всем пользователям</string>
     <string name="EventPhotoGallery">Фотогалерея мероприятий</string>

@@ -274,9 +274,16 @@ um modelo</string>
     <string name="EventNotRequired">Não obrigatório</string>
     <string name="EventApplicationDeadlineDate">Data limite de inscrição*</string>
     <string name="EventApplicationDeadlineTime">Horário limite de inscrição*</string>
-    <string name="EventPaid">Remunerado</string>
+    <string name="EventPaid">Pagamento pelo trabalho</string>
     <string name="EventRate">Valor</string>
     <string name="EventRatePlaceholder">100</string>
+    <string name="EventCurrency">Moeda</string>
+    <string name="EventCurrencyUsd">Dólar</string>
+    <string name="EventCurrencyEur">Euro</string>
+    <string name="EventCurrencyJpy">Iene</string>
+    <string name="EventCurrencyGbp">Libra</string>
+    <string name="EventCurrencyMxn">Peso</string>
+    <string name="EventCurrencyBrl">Real</string>
     <string name="EventPublicEvent">Evento público</string>
     <string name="EventVisibleToAllUsers">Visível para todos os usuários</string>
     <string name="EventPhotoGallery">Galeria de fotos do evento</string>

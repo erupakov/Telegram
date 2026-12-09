@@ -4,6 +4,7 @@ import android.net.Uri
 import org.telegram.divo.common.arch.ViewEffect
 import org.telegram.divo.common.arch.ViewIntent
 import org.telegram.divo.common.arch.ViewState
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.components.items.ParametersType
 import org.telegram.divo.components.items.ProfileParameter
 import org.telegram.divo.entity.AppearanceItem
@@ -56,6 +57,8 @@ data class State(
     val deadlineTime: String = "",
     val isPaid: Boolean = false,
     val eventRate: String = "",
+    /** Валюта ставки: код ISO 4217 (USD/EUR/JPY/GBP/MXN/BRL). */
+    val currency: String = DivoCurrencies.DEFAULT_CODE,
     val paymentTypes: List<PaymentTypeDto> = emptyList(),
     val paymentFrequencies: List<PaymentFrequencyDto> = emptyList(),
     val selectedPaymentType: PaymentTypeDto? = null,
@@ -91,7 +94,6 @@ data class State(
         listOf(
             ProfileParameter(ParametersType.AGE, ""),
             ProfileParameter(ParametersType.HEIGHT, ""),
-            ProfileParameter(ParametersType.WEIGHT, ""),
             ProfileParameter(ParametersType.WAIST, ""),
             ProfileParameter(ParametersType.HIPS, ""),
             ProfileParameter(ParametersType.SHOE_SIZE, ""),
@@ -134,6 +136,7 @@ sealed interface Intent : ViewIntent {
     data class OnDeadlineTimeChanged(val value: String) : Intent
     data class OnIsPaidToggled(val value: Boolean) : Intent
     data class OnEventRateChanged(val value: String) : Intent
+    data class OnCurrencySelected(val currency: String) : Intent
     data class OnPaymentTypeSelected(val paymentType: PaymentTypeDto) : Intent
     data class OnPaymentFrequencySelected(val paymentFrequency: PaymentFrequencyDto) : Intent
     data class OnIsPublicToggled(val value: Boolean) : Intent

@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.rememberAsyncImagePainter
 import org.telegram.divo.common.compose.clickableWithoutRipple
 import org.telegram.divo.common.controllers.rememberMultipleGalleryLauncher
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.components.inputs.DivoTextField
 import org.telegram.divo.components.media.LottieProgressIndicator
 import org.telegram.divo.screen.event_create.Intent
@@ -119,7 +120,6 @@ fun ThirdPage(
                     placeholder = stringResource(R.string.EventRatePlaceholder),
                     backgroundColor = AppTheme.colors.onBackground,
                     cornerRadius = 41.dp,
-                    trailingIcon = R.drawable.ic_divo_paid,
                     placeholderColor = AppTheme.colors.textPrimary.copy(0.4f),
                     textStyle = AppTheme.typography.bodyLarge.copy(
                         color = AppTheme.colors.textPrimary
@@ -128,13 +128,21 @@ fun ThirdPage(
                     horizontalContentPadding = 16.dp
                 )
 
-                PaymentFrequencyDropdown(
-                    modifier = Modifier.weight(1f),
-                    frequencies = state.paymentFrequencies,
-                    selected = state.selectedPaymentFrequency,
-                    onSelected = { onIntent(Intent.OnPaymentFrequencySelected(it)) }
+                CurrencyDropdown(
+                    modifier = Modifier.width(96.dp),
+                    currency = state.currency,
+                    onSelected = { onIntent(Intent.OnCurrencySelected(it)) }
                 )
             }
+
+            Spacer(Modifier.height(10.dp))
+
+            PaymentFrequencyDropdown(
+                modifier = Modifier.fillMaxWidth(),
+                frequencies = state.paymentFrequencies,
+                selected = state.selectedPaymentFrequency,
+                onSelected = { onIntent(Intent.OnPaymentFrequencySelected(it)) }
+            )
         }
 
         Spacer(Modifier.height(16.dp))
@@ -309,6 +317,74 @@ private fun GalleryButton(
                 fontSize = 16.sp,
                 color = AppTheme.colors.onBackground
             )
+        }
+    }
+}
+
+@Composable
+private fun CurrencyDropdown(
+    modifier: Modifier = Modifier,
+    currency: String,
+    onSelected: (String) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val selected = DivoCurrencies.byCode(currency)
+
+    Box(modifier = modifier) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(46.dp)
+                .clickableWithoutRipple { expanded = true }
+                .clip(RoundedCornerShape(46.dp))
+                .background(AppTheme.colors.onBackground)
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                modifier = Modifier.padding(top = 1.dp),
+                text = selected.symbol,
+                style = AppTheme.typography.bodyLarge,
+                color = AppTheme.colors.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Icon(
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = stringResource(R.string.EventCurrency),
+                tint = AppTheme.colors.textPrimary
+            )
+        }
+
+        DropdownMenu(
+            modifier = Modifier
+                .width(180.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(AppTheme.colors.onBackground),
+            containerColor = Color.Transparent,
+            shadowElevation = 0.dp,
+            tonalElevation = 0.dp,
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            DivoCurrencies.all.forEach { option ->
+                DropdownMenuItem(
+                    modifier = Modifier.background(Color.Transparent),
+                    text = {
+                        Text(
+                            text = stringResource(option.titleRes),
+                            style = AppTheme.typography.bodyLarge,
+                            color = if (option.code == selected.code) AppTheme.colors.accentOrange
+                                    else AppTheme.colors.textPrimary
+                        )
+                    },
+                    onClick = {
+                        onSelected(option.code)
+                        expanded = false
+                    }
+                )
+            }
         }
     }
 }
