@@ -127,7 +127,7 @@
     <string name="LabelShoeSize">Shoe size (EU)</string>
     <string name="LabelShoeSizeUS">Shoe size (US)</string>
     <string name="LabelBreastSize">Breast Size</string>
-    <string name="LabelBreastSizeImperial">Breast size (in)</string>
+    <string name="LabelBreastSizeImperial">Bust (in)</string>
     <string name="LabelHairColor">Hair Color</string>
     <string name="LabelHairLength">Hair Length</string>
     <string name="LabelEyeColor">Eye Color</string>
@@ -136,7 +136,7 @@
     <string name="ChooseHairColor">Hair color</string>
     <string name="ChooseEyeColor">Eye color</string>
     <string name="ChooseSkinColor">Skin color</string>
-    <string name="ChooseBreastSize">Breast size</string>
+    <string name="ChooseBreastSize">Bust</string>
     <string name="ChoosePrefix">Choose your</string>
     <string name="Female">Female</string>
     <string name="NoBiographyAvailable">No biography yet</string>

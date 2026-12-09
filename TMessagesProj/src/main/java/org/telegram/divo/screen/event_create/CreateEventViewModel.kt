@@ -251,10 +251,10 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             blockParams = listOf(
                 ProfileParameter(ParametersType.AGE, rangeToStr(ParametersType.AGE, attrs?.ageFrom, attrs?.ageTo)),
                 ProfileParameter(ParametersType.HEIGHT, rangeToStr(ParametersType.HEIGHT, attrs?.heightFrom, attrs?.heightTo)),
+                ProfileParameter(ParametersType.BREAST_SIZE, rangeToStr(ParametersType.BREAST_SIZE, attrs?.breastSizeFrom, attrs?.breastSizeTo)),
                 ProfileParameter(ParametersType.WAIST, rangeToStr(ParametersType.WAIST, attrs?.waistFrom, attrs?.waistTo)),
                 ProfileParameter(ParametersType.HIPS, rangeToStr(ParametersType.HIPS, attrs?.hipsFrom, attrs?.hipsTo)),
                 ProfileParameter(ParametersType.SHOE_SIZE, rangeToStr(ParametersType.SHOE_SIZE, attrs?.shoesSizeFrom, attrs?.shoesSizeTo)),
-                ProfileParameter(ParametersType.BREAST_SIZE, rangeToStr(ParametersType.BREAST_SIZE, attrs?.breastSizeFrom, attrs?.breastSizeTo))
             ),
             galleryUris = gallery,
             existingGalleryFiles = sortedFiles,

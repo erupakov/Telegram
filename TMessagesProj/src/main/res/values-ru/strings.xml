@@ -119,7 +119,7 @@
     <string name="LabelShoeSize">Размер обуви (EU)</string>
     <string name="LabelShoeSizeUS">Размер обуви (US)</string>
     <string name="LabelBreastSize">Размер груди</string>
-    <string name="LabelBreastSizeImperial">Размер груди (дюйм)</string>
+    <string name="LabelBreastSizeImperial">Обхват груди (дюйм)</string>
     <string name="LabelHairColor">Цвет волос</string>
     <string name="LabelHairLength">Длина волос</string>
     <string name="LabelEyeColor">Цвет глаз</string>
@@ -128,7 +128,7 @@
     <string name="ChooseHairColor">Цвет волос</string>
     <string name="ChooseEyeColor">Цвет глаз</string>
     <string name="ChooseSkinColor">Цвет кожи</string>
-    <string name="ChooseBreastSize">Размер груди</string>
+    <string name="ChooseBreastSize">Обхват груди</string>
     <string name="ChoosePrefix">Выберите</string>
     <string name="Female">Женский</string>
     <string name="NoBiographyAvailable">Биография пока не добавлена</string>

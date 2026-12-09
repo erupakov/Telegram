@@ -126,7 +126,7 @@ ningún perfil.</string>
     <string name="LabelShoeSize">Talla de calzado (EU)</string>
     <string name="LabelShoeSizeUS">Talla de calzado (US)</string>
     <string name="LabelBreastSize">Talla de pecho</string>
-    <string name="LabelBreastSizeImperial">Talla de pecho (in)</string>
+    <string name="LabelBreastSizeImperial">Busto (in)</string>
     <string name="LabelHairColor">Color de pelo</string>
     <string name="LabelHairLength">Longitud del pelo</string>
     <string name="LabelEyeColor">Color de ojos</string>
@@ -135,7 +135,7 @@ ningún perfil.</string>
     <string name="ChooseHairColor">Elige el color de pelo</string>
     <string name="ChooseEyeColor">Elige el color de ojos</string>
     <string name="ChooseSkinColor">Elige el color de piel</string>
-    <string name="ChooseBreastSize">Elige la talla de pecho</string>
+    <string name="ChooseBreastSize">Busto</string>
     <string name="ChoosePrefix">Elige tu</string>
     <string name="Female">Femenino</string>
     <string name="NoBiographyAvailable">Aún no hay biografía</string>

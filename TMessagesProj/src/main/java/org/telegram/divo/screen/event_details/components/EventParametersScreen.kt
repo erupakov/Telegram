@@ -112,14 +112,6 @@ fun EventParametersScreen(
                     )
                 )
                 ParameterItem(
-                    label = stringResource(R.string.LabelHairLength),
-                    value = params?.hairLengths?.joinToString(", ").orEmpty()
-                )
-                ParameterItem(
-                    label = stringResource(R.string.LabelEyeColor),
-                    value = params?.eyeColors?.joinToString(", ").orEmpty()
-                )
-                ParameterItem(
                     label = stringResource(ParametersType.BREAST_SIZE.labelRes()),
                     value = MeasuringUnits.formatStoredRange(
                         ParametersType.BREAST_SIZE,
@@ -127,6 +119,14 @@ fun EventParametersScreen(
                         params?.breastSizeTo,
                         params?.measuringSystem,
                     )
+                )
+                ParameterItem(
+                    label = stringResource(R.string.LabelHairLength),
+                    value = params?.hairLengths?.joinToString(", ").orEmpty()
+                )
+                ParameterItem(
+                    label = stringResource(R.string.LabelEyeColor),
+                    value = params?.eyeColors?.joinToString(", ").orEmpty()
                 )
                 ParameterItem(
                     label = stringResource(ParametersType.WAIST.labelRes()),

@@ -126,7 +126,7 @@ visualizado ainda.</string>
     <string name="LabelShoeSize">Tamanho do calçado (EU)</string>
     <string name="LabelShoeSizeUS">Tamanho do calçado (US)</string>
     <string name="LabelBreastSize">Tamanho do busto</string>
-    <string name="LabelBreastSizeImperial">Tamanho do busto (in)</string>
+    <string name="LabelBreastSizeImperial">Busto (in)</string>
     <string name="LabelHairColor">Cor do cabelo</string>
     <string name="LabelHairLength">Comprimento do cabelo</string>
     <string name="LabelEyeColor">Cor dos olhos</string>
@@ -135,7 +135,7 @@ visualizado ainda.</string>
     <string name="ChooseHairColor">Escolha a cor do cabelo</string>
     <string name="ChooseEyeColor">Escolha a cor dos olhos</string>
     <string name="ChooseSkinColor">Escolha a cor da pele</string>
-    <string name="ChooseBreastSize">Escolha o tamanho do busto</string>
+    <string name="ChooseBreastSize">Busto</string>
     <string name="ChoosePrefix">Escolha seu</string>
     <string name="Female">Feminino</string>
     <string name="NoBiographyAvailable">Nenhuma biografia ainda</string>

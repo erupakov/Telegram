@@ -126,7 +126,7 @@
     <string name="LabelShoeSize">鞋码 (EU)</string>
     <string name="LabelShoeSizeUS">鞋码 (US)</string>
     <string name="LabelBreastSize">罩杯尺寸</string>
-    <string name="LabelBreastSizeImperial">罩杯尺寸 (英寸)</string>
+    <string name="LabelBreastSizeImperial">胸围（英寸）</string>
     <string name="LabelHairColor">发色</string>
     <string name="LabelHairLength">发长</string>
     <string name="LabelEyeColor">瞳色</string>
@@ -135,7 +135,7 @@
     <string name="ChooseHairColor">选择发色</string>
     <string name="ChooseEyeColor">选择瞳色</string>
     <string name="ChooseSkinColor">选择肤色</string>
-    <string name="ChooseBreastSize">选择罩杯尺寸</string>
+    <string name="ChooseBreastSize">胸围</string>
     <string name="ChoosePrefix">选择您的</string>
     <string name="Female">女性</string>
     <string name="NoBiographyAvailable">暂无简介</string>

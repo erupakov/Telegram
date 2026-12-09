@@ -125,7 +125,7 @@ passer le profil.</string>
     <string name="LabelShoeSize">Pointure (UE)</string>
     <string name="LabelShoeSizeUS">Pointure (États-Unis)</string>
     <string name="LabelBreastSize">tour de poitrine</string>
-    <string name="LabelBreastSizeImperial">Visite de la Poitrine (po)</string>
+    <string name="LabelBreastSizeImperial">Tour de poitrine (po)</string>
     <string name="LabelHairColor">Couleur des cheveux</string>
     <string name="LabelHairLength">longueur des cheveux</string>
     <string name="LabelEyeColor">couleur des yeux</string>
@@ -134,7 +134,7 @@ passer le profil.</string>
     <string name="ChooseHairColor">Choisissez la couleur des cheveux</string>
     <string name="ChooseEyeColor">Choisissez la couleur des yeux</string>
     <string name="ChooseSkinColor">Choisissez la couleur de la peau</string>
-    <string name="ChooseBreastSize">Choisissez la taille de poitrine</string>
+    <string name="ChooseBreastSize">Tour de poitrine</string>
     <string name="ChoosePrefix">Choisissez votre</string>
     <string name="Female">Femelle</string>
     <string name="NoBiographyAvailable">Pas encore de biographie</string>

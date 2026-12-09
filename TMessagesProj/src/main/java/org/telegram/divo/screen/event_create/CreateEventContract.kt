@@ -94,10 +94,10 @@ data class State(
         listOf(
             ProfileParameter(ParametersType.AGE, ""),
             ProfileParameter(ParametersType.HEIGHT, ""),
+            ProfileParameter(ParametersType.BREAST_SIZE, ""),
             ProfileParameter(ParametersType.WAIST, ""),
             ProfileParameter(ParametersType.HIPS, ""),
             ProfileParameter(ParametersType.SHOE_SIZE, ""),
-            ProfileParameter(ParametersType.BREAST_SIZE, ""),
         )
 }
 
