@@ -1,6 +1,7 @@
 package org.telegram.divo.screen.models
 
 import org.telegram.divo.common.compose.popBackStackOrElse
+import org.telegram.divo.common.featureflags.DivoFeatureFlags
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import android.net.Uri
@@ -158,9 +159,17 @@ fun ModelsNavGraph(
             route = ModelsRoute.Search.route,
         ) {
             SearchScreen(
-                onPhotoSelected = { nav.navigate(ModelsRoute.FaceSearch.createRoute(it)) },
+                onPhotoSelected = {
+                    if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION)) {
+                        nav.navigate(ModelsRoute.FaceSearch.createRoute(it))
+                    }
+                },
                 onProfileClicked = { nav.navigate(ModelsRoute.Profile.createRoute(it)) },
-                onNavigateToFaceSearchHistory = { nav.navigate(ModelsRoute.FaceSearchHistory.route) },
+                onNavigateToFaceSearchHistory = {
+                    if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION)) {
+                        nav.navigate(ModelsRoute.FaceSearchHistory.route)
+                    }
+                },
                 onNavigateToSimilarProfiles = { uri, filtersJson ->
                     nav.navigate(ModelsRoute.SimilarProfiles.createRoute(uri, filtersJson = filtersJson))
                 },

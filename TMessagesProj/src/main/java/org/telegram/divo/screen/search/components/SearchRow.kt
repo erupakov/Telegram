@@ -14,6 +14,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.telegram.divo.components.inputs.DivoTextField
+import org.telegram.divo.common.featureflags.DivoFeatureFlags
 import org.telegram.divo.components.inputs.RoundedButton
 import org.telegram.divo.style.AppTheme
 import org.telegram.messenger.R
@@ -42,7 +43,8 @@ fun SearchRow(
             onSearchConfirmed = onSearchConfirmed,
             cornerRadius = 99.dp,
             leadingIcon = R.drawable.ic_divo_search_24,
-            trailingIcon = R.drawable.ic_divo_face_rec,
+            // Кнопка поиска по лицу — Face Recognition, скрыта, если фича выключена в админке.
+            trailingIcon = if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION)) R.drawable.ic_divo_face_rec else null,
             trailingIconColor = AppTheme.colors.onBackground,
             onTrailingIconClick = onSearchFaceClicked,
             backgroundColor = AppTheme.colors.onBackground,

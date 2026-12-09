@@ -1,6 +1,7 @@
 package org.telegram.divo.screen.profile
 
 import org.telegram.divo.common.compose.popBackStackOrElse
+import org.telegram.divo.common.featureflags.DivoFeatureFlags
 import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -192,7 +193,9 @@ fun ProfileNavGraph(
                     nav.navigate(ProfileRoute.CreateEvent.route)
                 },
                 onFindSimilarProfiles = { uri, profileId ->
-                    nav.navigate(ProfileRoute.FaceSearch.createRoute(uri, profileId))
+                    if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION)) {
+                        nav.navigate(ProfileRoute.FaceSearch.createRoute(uri, profileId))
+                    }
                 },
                 onNavigateToApplyConfirmation = {
                     nav.navigate(ProfileRoute.ApplyConfirmation.createRoute(it))
