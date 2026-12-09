@@ -286,7 +286,7 @@
     <string name="EventMaxSpots">Макс. мест: %d</string>
     <string name="EditEvent">Редактировать мероприятие</string>
 
-    <string name="EventStatusApplicationsClosed">Подача закрыта</string>
+    <string name="EventStatusApplicationsClosed">Прием остановлен</string>
     <string name="EventStatusApplicationsClosedDate">Подача закрыта %1$s</string>
     <string name="CloseApplicationsEvent">Закрыть подачу заявок</string>
     <string name="CloseApplicationsTitle">Закрыть подачу заявок?</string>

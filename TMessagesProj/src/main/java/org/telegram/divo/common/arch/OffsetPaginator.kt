@@ -54,6 +54,29 @@ class OffsetPaginator<T>(
         }
     }
 
+    /**
+     * Тихая перезагрузка первой страницы: без индикаторов загрузки, список заменяется
+     * по завершении; ошибка не показывается (остаёмся на текущих данных).
+     * Нужна для обновления списков при возврате на экран (например, чтобы удалённое
+     * организатором событие исчезло у смотрящих).
+     */
+    suspend fun refreshSilently() {
+        if (_state.value.isLoading) return
+        try {
+            val result = onLoad(0, limit)
+            _state.value = _state.value.copy(
+                items = result.items,
+                hasMore = result.items.size < result.totalCount,
+                currentOffset = result.items.size,
+                error = null
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Тихое обновление: текущий список не трогаем.
+        }
+    }
+
     suspend fun loadMore() {
         val current = _state.value
         if (current.isLoading || current.isLoadingMore || !current.hasMore) {

@@ -276,7 +276,15 @@ class ProfileViewModel(
         }
     }
 
-    private fun loadData() {
+    private /**
+     * Тихий рефреш блока событий при возврате на экран: удалённое организатором событие
+     * должно исчезнуть из активных у смотрящих без перезапуска приложения.
+     */
+    fun refreshEventsSilently() {
+        viewModelScope.launch { eventPaginator.refreshSilently() }
+    }
+
+    fun loadData() {
         viewModelScope.launch {
             loadUserProfile(isOwnProfile = isOwnProfile)
             loadLatestWorkExperience(userId)

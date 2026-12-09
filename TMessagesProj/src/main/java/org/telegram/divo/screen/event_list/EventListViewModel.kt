@@ -214,6 +214,17 @@ class EventListViewModel :
         }
     }
 
+    /**
+     * Тихий рефреш при возврате на экран: событие, удалённое организатором,
+     * должно исчезнуть из активных у смотрящих без перезапуска приложения.
+     */
+    fun refreshEventsSilently() {
+        viewModelScope.launch {
+            allEventsPaginator.refreshSilently()
+            myEventsPaginator?.refreshSilently()
+        }
+    }
+
     private fun observeAllEvents() {
         viewModelScope.launch {
             allEventsPaginator.state.collect { paginatorState ->
