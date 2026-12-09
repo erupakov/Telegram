@@ -152,6 +152,7 @@
         <item>线上 / 自拍试镜</item>
         <item>客户试镜</item>
         <item>经纪公司试镜</item>
+        <item>其他</item>
     </string-array>
 
     <string-array name="TargetGenderItems">

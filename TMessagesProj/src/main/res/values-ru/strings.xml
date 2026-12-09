@@ -145,6 +145,7 @@
         <item>Онлайн / селф-тейп</item>
         <item>Кастинг клиента</item>
         <item>Кастинг агентства</item>
+        <item>Другое</item>
     </string-array>
 
     <string-array name="TargetGenderItems">

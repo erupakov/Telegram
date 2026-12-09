@@ -153,6 +153,7 @@
         <item>Online / Self-Tape</item>
         <item>Client Casting</item>
         <item>Agency Casting</item>
+        <item>Other</item>
     </string-array>
 
     <string-array name="TargetGenderItems">

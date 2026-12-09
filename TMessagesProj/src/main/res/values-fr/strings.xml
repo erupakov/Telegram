@@ -151,6 +151,7 @@ passer le profil.</string>
         <item>En ligne / self-tape</item>
         <item>Casting client</item>
         <item>Casting agence</item>
+        <item>Autre</item>
     </string-array>
 
     <string-array name="TargetGenderItems">

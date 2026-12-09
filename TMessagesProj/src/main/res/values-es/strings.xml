@@ -152,6 +152,7 @@ ningún perfil.</string>
         <item>Online / self-tape</item>
         <item>Casting del cliente</item>
         <item>Casting de la agencia</item>
+        <item>Otro</item>
     </string-array>
 
     <string-array name="TargetGenderItems">

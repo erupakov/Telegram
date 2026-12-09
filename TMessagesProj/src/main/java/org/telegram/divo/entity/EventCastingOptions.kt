@@ -17,6 +17,7 @@ object SelectionFormat {
         "online_self_tape",
         "client_casting",
         "agency_casting",
+        "other",
     )
 
     private fun labels(): List<String> =
