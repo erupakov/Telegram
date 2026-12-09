@@ -7,6 +7,7 @@ import kotlinx.coroutines.launch
 import org.telegram.divo.analytics.AnalyticsEvent
 import org.telegram.divo.analytics.DivoAnalytics
 import org.telegram.divo.common.arch.BaseViewModel
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.common.utils.MeasuringUnits
 import org.telegram.divo.common.utils.uriToFile
 import org.telegram.divo.components.items.ParametersType
@@ -125,6 +126,7 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             is Intent.OnDeadlineTimeChanged -> setState { copy(deadlineTime = intent.value) }
             is Intent.OnIsPaidToggled -> setState { copy(isPaid = intent.value) }
             is Intent.OnEventRateChanged -> setState { copy(eventRate = intent.value) }
+            is Intent.OnCurrencySelected -> setState { copy(currency = intent.currency) }
             is Intent.OnPaymentTypeSelected -> setState { copy(selectedPaymentType = intent.paymentType) }
             is Intent.OnPaymentFrequencySelected -> setState { copy(selectedPaymentFrequency = intent.paymentFrequency) }
             is Intent.OnIsPublicToggled -> setState { copy(isPublicEvent = intent.value) }
@@ -237,8 +239,9 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             selectedCity = cityObj,
             deadlineDate = deadlineDatePart,
             deadlineTime = deadlineTimePart,
-            isPaid = event.cost?.isNotBlank() == true,
+            isPaid = event.paymentTypeId == 1,
             eventRate = event.cost.orEmpty(),
+            currency = event.currency ?: DivoCurrencies.DEFAULT_CODE,
             role = role.copy(value = roleValue),
             gender = gender.copy(value = genderValue),
             hairLength = hairLength.copy(value = hairLengthValue),
@@ -248,11 +251,10 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             blockParams = listOf(
                 ProfileParameter(ParametersType.AGE, rangeToStr(ParametersType.AGE, attrs?.ageFrom, attrs?.ageTo)),
                 ProfileParameter(ParametersType.HEIGHT, rangeToStr(ParametersType.HEIGHT, attrs?.heightFrom, attrs?.heightTo)),
-                ProfileParameter(ParametersType.WEIGHT, rangeToStr(ParametersType.WEIGHT, attrs?.weightFrom, attrs?.weightTo)),
+                ProfileParameter(ParametersType.BREAST_SIZE, rangeToStr(ParametersType.BREAST_SIZE, attrs?.breastSizeFrom, attrs?.breastSizeTo)),
                 ProfileParameter(ParametersType.WAIST, rangeToStr(ParametersType.WAIST, attrs?.waistFrom, attrs?.waistTo)),
                 ProfileParameter(ParametersType.HIPS, rangeToStr(ParametersType.HIPS, attrs?.hipsFrom, attrs?.hipsTo)),
                 ProfileParameter(ParametersType.SHOE_SIZE, rangeToStr(ParametersType.SHOE_SIZE, attrs?.shoesSizeFrom, attrs?.shoesSizeTo)),
-                ProfileParameter(ParametersType.BREAST_SIZE, rangeToStr(ParametersType.BREAST_SIZE, attrs?.breastSizeFrom, attrs?.breastSizeTo))
             ),
             galleryUris = gallery,
             existingGalleryFiles = sortedFiles,

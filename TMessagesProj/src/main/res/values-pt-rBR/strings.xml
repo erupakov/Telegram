@@ -126,7 +126,7 @@ visualizado ainda.</string>
     <string name="LabelShoeSize">Tamanho do calçado (EU)</string>
     <string name="LabelShoeSizeUS">Tamanho do calçado (US)</string>
     <string name="LabelBreastSize">Tamanho do busto</string>
-    <string name="LabelBreastSizeImperial">Tamanho do busto (in)</string>
+    <string name="LabelBreastSizeImperial">Busto (in)</string>
     <string name="LabelHairColor">Cor do cabelo</string>
     <string name="LabelHairLength">Comprimento do cabelo</string>
     <string name="LabelEyeColor">Cor dos olhos</string>
@@ -135,7 +135,7 @@ visualizado ainda.</string>
     <string name="ChooseHairColor">Escolha a cor do cabelo</string>
     <string name="ChooseEyeColor">Escolha a cor dos olhos</string>
     <string name="ChooseSkinColor">Escolha a cor da pele</string>
-    <string name="ChooseBreastSize">Escolha o tamanho do busto</string>
+    <string name="ChooseBreastSize">Busto</string>
     <string name="ChoosePrefix">Escolha seu</string>
     <string name="Female">Feminino</string>
     <string name="NoBiographyAvailable">Nenhuma biografia ainda</string>
@@ -274,9 +274,16 @@ um modelo</string>
     <string name="EventNotRequired">Não obrigatório</string>
     <string name="EventApplicationDeadlineDate">Data limite de inscrição*</string>
     <string name="EventApplicationDeadlineTime">Horário limite de inscrição*</string>
-    <string name="EventPaid">Remunerado</string>
+    <string name="EventPaid">Pagamento pelo trabalho</string>
     <string name="EventRate">Valor</string>
     <string name="EventRatePlaceholder">100</string>
+    <string name="EventCurrency">Moeda</string>
+    <string name="EventCurrencyUsd">Dólar</string>
+    <string name="EventCurrencyEur">Euro</string>
+    <string name="EventCurrencyJpy">Iene</string>
+    <string name="EventCurrencyGbp">Libra</string>
+    <string name="EventCurrencyMxn">Peso</string>
+    <string name="EventCurrencyBrl">Real</string>
     <string name="EventPublicEvent">Evento público</string>
     <string name="EventVisibleToAllUsers">Visível para todos os usuários</string>
     <string name="EventPhotoGallery">Galeria de fotos do evento</string>

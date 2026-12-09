@@ -126,7 +126,7 @@ ningún perfil.</string>
     <string name="LabelShoeSize">Talla de calzado (EU)</string>
     <string name="LabelShoeSizeUS">Talla de calzado (US)</string>
     <string name="LabelBreastSize">Talla de pecho</string>
-    <string name="LabelBreastSizeImperial">Talla de pecho (in)</string>
+    <string name="LabelBreastSizeImperial">Busto (in)</string>
     <string name="LabelHairColor">Color de pelo</string>
     <string name="LabelHairLength">Longitud del pelo</string>
     <string name="LabelEyeColor">Color de ojos</string>
@@ -135,7 +135,7 @@ ningún perfil.</string>
     <string name="ChooseHairColor">Elige el color de pelo</string>
     <string name="ChooseEyeColor">Elige el color de ojos</string>
     <string name="ChooseSkinColor">Elige el color de piel</string>
-    <string name="ChooseBreastSize">Elige la talla de pecho</string>
+    <string name="ChooseBreastSize">Busto</string>
     <string name="ChoosePrefix">Elige tu</string>
     <string name="Female">Femenino</string>
     <string name="NoBiographyAvailable">Aún no hay biografía</string>
@@ -274,9 +274,16 @@ un modelo</string>
     <string name="EventNotRequired">No requerido</string>
     <string name="EventApplicationDeadlineDate">Fecha límite de solicitud*</string>
     <string name="EventApplicationDeadlineTime">Hora límite de solicitud*</string>
-    <string name="EventPaid">Remunerado</string>
+    <string name="EventPaid">Pago por trabajo</string>
     <string name="EventRate">Tarifa</string>
     <string name="EventRatePlaceholder">100</string>
+    <string name="EventCurrency">Moneda</string>
+    <string name="EventCurrencyUsd">Dólar</string>
+    <string name="EventCurrencyEur">Euro</string>
+    <string name="EventCurrencyJpy">Yen</string>
+    <string name="EventCurrencyGbp">Libra</string>
+    <string name="EventCurrencyMxn">Peso</string>
+    <string name="EventCurrencyBrl">Real</string>
     <string name="EventPublicEvent">Evento público</string>
     <string name="EventVisibleToAllUsers">Visible para todos los usuarios</string>
     <string name="EventPhotoGallery">Galería de fotos del evento</string>

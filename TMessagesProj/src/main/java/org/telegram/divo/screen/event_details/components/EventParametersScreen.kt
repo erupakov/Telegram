@@ -103,20 +103,20 @@ fun EventParametersScreen(
                     )
                 }
                 ParameterItem(
-                    label = stringResource(ParametersType.WEIGHT.labelRes()),
-                    value = MeasuringUnits.formatStoredRange(
-                        ParametersType.WEIGHT,
-                        params?.weightFrom,
-                        params?.weightTo,
-                        params?.measuringSystem,
-                    )
-                )
-                ParameterItem(
                     label = stringResource(ParametersType.HEIGHT.labelRes()),
                     value = MeasuringUnits.formatStoredRange(
                         ParametersType.HEIGHT,
                         params?.heightFrom,
                         params?.heightTo,
+                        params?.measuringSystem,
+                    )
+                )
+                ParameterItem(
+                    label = stringResource(ParametersType.BREAST_SIZE.labelRes()),
+                    value = MeasuringUnits.formatStoredRange(
+                        ParametersType.BREAST_SIZE,
+                        params?.breastSizeFrom,
+                        params?.breastSizeTo,
                         params?.measuringSystem,
                     )
                 )
@@ -127,15 +127,6 @@ fun EventParametersScreen(
                 ParameterItem(
                     label = stringResource(R.string.LabelEyeColor),
                     value = params?.eyeColors?.joinToString(", ").orEmpty()
-                )
-                ParameterItem(
-                    label = stringResource(ParametersType.BREAST_SIZE.labelRes()),
-                    value = MeasuringUnits.formatStoredRange(
-                        ParametersType.BREAST_SIZE,
-                        params?.breastSizeFrom,
-                        params?.breastSizeTo,
-                        params?.measuringSystem,
-                    )
                 )
                 ParameterItem(
                     label = stringResource(ParametersType.WAIST.labelRes()),

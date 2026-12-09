@@ -33,6 +33,7 @@ import org.telegram.divo.common.controllers.AppSnackbarHost
 import org.telegram.divo.common.controllers.AppSnackbarHostState
 import org.telegram.divo.components.media.DivoAsyncImage
 import org.telegram.divo.common.controllers.SnackbarEvent
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.common.utils.MeasuringUnits
 import org.telegram.divo.common.utils.toAge
 import org.telegram.divo.common.utils.toEventDisplayDate
@@ -216,7 +217,7 @@ fun ApplyConfirmationScreen(
                                         ).orEmpty()
                                         if (!event.cost.isNullOrEmpty() && (event.cost.toDoubleOrNull() ?: 0.0) > 0.0) {
                                             val formattedCost = event.cost.toDoubleOrNull()?.toInt()?.toString() ?: event.cost
-                                            subtitle += " · $$formattedCost"
+                                            subtitle += " · ${DivoCurrencies.symbolOf(event.currency)} $formattedCost"
                                         }
                                         Text(
                                             text = subtitle,
@@ -420,18 +421,6 @@ private fun ParametersCard(event: EventDetails, userInfo: UserInfo?) {
             (attrs.heightTo == null || userHeight <= attrs.heightTo)
         val mismatchText = if (isMatch) null else stringResource(R.string.MismatchHeight)
         rows.add(ParamRowData(stringResource(R.string.ParamHeight), reqHeightStr, isMatch, mismatchText))
-    }
-
-    if (attrs.weightFrom != null || attrs.weightTo != null) {
-        val userWeight = appearance?.weight
-        val displayFrom = attrs.weightFrom?.let { if (isImperial) MeasuringUnits.toDisplayValue(ParametersType.WEIGHT, it) else it }
-        val displayTo = attrs.weightTo?.let { if (isImperial) MeasuringUnits.toDisplayValue(ParametersType.WEIGHT, it) else it }
-        val reqWeightStr = formatRange(displayFrom, displayTo, if (isImperial) "lb" else "kg")
-        val isMatch = userWeight != null && 
-            (attrs.weightFrom == null || userWeight >= attrs.weightFrom) && 
-            (attrs.weightTo == null || userWeight <= attrs.weightTo)
-        val mismatchText = if (isMatch) null else stringResource(R.string.MismatchWeight)
-        rows.add(ParamRowData(stringResource(R.string.ParamWeight), reqWeightStr, isMatch, mismatchText))
     }
 
     if (attrs.breastSizeFrom != null || attrs.breastSizeTo != null) {

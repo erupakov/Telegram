@@ -125,7 +125,7 @@ passer le profil.</string>
     <string name="LabelShoeSize">Pointure (UE)</string>
     <string name="LabelShoeSizeUS">Pointure (États-Unis)</string>
     <string name="LabelBreastSize">tour de poitrine</string>
-    <string name="LabelBreastSizeImperial">Visite de la Poitrine (po)</string>
+    <string name="LabelBreastSizeImperial">Tour de poitrine (po)</string>
     <string name="LabelHairColor">Couleur des cheveux</string>
     <string name="LabelHairLength">longueur des cheveux</string>
     <string name="LabelEyeColor">couleur des yeux</string>
@@ -134,7 +134,7 @@ passer le profil.</string>
     <string name="ChooseHairColor">Choisissez la couleur des cheveux</string>
     <string name="ChooseEyeColor">Choisissez la couleur des yeux</string>
     <string name="ChooseSkinColor">Choisissez la couleur de la peau</string>
-    <string name="ChooseBreastSize">Choisissez la taille de poitrine</string>
+    <string name="ChooseBreastSize">Tour de poitrine</string>
     <string name="ChoosePrefix">Choisissez votre</string>
     <string name="Female">Femelle</string>
     <string name="NoBiographyAvailable">Pas encore de biographie</string>
@@ -273,9 +273,16 @@ un modèle</string>
     <string name="EventNotRequired">Non requis</string>
     <string name="EventApplicationDeadlineDate">Donnez-vous une limite de candidature*</string>
     <string name="EventApplicationDeadlineTime">Donnez-vous une limite de candidature*</string>
-    <string name="EventPaid">j\'ai payé</string>
+    <string name="EventPaid">Paiement du travail</string>
     <string name="EventRate">Frais</string>
     <string name="EventRatePlaceholder">100</string>
+    <string name="EventCurrency">Devise</string>
+    <string name="EventCurrencyUsd">Dollar</string>
+    <string name="EventCurrencyEur">Euro</string>
+    <string name="EventCurrencyJpy">Yen</string>
+    <string name="EventCurrencyGbp">Livre</string>
+    <string name="EventCurrencyMxn">Peso</string>
+    <string name="EventCurrencyBrl">Réal</string>
     <string name="EventPublicEvent">événement public</string>
     <string name="EventVisibleToAllUsers">Visible par tous les utilisateurs</string>
     <string name="EventPhotoGallery">Galerie photo de l\'événement</string>

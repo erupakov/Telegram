@@ -21,6 +21,8 @@ data class EventDetails(
     val paymentTypeId: Int?,
     val paymentFrequency: String?,
     val cost: String?,
+    /** Валюта ставки (ISO 4217). null у старых событий — показываем $. */
+    val currency: String?,
     val isPublic: Boolean,
     val ndaRequired: Boolean,
     val applicationDeadline: String?,

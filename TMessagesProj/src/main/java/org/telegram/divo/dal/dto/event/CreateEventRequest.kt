@@ -182,14 +182,19 @@ fun State.toCreateEventRequest(
                 fileUuid = file.uuid
             )
         },
-        paymentType = selectedPaymentType?.id ?: 2,
+        // Тумблер «Оплата за работу» — единственный источник paymentType в этой форме:
+        // раньше всегда уходил selectedPaymentType (дефолт «Free»), и платные события сохранялись бесплатными.
+        paymentType = if (isPaid) 1 else 2,
         paymentFrequency = selectedPaymentFrequency?.id ?: 1,
-        cost = eventRate.toIntOrNull() ?: 0,
+        cost = if (isPaid) (eventRate.toIntOrNull() ?: 0) else null,
+        currency = if (isPaid) currency else null,
         role = mapRoleLabelToApiType(role.value),
         gender = mapGenderLabelToApiType(gender.value),
         age = blockNumericRangeToDto(ParametersType.AGE, blockParams.find { it.type == ParametersType.AGE }?.value.orEmpty()),
         height = blockNumericRangeToDto(ParametersType.HEIGHT, blockParams.find { it.type == ParametersType.HEIGHT }?.value.orEmpty()),
-        weight = blockNumericRangeToDto(ParametersType.WEIGHT, blockParams.find { it.type == ParametersType.WEIGHT }?.value.orEmpty()),
+        // Вес убран из UI, но бэк пока требует weight (EventAttributesSaveApiValidator):
+        // шлём валидный диапазон по умолчанию, чтобы создание/обновление не падало.
+        weight = blockNumericRangeToDto(ParametersType.WEIGHT, ""),
         breastSize = blockNumericRangeToDto(ParametersType.BREAST_SIZE, blockParams.find { it.type == ParametersType.BREAST_SIZE }?.value.orEmpty()),
         waist = blockNumericRangeToDto(ParametersType.WAIST, blockParams.find { it.type == ParametersType.WAIST }?.value.orEmpty()),
         hips = blockNumericRangeToDto(ParametersType.HIPS, blockParams.find { it.type == ParametersType.HIPS }?.value.orEmpty()),
@@ -219,7 +224,9 @@ class CreateEventRequest(
     @SerializedName("files") val files: List<CreateEventFileRequest>?,
     @SerializedName("paymentType") val paymentType: Int,
     @SerializedName("paymentFrequency") val paymentFrequency: Int,
-    @SerializedName("cost") val cost: Int,
+    @SerializedName("cost") val cost: Int?,
+    // Валюта ставки: код ISO 4217; null — событие бесплатное/старое (клиент покажет $).
+    @SerializedName("currency") val currency: String? = null,
     @SerializedName("role") val role: List<String>,
     @SerializedName("gender") val gender: List<String>,
     @SerializedName("age") val age: EventRangeDto?,

@@ -127,7 +127,7 @@
     <string name="LabelShoeSize">Shoe size (EU)</string>
     <string name="LabelShoeSizeUS">Shoe size (US)</string>
     <string name="LabelBreastSize">Breast Size</string>
-    <string name="LabelBreastSizeImperial">Breast size (in)</string>
+    <string name="LabelBreastSizeImperial">Bust (in)</string>
     <string name="LabelHairColor">Hair Color</string>
     <string name="LabelHairLength">Hair Length</string>
     <string name="LabelEyeColor">Eye Color</string>
@@ -136,7 +136,7 @@
     <string name="ChooseHairColor">Hair color</string>
     <string name="ChooseEyeColor">Eye color</string>
     <string name="ChooseSkinColor">Skin color</string>
-    <string name="ChooseBreastSize">Breast size</string>
+    <string name="ChooseBreastSize">Bust</string>
     <string name="ChoosePrefix">Choose your</string>
     <string name="Female">Female</string>
     <string name="NoBiographyAvailable">No biography yet</string>
@@ -271,9 +271,16 @@
     <string name="EventNotRequired">Not required</string>
     <string name="EventApplicationDeadlineDate">Application deadline date*</string>
     <string name="EventApplicationDeadlineTime">Application deadline time*</string>
-    <string name="EventPaid">Paid</string>
+    <string name="EventPaid">Payment for work</string>
     <string name="EventRate">Rate</string>
     <string name="EventRatePlaceholder">100</string>
+    <string name="EventCurrency">Currency</string>
+    <string name="EventCurrencyUsd">US dollar</string>
+    <string name="EventCurrencyEur">Euro</string>
+    <string name="EventCurrencyJpy">Yen</string>
+    <string name="EventCurrencyGbp">Pound</string>
+    <string name="EventCurrencyMxn">Peso</string>
+    <string name="EventCurrencyBrl">Real</string>
     <string name="EventPublicEvent">Public event</string>
     <string name="EventVisibleToAllUsers">Visible to all users</string>
     <string name="EventPhotoGallery">Events Photo Gallery</string>
