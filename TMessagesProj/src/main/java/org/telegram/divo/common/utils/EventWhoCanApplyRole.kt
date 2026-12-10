@@ -1,4 +1,4 @@
-package org.telegram.divo.entity
+package org.telegram.divo.common.utils
 
 import android.content.Context
 import androidx.annotation.StringRes

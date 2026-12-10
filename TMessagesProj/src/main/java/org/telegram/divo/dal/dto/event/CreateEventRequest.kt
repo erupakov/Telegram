@@ -43,13 +43,13 @@ fun State.toCreateEventRequest(
         }
 
         val context = org.telegram.messenger.ApplicationLoader.applicationContext
-        val ids = org.telegram.divo.entity.EventWhoCanApplyRole.idsForValue(context, roleValue)
-        if (ids.isEmpty() || ids.contains(org.telegram.divo.entity.EventWhoCanApplyRole.ALL_ID)) {
+        val ids = org.telegram.divo.common.utils.EventWhoCanApplyRole.idsForValue(context, roleValue)
+        if (ids.isEmpty() || ids.contains(org.telegram.divo.common.utils.EventWhoCanApplyRole.ALL_ID)) {
             return allRoles
         }
 
         // Роль «Талант» / полный набор подролей сворачиваем в new_face.
-        return org.telegram.divo.entity.EventWhoCanApplyRole.normalizeIds(ids)
+        return org.telegram.divo.common.utils.EventWhoCanApplyRole.normalizeIds(ids)
     }
 
     fun mapGenderLabelToApiType(genderValue: String): List<String> {

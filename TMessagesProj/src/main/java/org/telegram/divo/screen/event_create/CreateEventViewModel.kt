@@ -8,6 +8,7 @@ import org.telegram.divo.analytics.AnalyticsEvent
 import org.telegram.divo.analytics.DivoAnalytics
 import org.telegram.divo.common.arch.BaseViewModel
 import org.telegram.divo.common.utils.DivoCurrencies
+import org.telegram.divo.common.utils.EventWhoCanApplyRole
 import org.telegram.divo.common.utils.MeasuringUnits
 import org.telegram.divo.common.utils.uriToFile
 import org.telegram.divo.components.items.ParametersType
@@ -19,7 +20,6 @@ import org.telegram.divo.dal.network.getErrorMessage
 import org.telegram.divo.entity.City
 import org.telegram.divo.entity.EventAddress
 import org.telegram.divo.entity.EventDetails
-import org.telegram.divo.entity.EventWhoCanApplyRole
 import org.telegram.divo.entity.LocalCountry
 import org.telegram.divo.entity.UploadedFile
 import org.telegram.divo.screen.search.LocalCity

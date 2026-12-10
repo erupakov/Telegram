@@ -46,9 +46,9 @@ import org.telegram.divo.components.media.LottieProgressIndicator
 import org.telegram.divo.components.media.TelegramPhotoBackground
 import org.telegram.divo.components.navigation.TransparentToolBarBackground
 import org.telegram.divo.components.navigation.TransparentToolBarContent
+import org.telegram.divo.common.utils.EventWhoCanApplyRole
 import org.telegram.divo.entity.EventCreator
 import org.telegram.divo.entity.EventDetails
-import org.telegram.divo.entity.EventWhoCanApplyRole
 import org.telegram.divo.entity.UserInfo
 import org.telegram.divo.style.AppTheme
 import org.telegram.messenger.R

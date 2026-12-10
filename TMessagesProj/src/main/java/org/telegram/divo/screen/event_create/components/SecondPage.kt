@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.telegram.divo.common.utils.EventWhoCanApplyRole
 import org.telegram.divo.common.utils.getFormatedOptions
 import org.telegram.divo.components.inputs.DivoTextField
 import org.telegram.divo.components.bottomsheets.ParameterBottomSheet
@@ -24,7 +25,6 @@ import org.telegram.divo.components.items.ParameterItem
 import org.telegram.divo.components.items.ParametersBlock
 import org.telegram.divo.components.items.ParametersType
 import org.telegram.divo.components.items.ProfileParameter
-import org.telegram.divo.entity.EventWhoCanApplyRole
 import org.telegram.divo.entity.SelectionFormat
 import org.telegram.divo.entity.TargetGender
 import org.telegram.divo.screen.event_create.Intent
