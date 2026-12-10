@@ -262,6 +262,7 @@
     <string name="EventContinue">继续</string>
     <string name="EventStepProgress">第 %1$d/%2$d 步</string>
     <string name="EventWhoCanApply">报名要求</string>
+    <string name="EventWhoCanApplyAll">所有角色</string>
     <string name="EventMaxParticipants">人数上限</string>
     <string name="EventSelectMaxParticipants">选择人数上限</string>
     <string name="EventChooseTalent">选择特长</string>
@@ -426,7 +427,7 @@
     <string name="SortedByFilters">过滤条件：</string>
     <string name="Model">模特</string>
     <string name="Agency">机构</string>
-    <string name="NewTalent">新面孔</string>
+    <string name="NewTalent">人才</string>
     <plurals name="ProfilesFound">
         <item quantity="one">找到 %d 个主页</item>
         <item quantity="other">找到 %d 个主页</item>
@@ -440,7 +441,7 @@
     <string-array name="ModelNewTalentAgency">
         <item>所有角色</item>
         <item>模特</item>
-        <item>新面孔</item>
+        <item>人才</item>
         <item>机构</item>
     </string-array>
 
@@ -544,7 +545,7 @@
     <string name="SubRoleStudio">工作室</string>
     <!-- Talent (D) -->
     <string name="SubRoleModel">模特</string>
-    <string name="SubRoleNewTalent">新面孔</string>
+    <string name="SubRoleNewTalent">新秀</string>
     <string name="SubRoleActor">演员</string>
     <string name="SubRoleDancer">AI creator</string>
     <string name="SubRoleSingerOrPerformer">歌手或表演者</string>

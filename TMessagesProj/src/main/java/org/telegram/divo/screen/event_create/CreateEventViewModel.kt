@@ -19,6 +19,7 @@ import org.telegram.divo.dal.network.getErrorMessage
 import org.telegram.divo.entity.City
 import org.telegram.divo.entity.EventAddress
 import org.telegram.divo.entity.EventDetails
+import org.telegram.divo.entity.EventWhoCanApplyRole
 import org.telegram.divo.entity.LocalCountry
 import org.telegram.divo.entity.UploadedFile
 import org.telegram.divo.screen.search.LocalCity
@@ -191,7 +192,10 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             return MeasuringUnits.formatStoredRange(type, from, to, storedSystem)
         }
 
-        val roleValue = attrs?.roles?.mapNotNull { org.telegram.divo.entity.mapRoleToLocalized(it) }?.joinToString(", ") ?: ""
+        val roleValue = EventWhoCanApplyRole.valueForIds(
+            org.telegram.messenger.ApplicationLoader.applicationContext,
+            attrs?.roles.orEmpty()
+        )
         val genderValue = attrs?.genders?.mapNotNull { org.telegram.divo.entity.mapGenderToLocalized(it) }?.joinToString(", ") ?: ""
         val hairLengthValue = attrs?.hairLengths?.joinToString(", ") ?: ""
         val hairColorValue = attrs?.hairColors?.joinToString(", ") ?: ""

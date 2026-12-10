@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -47,6 +48,7 @@ import org.telegram.divo.components.navigation.TransparentToolBarBackground
 import org.telegram.divo.components.navigation.TransparentToolBarContent
 import org.telegram.divo.entity.EventCreator
 import org.telegram.divo.entity.EventDetails
+import org.telegram.divo.entity.EventWhoCanApplyRole
 import org.telegram.divo.entity.UserInfo
 import org.telegram.divo.style.AppTheme
 import org.telegram.messenger.R
@@ -380,15 +382,17 @@ private fun formatRange(from: Int?, to: Int?, unit: String? = null): String {
 @Composable
 private fun ParametersCard(event: EventDetails, userInfo: UserInfo?) {
     val attrs = event.modelAttributes ?: return
+    val context = LocalContext.current
     val appearance = userInfo?.model?.appearance
     val isImperial = MeasuringUnits.isImperial()
 
     val rows = mutableListOf<ParamRowData>()
 
     if (attrs.roles.isNotEmpty()) {
-        val userRole = userInfo?.roleLabel
-        val reqRoleStr = attrs.roles.joinToString(", ") { it.replaceFirstChar { char -> char.uppercase() } }
-        val isMatch = userRole != null && attrs.roles.any { it.equals(userRole, ignoreCase = true) }
+        val userRoleId = userInfo?.role?.value
+        val userSubrole = userInfo?.subrole
+        val reqRoleStr = EventWhoCanApplyRole.displayValue(context, attrs.roles)
+        val isMatch = EventWhoCanApplyRole.matches(attrs.roles, userRoleId, userSubrole)
         val mismatchText = if (isMatch) null else stringResource(R.string.MismatchRole)
         rows.add(ParamRowData(stringResource(R.string.ParamRole), reqRoleStr, isMatch, mismatchText))
     }
