@@ -8,6 +8,7 @@ import org.telegram.divo.analytics.AnalyticsEvent
 import org.telegram.divo.analytics.DivoAnalytics
 import org.telegram.divo.common.arch.BaseViewModel
 import org.telegram.divo.common.utils.DivoCurrencies
+import org.telegram.divo.common.utils.EventWhoCanApplyRole
 import org.telegram.divo.common.utils.MeasuringUnits
 import org.telegram.divo.common.utils.uriToFile
 import org.telegram.divo.components.items.ParametersType
@@ -191,7 +192,10 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             return MeasuringUnits.formatStoredRange(type, from, to, storedSystem)
         }
 
-        val roleValue = attrs?.roles?.mapNotNull { org.telegram.divo.entity.mapRoleToLocalized(it) }?.joinToString(", ") ?: ""
+        val roleValue = EventWhoCanApplyRole.valueForIds(
+            org.telegram.messenger.ApplicationLoader.applicationContext,
+            attrs?.roles.orEmpty()
+        )
         val genderValue = attrs?.genders?.mapNotNull { org.telegram.divo.entity.mapGenderToLocalized(it) }?.joinToString(", ") ?: ""
         val hairLengthValue = attrs?.hairLengths?.joinToString(", ") ?: ""
         val hairColorValue = attrs?.hairColors?.joinToString(", ") ?: ""

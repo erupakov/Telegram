@@ -70,6 +70,8 @@ fun ParameterBottomSheet(
     paramType: ParametersType?,
     options: List<String>? = null,
     isMultiSelect: Boolean = false,
+    /** Хук для зависимых мультиселектов: id нажатого пункта + текущий выбор → новый выбор. */
+    selectionTransform: ((String, Set<String>) -> Set<String>)? = null,
     initialValue: String = "",
     iconClose: Int = R.drawable.ic_divo_back,
     useNumericRangeUi: Boolean = false,
@@ -266,8 +268,8 @@ fun ParameterBottomSheet(
                                             }
 
                                         // 3. Если после клика не осталось ни одной галочки -> возвращаем на "Все"
-                                        selectedOptions =
-                                            newSelection.ifEmpty { setOf(defaultOption) }
+                                        val transformed = selectionTransform?.invoke(clickedItem, newSelection) ?: newSelection
+                                        selectedOptions = transformed.ifEmpty { setOf(defaultOption) }
                                     }
                                 } else {
                                     // Логика одиночного выбора остается простой

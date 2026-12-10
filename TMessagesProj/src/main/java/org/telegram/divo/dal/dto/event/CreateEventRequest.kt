@@ -38,21 +38,18 @@ fun State.toCreateEventRequest(
             org.telegram.divo.entity.RoleType.FAN.value,
             org.telegram.divo.entity.RoleType.NEW_FACE.value
         )
-        if (roleValue.isEmpty()) {
+        if (roleValue.isBlank()) {
             return allRoles
         }
-        val mapped = org.telegram.divo.entity.mapRoleToEnglish(roleValue) ?: return allRoles
-        val list = mapped.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-        if (list.contains("all")) {
+
+        val context = org.telegram.messenger.ApplicationLoader.applicationContext
+        val ids = org.telegram.divo.common.utils.EventWhoCanApplyRole.idsForValue(context, roleValue)
+        if (ids.isEmpty() || ids.contains(org.telegram.divo.common.utils.EventWhoCanApplyRole.ALL_ID)) {
             return allRoles
         }
-        return list.map { role ->
-            when (role) {
-                org.telegram.divo.entity.RoleType.NEW_TALENT.value -> org.telegram.divo.entity.RoleType.NEW_FACE.value
-                "agency" -> org.telegram.divo.entity.RoleType.AGENCY.value
-                else -> role
-            }
-        }
+
+        // Роль «Талант» / полный набор подролей сворачиваем в new_face.
+        return org.telegram.divo.common.utils.EventWhoCanApplyRole.normalizeIds(ids)
     }
 
     fun mapGenderLabelToApiType(genderValue: String): List<String> {

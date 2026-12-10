@@ -260,6 +260,7 @@
     <string name="EventContinue">Continue</string>
     <string name="EventStepProgress">Step %1$d/%2$d</string>
     <string name="EventWhoCanApply">Who can apply</string>
+    <string name="EventWhoCanApplyAll">All roles</string>
     <string name="EventMaxParticipants">Max participants</string>
     <string name="EventSelectMaxParticipants">Select participants</string>
     <string name="EventChooseTalent">Choose a talent</string>
@@ -423,7 +424,7 @@ while she is with another agency.</string>
     <string name="SortedByFilters">Filter by:</string>
     <string name="Model">Model</string>
     <string name="Agency">Agency</string>
-    <string name="NewTalent">New Face</string>
+    <string name="NewTalent">Talent</string>
     <plurals name="ProfilesFound">
         <item quantity="one">%d profile found</item>
         <item quantity="other">%d profiles found</item>
@@ -437,7 +438,7 @@ while she is with another agency.</string>
     <string-array name="ModelNewTalentAgency">
         <item>All roles</item>
         <item>Model</item>
-        <item>New talent</item>
+        <item>Talent</item>
         <item>Agency</item>
     </string-array>
 

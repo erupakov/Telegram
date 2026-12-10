@@ -263,6 +263,7 @@ um modelo</string>
     <string name="EventContinue">Continuar</string>
     <string name="EventStepProgress">Passo %1$d/%2$d</string>
     <string name="EventWhoCanApply">Quem pode se inscrever</string>
+    <string name="EventWhoCanApplyAll">Todos os papéis</string>
     <string name="EventMaxParticipants">Máx. de participantes</string>
     <string name="EventSelectMaxParticipants">Selecionar participantes</string>
     <string name="EventChooseTalent">Escolha um talento</string>
@@ -428,7 +429,7 @@ enquanto ela estiver com outra agência.</string>
     <string name="SortedByFilters">Filtrar por:</string>
     <string name="Model">Modelo</string>
     <string name="Agency">Agência</string>
-    <string name="NewTalent">New Face</string>
+    <string name="NewTalent">Talento</string>
     <plurals name="ProfilesFound">
         <item quantity="one">%d perfil encontrado</item>
         <item quantity="other">%d perfis encontrados</item>
@@ -442,7 +443,7 @@ enquanto ela estiver com outra agência.</string>
     <string-array name="ModelNewTalentAgency">
         <item>Todos os papéis</item>
         <item>Modelo</item>
-        <item>Novo talento</item>
+        <item>Talento</item>
         <item>Agência</item>
     </string-array>
 
@@ -548,7 +549,7 @@ enquanto ela estiver com outra agência.</string>
     <string name="SubRoleStudio">Estúdio</string>
     <!-- Talent (D) -->
     <string name="SubRoleModel">Modelo</string>
-    <string name="SubRoleNewTalent">New Face / Novo Talento</string>
+    <string name="SubRoleNewTalent">Novo talento</string>
     <string name="SubRoleActor">Ator ou Atriz</string>
     <string name="SubRoleDancer">AI creator</string>
     <string name="SubRoleSingerOrPerformer">Cantor(a) ou Artista</string>

@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.telegram.divo.common.utils.EventWhoCanApplyRole
 import org.telegram.divo.common.utils.getFormatedOptions
 import org.telegram.divo.components.inputs.DivoTextField
 import org.telegram.divo.components.bottomsheets.ParameterBottomSheet
@@ -72,8 +73,8 @@ fun SecondPage(
             onClick = {
                 openSheet(
                     ParametersType.ROLE,
-                    context.resources.getStringArray(R.array.ModelNewTalentAgency).toList(),
-                    state.role.value,
+                    EventWhoCanApplyRole.labels(context),
+                    EventWhoCanApplyRole.expandForDisplay(context, state.role.value),
                     true
                 )
             }
@@ -239,6 +240,9 @@ fun SecondPage(
             paramType = currentParam,
             options = currentOptions,
             isMultiSelect = currentMultiSelect,
+            selectionTransform = if (currentParam == ParametersType.ROLE) {
+                { clicked, selection -> EventWhoCanApplyRole.transformSelection(context, clicked, selection) }
+            } else null,
             initialValue = currentValue,
             iconClose = R.drawable.ic_divo_back,
             useNumericRangeUi = true,
@@ -246,7 +250,11 @@ fun SecondPage(
             onSave = { selectedValue ->
                 currentParam?.let { type ->
                     val intent = when (type) {
-                        ParametersType.ROLE -> Intent.OnRoleChanged(state.role.copy(value = selectedValue))
+                        ParametersType.ROLE -> Intent.OnRoleChanged(
+                            state.role.copy(
+                                value = EventWhoCanApplyRole.normalizedValue(context, selectedValue)
+                            )
+                        )
                         ParametersType.HAIR_LENGTH -> Intent.OnHairLengthChanged(state.hairLength.copy(value = selectedValue))
                         ParametersType.HAIR_COLOR -> Intent.OnHairColorChanged(state.hairColor.copy(value = selectedValue))
                         ParametersType.EYE_COLOR -> Intent.OnEyeColorChanged(state.eyeColor.copy(value = selectedValue))
