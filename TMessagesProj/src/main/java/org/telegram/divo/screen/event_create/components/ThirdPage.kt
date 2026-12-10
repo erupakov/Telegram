@@ -36,7 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,9 +67,6 @@ fun ThirdPage(
     isEdit: Boolean,
     onIntent: (Intent) -> Unit,
 ) {
-    var showDeadlineDateSheet by rememberSaveable { mutableStateOf(false) }
-    var showDeadlineTimeSheet by rememberSaveable { mutableStateOf(false) }
-
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
@@ -78,27 +74,6 @@ fun ThirdPage(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(Modifier.height(12.dp))
-
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            DateTimeField(
-                modifier = Modifier.weight(1f),
-                date = state.deadlineDate,
-                title = stringResource(R.string.EventApplicationDeadlineDate),
-                placeholder = stringResource(R.string.EventDatePlaceholder),
-                trailingIcon = R.drawable.ic_divo_calendar_20,
-                onClick = { showDeadlineDateSheet = true }
-            )
-            DateTimeField(
-                modifier = Modifier.weight(1f),
-                date = state.deadlineTime,
-                title = stringResource(R.string.EventApplicationDeadlineTime),
-                placeholder = stringResource(R.string.EventTimePlaceholder),
-                trailingIcon = R.drawable.ic_divo_clock_20,
-                onClick = { showDeadlineTimeSheet = true }
-            )
-        }
-
-        Spacer(Modifier.height(16.dp))
 
         // Paid toggle
         SwitchItem(
@@ -160,33 +135,6 @@ fun ThirdPage(
         )
 
         Spacer(Modifier.height(if (isEdit) 140.dp else 76.dp))
-    }
-
-    // Deadline date picker
-    if (showDeadlineDateSheet) {
-        EventDatePickerSheet(
-            initialDate = state.deadlineDate,
-            maxDate = state.eventDate,
-            title = stringResource(R.string.EventApplicationDeadlineDate),
-            onDismiss = { showDeadlineDateSheet = false },
-            onDateSelected = { date ->
-                onIntent(Intent.OnDeadlineDateChanged(date))
-                showDeadlineDateSheet = false
-            }
-        )
-    }
-
-    // Deadline time picker
-    if (showDeadlineTimeSheet) {
-        EventTimePickerSheet(
-            initialTime = state.deadlineTime,
-            title = stringResource(R.string.EventApplicationDeadlineTime),
-            onDismiss = { showDeadlineTimeSheet = false },
-            onTimeSelected = { time ->
-                onIntent(Intent.OnDeadlineTimeChanged(time))
-                showDeadlineTimeSheet = false
-            }
-        )
     }
 }
 

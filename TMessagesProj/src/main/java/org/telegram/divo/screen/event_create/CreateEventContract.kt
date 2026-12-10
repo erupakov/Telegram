@@ -80,15 +80,24 @@ data class State(
                 eventDescription.trim().isNotEmpty() &&
                 eventDate.isNotBlank() &&
                 eventTime.isNotBlank() &&
+                deadlineDate.isNotBlank() &&
+                deadlineTime.isNotBlank() &&
                 eventDateTo.isNotBlank() &&
                 eventTimeTo.isNotBlank() &&
                 selectedCountries.isNotEmpty() &&
-                selectedCity != null
+                selectedCity != null &&
+                eventAddress.trim().isNotEmpty()
+
+    /** На шаге 2 обязательны только гендер (target gender) и возраст, остальное опционально. */
+    val isSecondPageValid: Boolean
+        get() {
+            val age = blockParams.ifEmpty { getDefaultBlockParams() }
+                .find { it.type == ParametersType.AGE }?.value.orEmpty()
+            return targetGender.isNotBlank() && age.isNotBlank()
+        }
 
     val isThirdPageValid: Boolean
-        get() = deadlineDate.isNotBlank() &&
-                deadlineTime.isNotBlank() &&
-                (!isPaid || eventRate.trim().isNotEmpty())
+        get() = !isPaid || (eventRate.trim().isNotEmpty() && selectedPaymentFrequency != null)
 
     fun getDefaultBlockParams(): List<ProfileParameter> =
         listOf(

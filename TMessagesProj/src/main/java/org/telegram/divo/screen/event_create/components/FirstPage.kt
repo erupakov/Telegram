@@ -47,7 +47,9 @@ fun FirstPage(
     onEventTimeToChanged: (String) -> Unit,
     onCountriesChanged: (List<LocalCountry>) -> Unit,
     onCitySelected: (LocalCity) -> Unit,
-    onEventAddressChanged: (String) -> Unit
+    onEventAddressChanged: (String) -> Unit,
+    onDeadlineDateChanged: (String) -> Unit,
+    onDeadlineTimeChanged: (String) -> Unit
 ) {
     var showCountrySheet by rememberSaveable { mutableStateOf(false) }
     var showCitySheet by rememberSaveable { mutableStateOf(false) }
@@ -56,6 +58,8 @@ fun FirstPage(
     var showTimePickerSheet by rememberSaveable { mutableStateOf(false) }
     var showDateToPickerSheet by rememberSaveable { mutableStateOf(false) }
     var showTimeToPickerSheet by rememberSaveable { mutableStateOf(false) }
+    var showDeadlineDateSheet by rememberSaveable { mutableStateOf(false) }
+    var showDeadlineTimeSheet by rememberSaveable { mutableStateOf(false) }
 
     val selectedAvatarUri = state.galleryUris.firstOrNull()
 
@@ -136,6 +140,26 @@ fun FirstPage(
                 placeholder = stringResource(R.string.EventTimePlaceholder),
                 trailingIcon = R.drawable.ic_divo_clock_20,
                 onClick = { showTimePickerSheet = true },
+            )
+        }
+        Spacer(Modifier.height(16.dp))
+        // Дата окончания приема заявок — сразу после даты/времени начала мероприятия.
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            DateTimeField(
+                modifier = Modifier.weight(1f),
+                date = state.deadlineDate,
+                title = stringResource(R.string.EventApplicationDeadlineDate),
+                placeholder = stringResource(R.string.EventDatePlaceholder),
+                trailingIcon = R.drawable.ic_divo_calendar_20,
+                onClick = { showDeadlineDateSheet = true }
+            )
+            DateTimeField(
+                modifier = Modifier.weight(1f),
+                date = state.deadlineTime,
+                title = stringResource(R.string.EventApplicationDeadlineTime),
+                placeholder = stringResource(R.string.EventTimePlaceholder),
+                trailingIcon = R.drawable.ic_divo_clock_20,
+                onClick = { showDeadlineTimeSheet = true }
             )
         }
         Spacer(Modifier.height(16.dp))
@@ -252,6 +276,31 @@ fun FirstPage(
             onTimeSelected = { time ->
                 onEventTimeChanged(time)
                 showTimePickerSheet = false
+            }
+        )
+    }
+
+    if (showDeadlineDateSheet) {
+        EventDatePickerSheet(
+            initialDate = state.deadlineDate,
+            maxDate = state.eventDate,
+            title = stringResource(R.string.EventApplicationDeadlineDate),
+            onDismiss = { showDeadlineDateSheet = false },
+            onDateSelected = { date ->
+                onDeadlineDateChanged(date)
+                showDeadlineDateSheet = false
+            }
+        )
+    }
+
+    if (showDeadlineTimeSheet) {
+        EventTimePickerSheet(
+            initialTime = state.deadlineTime,
+            title = stringResource(R.string.EventApplicationDeadlineTime),
+            onDismiss = { showDeadlineTimeSheet = false },
+            onTimeSelected = { time ->
+                onDeadlineTimeChanged(time)
+                showDeadlineTimeSheet = false
             }
         )
     }
