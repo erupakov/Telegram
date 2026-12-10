@@ -41,6 +41,7 @@ import org.telegram.divo.screen.settings.components.ContainerItems
 import org.telegram.divo.screen.settings.components.MeasuringSystemDialog
 import org.telegram.divo.screen.settings.components.ProfileRow
 import org.telegram.divo.screen.settings.components.QrCodeBottomSheet
+import org.telegram.divo.screen.settings.components.SavedItemsBottomSheet
 import org.telegram.divo.screen.settings.components.SavedProfilesBottomSheet
 import org.telegram.divo.screen.settings.components.SettingsItemRow
 import org.telegram.divo.screen.settings.components.SettingsTopBar
@@ -52,6 +53,7 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = viewModel(),
     navigateToFillParameters: () -> Unit = {},
     navigateToProfile: (Int) -> Unit = {},
+    navigateToEvent: (Int) -> Unit = {},
     navigateToSavedMessages: () -> Unit = {},
     navigateToNotifications: () -> Unit = {},
     navigateToPrivacy: () -> Unit = {},
@@ -150,10 +152,15 @@ fun SettingsScreen(
     }
 
     if (state.isSavedProfilesSheetVisible) {
-        SavedProfilesBottomSheet(
-            paginator = viewModel.savedProfilesPaginator,
+        SavedItemsBottomSheet(
+            profilesPaginator = viewModel.savedProfilesPaginator,
+            castingsPaginator = viewModel.savedCastingsPaginator,
+            selectedTab = state.savedTab,
+            isModel = state.isModel,
+            onTabSelected = { viewModel.setIntent(SettingsViewIntent.OnSavedTabSelected(it)) },
             onDismiss = { viewModel.setIntent(SettingsViewIntent.OnCloseSavedProfilesSheet) },
-            onProfileClick = { userId -> navigateToProfile(userId) }
+            onProfileClick = { userId -> navigateToProfile(userId) },
+            onEventClick = { eventId -> navigateToEvent(eventId) },
         )
     }
 
