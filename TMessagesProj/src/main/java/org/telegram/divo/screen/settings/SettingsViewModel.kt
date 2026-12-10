@@ -5,11 +5,14 @@ import kotlinx.coroutines.launch
 import org.telegram.divo.analytics.AnalyticsEvent
 import org.telegram.divo.analytics.DivoAnalytics
 import org.telegram.divo.common.arch.BaseViewModel
-import org.telegram.divo.common.DivoSettings
 import org.telegram.divo.common.arch.OffsetPaginator
+import org.telegram.divo.common.arch.PaginatedResult
+import org.telegram.divo.common.DivoSettings
+import org.telegram.divo.dal.dto.event.EventListRequest
 import org.telegram.divo.dal.network.DivoApi
 import org.telegram.divo.dal.network.DivoResult
 import org.telegram.divo.dal.network.getErrorMessage
+import org.telegram.divo.entity.Event
 import org.telegram.messenger.UserConfig
 
 class SettingsViewModel : BaseViewModel<SettingsViewState, SettingsViewIntent, SettingsViewEffect>() {
@@ -22,6 +25,23 @@ class SettingsViewModel : BaseViewModel<SettingsViewState, SettingsViewIntent, S
             throw Exception(result.getErrorMessage())
         }
     }
+
+    /** Сохранённые кастинги: /event/list с фильтром favourite, порядок — по времени сохранения. */
+    val savedCastingsPaginator = OffsetPaginator<Event>(limit = 20) { offset, limit ->
+        val result = DivoApi.eventRepository.listEvents(
+            EventListRequest(offset = offset, limit = limit, favourite = true)
+        )
+        if (result is DivoResult.Success) {
+            PaginatedResult(
+                items = result.value.items,
+                totalCount = result.value.pagination?.totalCount ?: result.value.items.size
+            )
+        } else {
+            throw Exception(result.getErrorMessage())
+        }
+    }
+
+    private var savedCastingsLoaded = false
 
     val blockedUsersPaginator = OffsetPaginator { offset, limit ->
         val result = DivoApi.userRepository.getBlockedUsers(offset = offset, limit = limit)
@@ -90,9 +110,28 @@ class SettingsViewModel : BaseViewModel<SettingsViewState, SettingsViewIntent, S
                 viewModelScope.launch {
                     savedProfilesPaginator.loadInitial()
                 }
+                if (state.value.savedTab == SavedTab.CASTINGS) {
+                    viewModelScope.launch {
+                        if (!savedCastingsLoaded) {
+                            savedCastingsLoaded = true
+                            savedCastingsPaginator.loadInitial()
+                        } else {
+                            savedCastingsPaginator.refreshSilently()
+                        }
+                    }
+                }
             }
             SettingsViewIntent.OnCloseSavedProfilesSheet -> {
                 setState { copy(isSavedProfilesSheetVisible = false) }
+            }
+            is SettingsViewIntent.OnSavedTabSelected -> {
+                setState { copy(savedTab = intent.tab) }
+                if (intent.tab == SavedTab.CASTINGS && !savedCastingsLoaded) {
+                    savedCastingsLoaded = true
+                    viewModelScope.launch {
+                        savedCastingsPaginator.loadInitial()
+                    }
+                }
             }
             SettingsViewIntent.OnBlockedUsersClicked -> {
                 logOptionTapped("blocked_users")

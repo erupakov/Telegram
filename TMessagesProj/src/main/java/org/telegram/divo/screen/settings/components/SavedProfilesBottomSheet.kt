@@ -159,7 +159,7 @@ fun SavedProfilesBottomSheet(
 }
 
 @Composable
-private fun SavedProfileItem(
+internal fun SavedProfileItem(
     profile: SavedProfile,
     onClick: () -> Unit,
     actionLabel: String? = null,

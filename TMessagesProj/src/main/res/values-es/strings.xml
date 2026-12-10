@@ -455,8 +455,11 @@ mientras esté con otra agencia.</string>
     <string name="SetUsernameLabel">Establecer nombre de usuario</string>
     <string name="FillYourParametersLabel">Rellena tus parámetros</string>
     <string name="SavedMessagesLabel">Mensajes guardados</string>
-    <string name="SavedProfilesLabel">Perfiles guardados</string>
+    <string name="SavedProfilesLabel">Guardados</string>
     <string name="SavedProfilesEmpty">Aún no hay perfiles guardados</string>
+    <string name="SavedTabProfiles">Perfiles</string>
+    <string name="SavedTabCastings">Castings</string>
+    <string name="SavedCastingsEmpty">Aún no hay castings guardados</string>
     <string name="NotificationsAndSoundsLabel">Notificaciones y sonidos</string>
     <string name="PrivacyAndSecurityLabel">Privacidad y seguridad</string>
     <string name="DataAndStorageLabel">Datos y almacenamiento</string>

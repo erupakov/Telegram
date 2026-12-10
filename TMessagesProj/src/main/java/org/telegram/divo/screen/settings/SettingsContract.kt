@@ -21,8 +21,15 @@ data class SettingsViewState(
     val phoneNumber: String = "",
     val measuringSystem: String = "",
     val isSavedProfilesSheetVisible: Boolean = false,
+    val savedTab: SavedTab = SavedTab.PROFILES,
     val isBlockedUsersSheetVisible: Boolean = false,
 ) : ViewState
+
+/** Вкладки экрана «Сохраненные»: профили и кастинги. */
+enum class SavedTab {
+    PROFILES,
+    CASTINGS,
+}
 
 sealed class SettingsViewIntent : ViewIntent {
     data object OnEditProfileClicked : SettingsViewIntent()
@@ -32,6 +39,7 @@ sealed class SettingsViewIntent : ViewIntent {
     data object OnPromoClicked : SettingsViewIntent()
     data object OnSavedProfilesClicked : SettingsViewIntent()
     data object OnCloseSavedProfilesSheet : SettingsViewIntent()
+    data class OnSavedTabSelected(val tab: SavedTab) : SettingsViewIntent()
     data object OnNotificationsClicked : SettingsViewIntent()
     data object OnPrivacyClicked : SettingsViewIntent()
     data object OnDataStorageClicked : SettingsViewIntent()
