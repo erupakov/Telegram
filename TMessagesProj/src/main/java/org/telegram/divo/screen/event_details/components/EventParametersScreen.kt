@@ -147,6 +147,15 @@ fun EventParametersScreen(
                     )
                 )
                 ParameterItem(
+                    label = stringResource(ParametersType.CLOTHING_SIZE.labelRes()),
+                    value = MeasuringUnits.formatStoredRange(
+                        ParametersType.CLOTHING_SIZE,
+                        params?.clothingSizeFrom,
+                        params?.clothingSizeTo,
+                        params?.measuringSystem,
+                    )
+                )
+                ParameterItem(
                     label = stringResource(R.string.LabelHairColor),
                     value = params?.hairColors?.joinToString(", ").orEmpty()
                 )

@@ -85,7 +85,7 @@ fun FirstPage(
         )
         Spacer(Modifier.height(24.dp))
         EventItem(
-            title = stringResource(R.string.EventType),
+            title = stringResource(R.string.EventType) + " *",
             value = state.selectedEventType?.title.orEmpty(),
             placeholder = stringResource(R.string.EventChooseAnEvent),
             onClick = { showEventTypesSheet = true }
@@ -143,26 +143,6 @@ fun FirstPage(
             )
         }
         Spacer(Modifier.height(16.dp))
-        // Дата окончания приема заявок — сразу после даты/времени начала мероприятия.
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            DateTimeField(
-                modifier = Modifier.weight(1f),
-                date = state.deadlineDate,
-                title = stringResource(R.string.EventApplicationDeadlineDate),
-                placeholder = stringResource(R.string.EventDatePlaceholder),
-                trailingIcon = R.drawable.ic_divo_calendar_20,
-                onClick = { showDeadlineDateSheet = true }
-            )
-            DateTimeField(
-                modifier = Modifier.weight(1f),
-                date = state.deadlineTime,
-                title = stringResource(R.string.EventApplicationDeadlineTime),
-                placeholder = stringResource(R.string.EventTimePlaceholder),
-                trailingIcon = R.drawable.ic_divo_clock_20,
-                onClick = { showDeadlineTimeSheet = true }
-            )
-        }
-        Spacer(Modifier.height(16.dp))
         // End date & time
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             DateTimeField(
@@ -180,6 +160,26 @@ fun FirstPage(
                 placeholder = stringResource(R.string.EventTimePlaceholder),
                 trailingIcon = R.drawable.ic_divo_clock_20,
                 onClick = { showTimeToPickerSheet = true }
+            )
+        }
+        Spacer(Modifier.height(16.dp))
+        // Дедлайн приема заявок — после времени завершения события (порядок из схемы шага 1).
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            DateTimeField(
+                modifier = Modifier.weight(1f),
+                date = state.deadlineDate,
+                title = stringResource(R.string.EventApplicationDeadlineDate),
+                placeholder = stringResource(R.string.EventDatePlaceholder),
+                trailingIcon = R.drawable.ic_divo_calendar_20,
+                onClick = { showDeadlineDateSheet = true }
+            )
+            DateTimeField(
+                modifier = Modifier.weight(1f),
+                date = state.deadlineTime,
+                title = stringResource(R.string.EventApplicationDeadlineTime),
+                placeholder = stringResource(R.string.EventTimePlaceholder),
+                trailingIcon = R.drawable.ic_divo_clock_20,
+                onClick = { showDeadlineTimeSheet = true }
             )
         }
         Spacer(Modifier.height(16.dp))

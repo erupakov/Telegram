@@ -117,6 +117,7 @@
     <string name="LabelWeight">Вес (кг)</string>
     <string name="LabelWeightImperial">Вес (фунт)</string>
     <string name="LabelShoeSize">Размер обуви (EU)</string>
+    <string name="LabelClothingSize">Размер одежды</string>
     <string name="LabelShoeSizeUS">Размер обуви (US)</string>
     <string name="LabelBreastSize">Размер груди</string>
     <string name="LabelBreastSizeImperial">Обхват груди (дюйм)</string>
@@ -149,13 +150,13 @@
     </string-array>
 
     <string-array name="TargetGenderItems">
+        <item>Все</item>
         <item>Женский</item>
         <item>Мужской</item>
         <item>Небинарный</item>
         <item>Трансгендерная женщина</item>
         <item>Трансгендерный мужчина</item>
-        <item>Свой вариант</item>
-        <item>Другой</item>
+        <item>Другой / Свой вариант</item>
     </string-array>
 
 
@@ -241,28 +242,28 @@
     <string name="CountdownStarted">Началось</string>
     <string name="CountdownFinished">Завершено</string>
     <string name="NoEventsYet">Пока нет мероприятий</string>
-    <string name="CreateEvent">Создать мероприятие</string>
-    <string name="EventType">Тип мероприятия</string>
-    <string name="EventName">Название мероприятия *</string>
+    <string name="CreateEvent">Создать событие</string>
+    <string name="EventType">Тип события</string>
+    <string name="EventName">Название события *</string>
     <string name="EventDescription">Описание *</string>
     <string name="EventDescriptionAbout">Описание мероприятия</string>
-    <string name="EventDate">Дата мероприятия *</string>
-    <string name="EventTime">Время мероприятия *</string>
+    <string name="EventDate">Дата события *</string>
+    <string name="EventTime">Время события *</string>
     <string name="EventDatePlaceholder">01 янв 2000</string>
     <string name="EventTimePlaceholder">00:00</string>
-    <string name="EventEndDate">Дата завершения мероприятия *</string>
-    <string name="EventEndTime">Время завершения мероприятия *</string>
+    <string name="EventEndDate">Дата завершения события *</string>
+    <string name="EventEndTime">Время завершения события *</string>
     <string name="EventEndDatePlaceholder">01 янв 2000</string>
     <string name="EventChooseCountry">Выберите страну</string>
-    <string name="EventAddressTitle">Адрес</string>
+    <string name="EventAddressTitle">Адрес * / Ссылка</string>
     <string name="EventAddressPlaceholder">Улица, дом, квартира</string>
     <string name="EventLocationLabel">Место проведения</string>
     <string name="EventContinue">Продолжить</string>
     <string name="EventStepProgress">Шаг %1$d/%2$d</string>
     <string name="EventWhoCanApply">Кто может участвовать</string>
     <string name="EventWhoCanApplyAll">Все роли</string>
-    <string name="EventMaxParticipants">Макс. участников</string>
-    <string name="EventSelectMaxParticipants">Выбрать участников</string>
+    <string name="EventMaxParticipants">Лимит заявок</string>
+    <string name="EventSelectMaxParticipants">Выбрать лимит заявок</string>
     <string name="EventChooseTalent">Выберите талант</string>
     <string name="EventChooseAnEvent">Выберите мероприятие</string>
     <string name="EventRequirements">Требования</string>
@@ -270,10 +271,13 @@
     <string name="EventNdaRequired">Требуется NDA</string>
     <string name="EventRequired">Требуется</string>
     <string name="EventNotRequired">Не требуется</string>
-    <string name="EventApplicationDeadlineDate">Дата окончания приема заявок *</string>
-    <string name="EventApplicationDeadlineTime">Время окончания приема заявок *</string>
-    <string name="EventPaid">Оплата за работу</string>
+    <string name="EventApplicationDeadlineDate">Дата завершения приёма заявок *</string>
+    <string name="EventApplicationDeadlineTime">Время завершения приёма заявок *</string>
+    <string name="EventPaid">Гонорар за работу</string>
     <string name="EventRate">Ставка</string>
+    <string name="EventAmount">Сумма</string>
+    <string name="EventPaymentType">Тип оплаты</string>
+    <string name="EventChoosePaymentType">Выберите тип оплаты</string>
     <string name="EventRatePlaceholder">100</string>
     <string name="EventCurrency">Валюта</string>
     <string name="EventCurrencyUsd">Доллар</string>
@@ -287,7 +291,7 @@
     <string name="EventPhotoGallery">Фотогалерея мероприятий</string>
     <string name="EventUploadEventPhotos">Загрузить фото мероприятия</string>
     <string name="EventPreview">Предпросмотр</string>
-    <string name="EventPublish">Опубликовать мероприятие</string>
+    <string name="EventPublish">Опубликовать</string>
     <string name="EventUploadingPhotos">Загрузка фото...</string>
     <string name="EventParametersForApplying">Параметры для участия</string>
     <string name="EventApplied">Откликов: %d</string>

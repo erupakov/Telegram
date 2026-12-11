@@ -203,6 +203,7 @@ private fun ParametersType.numericFilterRangeMetric(): IntRange? = when (this) {
     ParametersType.WAIST -> 58..130
     ParametersType.HIPS -> 68..147
     ParametersType.SHOE_SIZE -> 32..55
+    ParametersType.CLOTHING_SIZE -> 34..60
     ParametersType.BREAST_SIZE -> 65..127
     else -> null
 }

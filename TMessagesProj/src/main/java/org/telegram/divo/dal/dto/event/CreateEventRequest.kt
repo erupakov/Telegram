@@ -196,13 +196,14 @@ fun State.toCreateEventRequest(
         waist = blockNumericRangeToDto(ParametersType.WAIST, blockParams.find { it.type == ParametersType.WAIST }?.value.orEmpty()),
         hips = blockNumericRangeToDto(ParametersType.HIPS, blockParams.find { it.type == ParametersType.HIPS }?.value.orEmpty()),
         shoesSize = blockNumericRangeToDto(ParametersType.SHOE_SIZE, blockParams.find { it.type == ParametersType.SHOE_SIZE }?.value.orEmpty()),
+        clothingSize = blockNumericRangeToDto(ParametersType.CLOTHING_SIZE, blockParams.find { it.type == ParametersType.CLOTHING_SIZE }?.value.orEmpty()),
         measuringSystem = DivoSettings.measuringSystem, // Default to user setting
         hairColor = getAppearanceIds(hairColorOptions, hairColor.value),
         hairLength = getAppearanceIds(hairLengthOptions, hairLength.value),
         eyeColor = getAppearanceIds(eyeColorOptions, eyeColor.value),
         skinColor = getAppearanceIds(skinColorOptions, skinColor.value),
         selectionFormat = selectionFormat.takeIf { it.isNotBlank() },
-        targetGender = targetGender.takeIf { it.isNotBlank() }
+        targetGender = targetGender.takeIf { it.isNotBlank() && it != org.telegram.divo.entity.TargetGender.ALL_ID }
     )
 }
 
@@ -233,6 +234,7 @@ class CreateEventRequest(
     @SerializedName("waist") val waist: EventRangeDto?,
     @SerializedName("hips") val hips: EventRangeDto?,
     @SerializedName("shoesSize") val shoesSize: EventRangeDto?,
+    @SerializedName("clothingSize") val clothingSize: EventRangeDto?,
     @SerializedName("measuringSystem") val measuringSystem: String,
     @SerializedName("hairColor") val hairColor: List<Int>?,
     @SerializedName("hairLength") val hairLength: List<Int>?,

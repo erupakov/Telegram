@@ -79,6 +79,8 @@ data class EventModelAttributes(
     val hipsTo: Int?,
     val shoesSizeFrom: Int?,
     val shoesSizeTo: Int?,
+    val clothingSizeFrom: Int?,
+    val clothingSizeTo: Int?,
     val hairColors: List<String>,
     val hairLengths: List<String>,
     val eyeColors: List<String>,

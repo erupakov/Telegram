@@ -82,35 +82,57 @@ fun ThirdPage(
             onChanged = { onIntent(Intent.OnIsPaidToggled(it)) }
         )
 
-        // Rate fields — shown only when paid
+        // Fee fields — shown only when paid
         if (state.isPaid) {
             Spacer(Modifier.height(20.dp))
-            SectionHeader(text = stringResource(R.string.EventRate))
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                DivoTextField(
-                    modifier = Modifier.weight(1f),
-                    value = state.eventRate,
-                    onValueChange = { onIntent(Intent.OnEventRateChanged(it)) },
-                    placeholder = stringResource(R.string.EventRatePlaceholder),
-                    backgroundColor = AppTheme.colors.onBackground,
-                    cornerRadius = 41.dp,
-                    placeholderColor = AppTheme.colors.textPrimary.copy(0.4f),
-                    textStyle = AppTheme.typography.bodyLarge.copy(
-                        color = AppTheme.colors.textPrimary
-                    ),
-                    keyboardType = KeyboardType.Number,
-                    horizontalContentPadding = 16.dp
-                )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.EventAmount),
+                        style = AppTheme.typography.bodyLarge,
+                        fontSize = 12.sp,
+                        color = AppTheme.colors.textPrimary.copy(0.6f)
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    DivoTextField(
+                        modifier = Modifier.fillMaxWidth(),
+                        value = state.eventRate,
+                        onValueChange = { onIntent(Intent.OnEventRateChanged(it)) },
+                        placeholder = stringResource(R.string.EventRatePlaceholder),
+                        backgroundColor = AppTheme.colors.onBackground,
+                        cornerRadius = 41.dp,
+                        placeholderColor = AppTheme.colors.textPrimary.copy(0.4f),
+                        textStyle = AppTheme.typography.bodyLarge.copy(
+                            color = AppTheme.colors.textPrimary
+                        ),
+                        keyboardType = KeyboardType.Number,
+                        horizontalContentPadding = 16.dp
+                    )
+                }
 
-                CurrencyDropdown(
-                    modifier = Modifier.width(96.dp),
-                    currency = state.currency,
-                    onSelected = { onIntent(Intent.OnCurrencySelected(it)) }
-                )
+                Column(modifier = Modifier.width(96.dp)) {
+                    Text(
+                        text = stringResource(R.string.EventCurrency),
+                        style = AppTheme.typography.bodyLarge,
+                        fontSize = 12.sp,
+                        color = AppTheme.colors.textPrimary.copy(0.6f)
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    CurrencyDropdown(
+                        modifier = Modifier.fillMaxWidth(),
+                        currency = state.currency,
+                        onSelected = { onIntent(Intent.OnCurrencySelected(it)) }
+                    )
+                }
             }
 
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(16.dp))
+
+            SectionHeader(text = stringResource(R.string.EventPaymentType))
+            Spacer(Modifier.height(6.dp))
 
             PaymentFrequencyDropdown(
                 modifier = Modifier.fillMaxWidth(),
@@ -360,7 +382,7 @@ private fun PaymentFrequencyDropdown(
         ) {
             Text(
                 modifier = Modifier.padding(top = 1.dp),
-                text = selected?.title ?: stringResource(R.string.EventRatePlaceholder),
+                text = selected?.title ?: stringResource(R.string.EventChoosePaymentType),
                 style = AppTheme.typography.bodyLarge,
                 color = AppTheme.colors.textPrimary,
                 maxLines = 1,

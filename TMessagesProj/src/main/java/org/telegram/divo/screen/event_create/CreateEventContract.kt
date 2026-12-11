@@ -10,6 +10,7 @@ import org.telegram.divo.components.items.ProfileParameter
 import org.telegram.divo.entity.AppearanceItem
 import org.telegram.divo.entity.EventFile
 import org.telegram.divo.entity.EventType
+import org.telegram.divo.entity.TargetGender
 import org.telegram.divo.entity.UserInfo
 import org.telegram.divo.dal.dto.payment.PaymentTypeDto
 import org.telegram.divo.dal.dto.payment.PaymentFrequencyDto
@@ -50,7 +51,8 @@ data class State(
     val maxParticipants: Int = 100,
     // Server-side identifiers, localized labels are resolved in the UI
     val selectionFormat: String = "",
-    val targetGender: String = "",
+    /** «Все» — без ограничения по гендеру; в API уходит как null. */
+    val targetGender: String = TargetGender.ALL_ID,
 
     // Third page
     val deadlineDate: String = "",
@@ -107,6 +109,7 @@ data class State(
             ProfileParameter(ParametersType.WAIST, ""),
             ProfileParameter(ParametersType.HIPS, ""),
             ProfileParameter(ParametersType.SHOE_SIZE, ""),
+            ProfileParameter(ParametersType.CLOTHING_SIZE, ""),
         )
 }
 

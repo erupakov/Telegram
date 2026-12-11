@@ -124,6 +124,7 @@ visualizado ainda.</string>
     <string name="LabelWeight">Peso (kg)</string>
     <string name="LabelWeightImperial">Peso (lb)</string>
     <string name="LabelShoeSize">Tamanho do calçado (EU)</string>
+    <string name="LabelClothingSize">Tamanho de roupa</string>
     <string name="LabelShoeSizeUS">Tamanho do calçado (US)</string>
     <string name="LabelBreastSize">Tamanho do busto</string>
     <string name="LabelBreastSizeImperial">Busto (in)</string>
@@ -156,13 +157,13 @@ visualizado ainda.</string>
     </string-array>
 
     <string-array name="TargetGenderItems">
+        <item>Todos</item>
         <item>Feminino</item>
         <item>Masculino</item>
         <item>Não binário</item>
         <item>Mulher transgênero</item>
         <item>Homem transgênero</item>
-        <item>Personalizado</item>
-        <item>Outro</item>
+        <item>Outro / Prefiro me descrever</item>
     </string-array>
 
 
@@ -257,15 +258,15 @@ um modelo</string>
     <string name="EventEndTime">Horário de fim do evento *</string>
     <string name="EventEndDatePlaceholder">01 Jan 2000</string>
     <string name="EventChooseCountry">Escolha um país</string>
-    <string name="EventAddressTitle">Endereço</string>
+    <string name="EventAddressTitle">Endereço * / Link</string>
     <string name="EventAddressPlaceholder">Rua, número, apartamento</string>
     <string name="EventLocationLabel">Localização</string>
     <string name="EventContinue">Continuar</string>
     <string name="EventStepProgress">Passo %1$d/%2$d</string>
     <string name="EventWhoCanApply">Quem pode se inscrever</string>
     <string name="EventWhoCanApplyAll">Todos os papéis</string>
-    <string name="EventMaxParticipants">Máx. de participantes</string>
-    <string name="EventSelectMaxParticipants">Selecionar participantes</string>
+    <string name="EventMaxParticipants">Limite de inscrições</string>
+    <string name="EventSelectMaxParticipants">Selecionar limite de inscrições</string>
     <string name="EventChooseTalent">Escolha um talento</string>
     <string name="EventChooseAnEvent">Escolha um evento</string>
     <string name="EventRequirements">Requisitos</string>
@@ -275,8 +276,11 @@ um modelo</string>
     <string name="EventNotRequired">Não obrigatório</string>
     <string name="EventApplicationDeadlineDate">Data limite de inscrição*</string>
     <string name="EventApplicationDeadlineTime">Horário limite de inscrição*</string>
-    <string name="EventPaid">Pagamento pelo trabalho</string>
+    <string name="EventPaid">Cachê pelo trabalho</string>
     <string name="EventRate">Valor</string>
+    <string name="EventAmount">Valor</string>
+    <string name="EventPaymentType">Tipo de pagamento</string>
+    <string name="EventChoosePaymentType">Selecione o tipo de pagamento</string>
     <string name="EventRatePlaceholder">100</string>
     <string name="EventCurrency">Moeda</string>
     <string name="EventCurrencyUsd">Dólar</string>
@@ -290,7 +294,7 @@ um modelo</string>
     <string name="EventPhotoGallery">Galeria de fotos do evento</string>
     <string name="EventUploadEventPhotos">Fazer upload de fotos do evento</string>
     <string name="EventPreview">Pré-visualização</string>
-    <string name="EventPublish">Publicar evento</string>
+    <string name="EventPublish">Publicar</string>
     <string name="EventUploadingPhotos">Enviando fotos...</string>
     <string name="EventParametersForApplying">Parâmetros para inscrição</string>
     <string name="EventApplied">%d inscritos</string>
