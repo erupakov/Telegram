@@ -187,6 +187,7 @@ enum class ParametersType(
     WAIST(R.string.LabelWaist),
     HIPS(R.string.LabelHips),
     SHOE_SIZE(R.string.LabelShoeSize),
+    CLOTHING_SIZE(R.string.LabelClothingSize),
     HAIR_LENGTH(R.string.ChooseHairLength),
     HAIR_COLOR(R.string.ChooseHairColor),
     EYE_COLOR(R.string.ChooseEyeColor),

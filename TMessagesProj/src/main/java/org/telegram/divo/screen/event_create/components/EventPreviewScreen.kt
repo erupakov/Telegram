@@ -307,6 +307,7 @@ private fun State.toEventModelAttributes(): EventModelAttributes {
     val (waistFrom, waistTo) = parseRange(ParametersType.WAIST)
     val (hipsFrom, hipsTo) = parseRange(ParametersType.HIPS)
     val (shoesFrom, shoesTo) = parseRange(ParametersType.SHOE_SIZE)
+    val (clothingFrom, clothingTo) = parseRange(ParametersType.CLOTHING_SIZE)
 
     return EventModelAttributes(
         roles = parseList(role.value),
@@ -326,6 +327,8 @@ private fun State.toEventModelAttributes(): EventModelAttributes {
         hipsTo = hipsTo,
         shoesSizeFrom = shoesFrom,
         shoesSizeTo = shoesTo,
+        clothingSizeFrom = clothingFrom,
+        clothingSizeTo = clothingTo,
         hairColors = parseList(hairColor.value),
         hairLengths = parseList(hairLength.value),
         eyeColors = parseList(eyeColor.value),

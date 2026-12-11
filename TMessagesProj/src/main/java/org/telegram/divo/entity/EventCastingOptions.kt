@@ -40,13 +40,15 @@ object SelectionFormat {
 }
 
 object TargetGender {
+    const val ALL_ID = "all"
+
     val ids = listOf(
+        ALL_ID,
         "female",
         "male",
         "non_binary",
         "transgender_female",
         "transgender_male",
-        "custom",
         "other",
     )
 
@@ -60,7 +62,11 @@ object TargetGender {
 
     fun labelFor(id: String?): String? {
         if (id.isNullOrBlank()) return null
-        return labels().getOrNull(ids.indexOf(id))
+        val index = ids.indexOf(id)
+        if (index >= 0) return labels().getOrNull(index)
+        // Legacy id до объединения custom и other.
+        if (id == "custom") return labels().getOrNull(ids.indexOf("other"))
+        return null
     }
 
     fun idFor(label: String?): String? {

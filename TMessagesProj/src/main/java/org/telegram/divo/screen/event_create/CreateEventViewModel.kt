@@ -21,6 +21,7 @@ import org.telegram.divo.entity.City
 import org.telegram.divo.entity.EventAddress
 import org.telegram.divo.entity.EventDetails
 import org.telegram.divo.entity.LocalCountry
+import org.telegram.divo.entity.TargetGender
 import org.telegram.divo.entity.UploadedFile
 import org.telegram.divo.screen.search.LocalCity
 import org.telegram.messenger.ApplicationLoader
@@ -259,13 +260,14 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
                 ProfileParameter(ParametersType.WAIST, rangeToStr(ParametersType.WAIST, attrs?.waistFrom, attrs?.waistTo)),
                 ProfileParameter(ParametersType.HIPS, rangeToStr(ParametersType.HIPS, attrs?.hipsFrom, attrs?.hipsTo)),
                 ProfileParameter(ParametersType.SHOE_SIZE, rangeToStr(ParametersType.SHOE_SIZE, attrs?.shoesSizeFrom, attrs?.shoesSizeTo)),
+                ProfileParameter(ParametersType.CLOTHING_SIZE, rangeToStr(ParametersType.CLOTHING_SIZE, attrs?.clothingSizeFrom, attrs?.clothingSizeTo)),
             ),
             galleryUris = gallery,
             existingGalleryFiles = sortedFiles,
             maxParticipants = event.maxAttendees ?: maxParticipants,
             eventRequirements = event.requirements ?: event.description.orEmpty(),
             selectionFormat = attrs?.selectionFormat.orEmpty(),
-            targetGender = attrs?.targetGender.orEmpty()
+            targetGender = attrs?.targetGender?.takeIf { it.isNotBlank() } ?: TargetGender.ALL_ID
         )
     }
 

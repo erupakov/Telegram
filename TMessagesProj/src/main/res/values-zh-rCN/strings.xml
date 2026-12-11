@@ -124,6 +124,7 @@
     <string name="LabelWeight">体重 (kg)</string>
     <string name="LabelWeightImperial">体重 (磅)</string>
     <string name="LabelShoeSize">鞋码 (EU)</string>
+    <string name="LabelClothingSize">服装尺码</string>
     <string name="LabelShoeSizeUS">鞋码 (US)</string>
     <string name="LabelBreastSize">罩杯尺寸</string>
     <string name="LabelBreastSizeImperial">胸围（英寸）</string>
@@ -156,13 +157,13 @@
     </string-array>
 
     <string-array name="TargetGenderItems">
+        <item>全部</item>
         <item>女性</item>
         <item>男性</item>
         <item>非二元</item>
         <item>跨性别女性</item>
         <item>跨性别男性</item>
-        <item>自定义</item>
-        <item>其他</item>
+        <item>其他 / 自定义描述</item>
     </string-array>
 
 
@@ -256,15 +257,15 @@
     <string name="EventEndTime">活动结束时间 *</string>
     <string name="EventEndDatePlaceholder">2000年1月1日</string>
     <string name="EventChooseCountry">选择国家/地区</string>
-    <string name="EventAddressTitle">地址</string>
+    <string name="EventAddressTitle">地址 * / 链接</string>
     <string name="EventAddressPlaceholder">街道、门牌、房间</string>
     <string name="EventLocationLabel">地点</string>
     <string name="EventContinue">继续</string>
     <string name="EventStepProgress">第 %1$d/%2$d 步</string>
     <string name="EventWhoCanApply">报名要求</string>
     <string name="EventWhoCanApplyAll">所有角色</string>
-    <string name="EventMaxParticipants">人数上限</string>
-    <string name="EventSelectMaxParticipants">选择人数上限</string>
+    <string name="EventMaxParticipants">申请名额上限</string>
+    <string name="EventSelectMaxParticipants">选择申请名额上限</string>
     <string name="EventChooseTalent">选择特长</string>
     <string name="EventChooseAnEvent">选择一个活动</string>
     <string name="EventRequirements">活动要求</string>
@@ -274,8 +275,11 @@
     <string name="EventNotRequired">非必需</string>
     <string name="EventApplicationDeadlineDate">报名截止日期*</string>
     <string name="EventApplicationDeadlineTime">报名截止时间*</string>
-    <string name="EventPaid">工作报酬</string>
+    <string name="EventPaid">工作酬金</string>
     <string name="EventRate">薪酬</string>
+    <string name="EventAmount">金额</string>
+    <string name="EventPaymentType">付款类型</string>
+    <string name="EventChoosePaymentType">选择付款类型</string>
     <string name="EventRatePlaceholder">100</string>
     <string name="EventCurrency">货币</string>
     <string name="EventCurrencyUsd">美元</string>
@@ -289,7 +293,7 @@
     <string name="EventPhotoGallery">活动图库</string>
     <string name="EventUploadEventPhotos">上传活动照片</string>
     <string name="EventPreview">预览</string>
-    <string name="EventPublish">发布活动</string>
+    <string name="EventPublish">发布</string>
     <string name="EventUploadingPhotos">正在上传照片...</string>
     <string name="EventParametersForApplying">报名条件</string>
     <string name="EventApplied">%d 人已报名</string>
