@@ -243,6 +243,9 @@ fun SecondPage(
             selectionTransform = if (currentParam == ParametersType.ROLE) {
                 { clicked, selection -> EventWhoCanApplyRole.transformSelection(context, clicked, selection) }
             } else null,
+            optionIndent = if (currentParam == ParametersType.ROLE) {
+                { label -> EventWhoCanApplyRole.indentForLabel(context, label) }
+            } else null,
             initialValue = currentValue,
             iconClose = R.drawable.ic_divo_back,
             useNumericRangeUi = true,
