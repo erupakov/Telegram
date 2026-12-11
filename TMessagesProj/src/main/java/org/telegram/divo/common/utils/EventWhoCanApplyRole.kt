@@ -39,6 +39,20 @@ object EventWhoCanApplyRole {
         .filter { it.id != ALL_ID && it.id != MODEL_ID && it.id != TALENT_ID }
         .map { it.id }
 
+    /** Строка иерархического списка: роль (level 0) или её подроль (level 1). */
+    data class DisplayRow(val option: Option, val level: Int)
+
+    val displayRows: List<DisplayRow> = options
+        .filter { it.id !in subroleIds }
+        .map { DisplayRow(it, 0) } +
+        options.filter { it.id in subroleIds }.map { DisplayRow(it, 1) }
+
+    /** Уровень отступа для пункта списка ролей: подроли показываем под «Талантом». */
+    fun indentForLabel(context: Context, label: String): Int =
+        displayRows.firstOrNull {
+            context.getString(it.option.labelRes).equals(label, ignoreCase = true)
+        }?.level ?: 0
+
     fun labels(context: Context): List<String> = options.map { context.getString(it.labelRes) }
 
     fun labelFor(context: Context, id: String): String? =

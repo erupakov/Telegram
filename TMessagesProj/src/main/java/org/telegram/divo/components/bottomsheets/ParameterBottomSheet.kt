@@ -72,6 +72,8 @@ fun ParameterBottomSheet(
     isMultiSelect: Boolean = false,
     /** Хук для зависимых мультиселектов: id нажатого пункта + текущий выбор → новый выбор. */
     selectionTransform: ((String, Set<String>) -> Set<String>)? = null,
+    /** Визуальный уровень пункта для иерархических списков (0 — роль, 1 — подроль). */
+    optionIndent: ((String) -> Int)? = null,
     initialValue: String = "",
     iconClose: Int = R.drawable.ic_divo_back,
     useNumericRangeUi: Boolean = false,
@@ -249,6 +251,7 @@ fun ParameterBottomSheet(
                         OptionsBlock(
                             items = options,
                             selectedItems = selectedOptions,
+                            indentFor = optionIndent ?: { 0 },
                             onClick = { clickedItem ->
                                 if (isMultiSelect) {
                                     val defaultOption =
@@ -442,6 +445,7 @@ fun NumericRangeSelector(
 private fun OptionsBlock(
     items: List<String>,
     selectedItems: Set<String>,
+    indentFor: (String) -> Int = { 0 },
     onClick: (String) -> Unit,
 ) {
     Column(
@@ -464,7 +468,7 @@ private fun OptionsBlock(
                 Text(
                     modifier = Modifier
                         .weight(1f)
-                        .padding(top = 2.dp),
+                        .padding(start = (indentFor(item) * 20).dp, top = 2.dp),
                     text = item,
                     style = AppTheme.typography.bodyLarge,
                     color = AppTheme.colors.textPrimary,
