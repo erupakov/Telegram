@@ -246,7 +246,7 @@
     <string name="NoEventsYet">暂无活动</string>
     <string name="CreateEvent">创建活动</string>
     <string name="EventType">活动类型</string>
-    <string name="EventName">活动名称 *</string>
+    <string name="EventName">品牌或活动名称 *</string>
     <string name="EventDescription">描述 *</string>
     <string name="EventDescriptionAbout">活动详情</string>
     <string name="EventDate">活动日期 *</string>

@@ -244,7 +244,7 @@
     <string name="NoEventsYet">Пока нет мероприятий</string>
     <string name="CreateEvent">Создать событие</string>
     <string name="EventType">Тип события</string>
-    <string name="EventName">Название события *</string>
+    <string name="EventName">Название бренда или события *</string>
     <string name="EventDescription">Описание *</string>
     <string name="EventDescriptionAbout">Описание мероприятия</string>
     <string name="EventDate">Дата события *</string>

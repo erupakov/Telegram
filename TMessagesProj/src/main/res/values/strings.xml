@@ -244,7 +244,7 @@
     <string name="NoEventsYet">No events yet</string>
     <string name="CreateEvent">Create Event</string>
     <string name="EventType">Event type</string>
-    <string name="EventName">Event name *</string>
+    <string name="EventName">Brand or event name *</string>
     <string name="EventDescription">Description *</string>
     <string name="EventDescriptionAbout">Description about event</string>
     <string name="EventDate">Event date *</string>

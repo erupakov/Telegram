@@ -246,7 +246,7 @@ un modèle</string>
     <string name="NoEventsYet">Il n\'y pas encore d\'événements</string>
     <string name="CreateEvent">Créer un événement</string>
     <string name="EventType">Type d\'événement</string>
-    <string name="EventName">Nom de l\'événement *</string>
+    <string name="EventName">Nom de la marque ou de l\'événement *</string>
     <string name="EventDescription">Description *</string>
     <string name="EventDescriptionAbout">Description de l\'événement</string>
     <string name="EventDate">Date de l\'événement *</string>
