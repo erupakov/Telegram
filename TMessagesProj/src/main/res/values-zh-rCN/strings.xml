@@ -280,6 +280,11 @@
     <string name="EventAmount">金额</string>
     <string name="EventPaymentType">付款类型</string>
     <string name="EventChoosePaymentType">选择付款类型</string>
+    <string name="EventPaymentPerHour">每小时</string>
+    <string name="EventPaymentPerShift">每班次</string>
+    <string name="EventPaymentPerShootingDay">每个拍摄日</string>
+    <string name="EventPaymentPerProject">每个项目</string>
+    <string name="EventPaymentNegotiable">面议</string>
     <string name="EventRatePlaceholder">100</string>
     <string name="EventCurrency">货币</string>
     <string name="EventCurrencyUsd">美元</string>

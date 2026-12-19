@@ -278,6 +278,11 @@
     <string name="EventAmount">Amount</string>
     <string name="EventPaymentType">Payment type</string>
     <string name="EventChoosePaymentType">Select payment type</string>
+    <string name="EventPaymentPerHour">per hour</string>
+    <string name="EventPaymentPerShift">per shift</string>
+    <string name="EventPaymentPerShootingDay">per shooting day</string>
+    <string name="EventPaymentPerProject">per project</string>
+    <string name="EventPaymentNegotiable">by agreement</string>
     <string name="EventRatePlaceholder">100</string>
     <string name="EventCurrency">Currency</string>
     <string name="EventCurrencyUsd">US dollar</string>

@@ -14,6 +14,7 @@ import org.telegram.divo.common.utils.uriToFile
 import org.telegram.divo.components.items.ParametersType
 import org.telegram.divo.components.items.ProfileParameter
 import org.telegram.divo.dal.dto.event.toCreateEventRequest
+import org.telegram.divo.dal.dto.payment.PaymentFrequencyDto
 import org.telegram.divo.dal.network.DivoApi
 import org.telegram.divo.dal.network.DivoResult
 import org.telegram.divo.dal.network.getErrorMessage
@@ -25,6 +26,7 @@ import org.telegram.divo.entity.TargetGender
 import org.telegram.divo.entity.UploadedFile
 import org.telegram.divo.screen.search.LocalCity
 import org.telegram.messenger.ApplicationLoader
+import org.telegram.messenger.R
 
 class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
 
@@ -344,12 +346,23 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             val result = DivoApi.paymentRepository.getPayments()
             if (result is DivoResult.Success) {
                 val payments = result.value.data
+                val context = ApplicationLoader.applicationContext
+                // Фиксированная шкала из схемы: в час / в смену / за съёмочный день /
+                // за проект / по договоренности. Локальные подписи гарантируют одинаковый
+                // список независимо от того, задеплоена ли новая версия словаря на бэке.
+                val frequencies = listOf(
+                    PaymentFrequencyDto(1, context.getString(R.string.EventPaymentPerHour)),
+                    PaymentFrequencyDto(5, context.getString(R.string.EventPaymentPerShift)),
+                    PaymentFrequencyDto(2, context.getString(R.string.EventPaymentPerShootingDay)),
+                    PaymentFrequencyDto(4, context.getString(R.string.EventPaymentPerProject)),
+                    PaymentFrequencyDto(6, context.getString(R.string.EventPaymentNegotiable)),
+                )
                 setState {
                     copy(
                         paymentTypes = payments.paymentType,
-                        paymentFrequencies = payments.paymentFrequency,
+                        paymentFrequencies = frequencies,
                         selectedPaymentType = payments.paymentType.find { it.title == "Free" },
-                        selectedPaymentFrequency = payments.paymentFrequency.firstOrNull()
+                        selectedPaymentFrequency = frequencies.firstOrNull()
                     )
                 }
             } else {

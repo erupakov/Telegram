@@ -278,6 +278,11 @@
     <string name="EventAmount">Сумма</string>
     <string name="EventPaymentType">Тип оплаты</string>
     <string name="EventChoosePaymentType">Выберите тип оплаты</string>
+    <string name="EventPaymentPerHour">в час</string>
+    <string name="EventPaymentPerShift">в смену</string>
+    <string name="EventPaymentPerShootingDay">за съёмочный день</string>
+    <string name="EventPaymentPerProject">за проект</string>
+    <string name="EventPaymentNegotiable">по договоренности</string>
     <string name="EventRatePlaceholder">100</string>
     <string name="EventCurrency">Валюта</string>
     <string name="EventCurrencyUsd">Доллар</string>

@@ -281,6 +281,11 @@ un modelo</string>
     <string name="EventAmount">Importe</string>
     <string name="EventPaymentType">Tipo de pago</string>
     <string name="EventChoosePaymentType">Seleccione el tipo de pago</string>
+    <string name="EventPaymentPerHour">por hora</string>
+    <string name="EventPaymentPerShift">por turno</string>
+    <string name="EventPaymentPerShootingDay">por día de rodaje</string>
+    <string name="EventPaymentPerProject">por proyecto</string>
+    <string name="EventPaymentNegotiable">por acuerdo</string>
     <string name="EventRatePlaceholder">100</string>
     <string name="EventCurrency">Moneda</string>
     <string name="EventCurrencyUsd">Dólar</string>
