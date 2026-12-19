@@ -83,3 +83,32 @@ enum class SubRole(@StringRes val labelRes: Int) {
     // Audience (E)
     FAN(R.string.SubRoleFan),
 }
+
+/** ID роли A1–E1 для аналитики (§7.2/§7.3) — совпадает с iOS `OnboardingRoleID`. */
+val SubRole.analyticsRoleId: String
+    get() = when (this) {
+        SubRole.MODELING_AGENCY -> "A1"
+        SubRole.FASHION_BRAND -> "A2"
+        SubRole.BRAND_OR_BUSINESS -> "A3"
+        SubRole.BEAUTY_BRAND -> "A4"
+        SubRole.EVENT_AGENCY -> "A5"
+        SubRole.MAGAZINE -> "A6"
+        SubRole.SCOUT -> "B1"
+        SubRole.BOOKER -> "B2"
+        SubRole.CASTING_DIRECTOR -> "B3"
+        SubRole.TALENT_MANAGER -> "B4"
+        SubRole.PHOTOGRAPHER -> "C1"
+        SubRole.STYLIST -> "C2"
+        SubRole.MUA -> "C3"
+        SubRole.HAIR_STYLIST -> "C4"
+        SubRole.VIDEOGRAPHER -> "C5"
+        SubRole.CREATIVE_DIRECTOR -> "C6"
+        SubRole.FASHION_DESIGNER -> "C7"
+        SubRole.STUDIO -> "C8"
+        SubRole.MODEL -> "D1"
+        SubRole.NEW_TALENT -> "D2"
+        SubRole.ACTOR -> "D3"
+        SubRole.DANCER -> "D4"
+        SubRole.SINGER -> "D5"
+        SubRole.FAN -> "E1"
+    }
