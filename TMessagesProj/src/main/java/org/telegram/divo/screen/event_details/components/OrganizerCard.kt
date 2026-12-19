@@ -1,6 +1,7 @@
 package org.telegram.divo.screen.event_details.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -34,6 +35,7 @@ fun OrganizerCard(
     name: String,
     isVerified: Boolean,
     status: String,
+    onNameClick: (() -> Unit)? = null,
 ) {
     Surface(
         modifier = Modifier
@@ -72,12 +74,18 @@ fun OrganizerCard(
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        // Название организатора кликабельно — переход в его профиль.
                         Text(
                             text = "@$name",
                             style = AppTheme.typography.bodyLarge,
                             color = AppTheme.colors.textPrimary,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = if (onNameClick != null) {
+                                Modifier.clickable(onClick = onNameClick)
+                            } else {
+                                Modifier
+                            }
                         )
                         Spacer(Modifier.width(4.dp))
                         if (isVerified) {

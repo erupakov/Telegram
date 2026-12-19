@@ -332,7 +332,6 @@ private fun State.toEventModelAttributes(): EventModelAttributes {
         hairColors = parseList(hairColor.value),
         hairLengths = parseList(hairLength.value),
         eyeColors = parseList(eyeColor.value),
-        skinColors = parseList(skinColor.value),
         measuringSystem = DivoSettings.measuringSystem,
         selectionFormat = selectionFormat.takeIf { it.isNotBlank() },
         targetGender = targetGender.takeIf { it.isNotBlank() }

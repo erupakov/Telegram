@@ -209,23 +209,6 @@ fun SecondPage(
 
         Spacer(Modifier.height(16.dp))
 
-        ParameterItem(
-            param = state.skinColor.copy(
-                value = if (state.skinColor.value.isEmpty()) stringResource(R.string.AllColorsLabel)
-                        else state.skinColor.getFormatedOptions()
-            ),
-            onClick = {
-                openSheet(
-                    ParametersType.SKIN_COLOR,
-                    listOf(context.getString(R.string.AllColorsLabel)) + state.skinColorOptions.map { it.title.orEmpty() },
-                    state.skinColor.value,
-                    true
-                )
-            }
-        )
-
-        Spacer(Modifier.height(16.dp))
-
         SwitchItem(
             text = stringResource(R.string.EventNdaRequired),
             checked = state.isNdaRequired,
@@ -248,6 +231,7 @@ fun SecondPage(
             } else null,
             initialValue = currentValue,
             iconClose = R.drawable.ic_divo_back,
+            showEndButton = false,
             useNumericRangeUi = true,
             onDismiss = { showParametersSheet = false },
             onSave = { selectedValue ->
@@ -261,7 +245,6 @@ fun SecondPage(
                         ParametersType.HAIR_LENGTH -> Intent.OnHairLengthChanged(state.hairLength.copy(value = selectedValue))
                         ParametersType.HAIR_COLOR -> Intent.OnHairColorChanged(state.hairColor.copy(value = selectedValue))
                         ParametersType.EYE_COLOR -> Intent.OnEyeColorChanged(state.eyeColor.copy(value = selectedValue))
-                        ParametersType.SKIN_COLOR -> Intent.OnSkinColorChanged(state.skinColor.copy(value = selectedValue))
                         ParametersType.SELECTION_FORMAT -> Intent.OnSelectionFormatChanged(SelectionFormat.idFor(selectedValue).orEmpty())
                         ParametersType.TARGET_GENDER -> Intent.OnTargetGenderChanged(TargetGender.idFor(selectedValue).orEmpty())
                         else -> {
@@ -280,7 +263,6 @@ fun SecondPage(
                         ParametersType.HAIR_LENGTH -> Intent.OnHairLengthChanged(state.hairLength.copy(value = ""))
                         ParametersType.HAIR_COLOR -> Intent.OnHairColorChanged(state.hairColor.copy(value = ""))
                         ParametersType.EYE_COLOR -> Intent.OnEyeColorChanged(state.eyeColor.copy(value = ""))
-                        ParametersType.SKIN_COLOR -> Intent.OnSkinColorChanged(state.skinColor.copy(value = ""))
                         ParametersType.SELECTION_FORMAT -> Intent.OnSelectionFormatChanged("")
                         ParametersType.TARGET_GENDER -> Intent.OnTargetGenderChanged("")
                         else -> {

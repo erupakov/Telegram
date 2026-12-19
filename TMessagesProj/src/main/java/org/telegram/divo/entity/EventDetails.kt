@@ -84,7 +84,6 @@ data class EventModelAttributes(
     val hairColors: List<String>,
     val hairLengths: List<String>,
     val eyeColors: List<String>,
-    val skinColors: List<String>,
     val measuringSystem: String?,
     /** How the casting takes place: open_call, go_see_invite_only, online_self_tape, client_casting, agency_casting */
     val selectionFormat: String? = null,

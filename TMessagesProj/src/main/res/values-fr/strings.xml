@@ -246,7 +246,7 @@ un modèle</string>
     <string name="NoEventsYet">Il n\'y pas encore d\'événements</string>
     <string name="CreateEvent">Créer un événement</string>
     <string name="EventType">Type d\'événement</string>
-    <string name="EventName">Nom de l\'événement *</string>
+    <string name="EventName">Nom de la marque ou de l\'événement *</string>
     <string name="EventDescription">Description *</string>
     <string name="EventDescriptionAbout">Description de l\'événement</string>
     <string name="EventDate">Date de l\'événement *</string>
@@ -280,6 +280,11 @@ un modèle</string>
     <string name="EventAmount">Montant</string>
     <string name="EventPaymentType">Type de paiement</string>
     <string name="EventChoosePaymentType">Sélectionnez le type de paiement</string>
+    <string name="EventPaymentPerHour">par heure</string>
+    <string name="EventPaymentPerShift">par poste</string>
+    <string name="EventPaymentPerShootingDay">par jour de tournage</string>
+    <string name="EventPaymentPerProject">par projet</string>
+    <string name="EventPaymentNegotiable">par accord</string>
     <string name="EventRatePlaceholder">100</string>
     <string name="EventCurrency">Devise</string>
     <string name="EventCurrencyUsd">Dollar</string>

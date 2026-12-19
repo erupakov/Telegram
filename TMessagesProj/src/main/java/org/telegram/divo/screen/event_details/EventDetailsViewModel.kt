@@ -52,6 +52,7 @@ class EventDetailsViewModel(
                 sendEffect(NavigateToParams)
             }
             is EventDetailsIntent.OnPrevEventClicked -> sendEffect(NavigateToPrevEvent(intent.eventId))
+            is EventDetailsIntent.OnOrganizerClicked -> sendEffect(NavigateToOrganizerProfile(intent.userId))
             EventDetailsIntent.OnLikeClicked -> handleLikeClicked()
             EventDetailsIntent.OnFavouriteClicked -> handleFavouriteClicked()
             EventDetailsIntent.OnLoad -> loadData()

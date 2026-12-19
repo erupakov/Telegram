@@ -73,7 +73,6 @@ fun EventFilterBottomSheet(
     var draftHairLength by remember { mutableStateOf(currentFilters.hairLength) }
     var draftHairColor by remember { mutableStateOf(currentFilters.hairColor) }
     var draftEyeColor by remember { mutableStateOf(currentFilters.eyeColor) }
-    var draftSkinColor by remember { mutableStateOf(currentFilters.skinColor) }
 
     var showTypePickerSheet by remember { mutableStateOf(false) }
     var showAgeSheet by remember { mutableStateOf(false) }
@@ -180,7 +179,6 @@ fun EventFilterBottomSheet(
                         ParametersType.HAIR_LENGTH -> draftHairLength = draftHairLength.copy(value = selectedValue)
                         ParametersType.HAIR_COLOR -> draftHairColor = draftHairColor.copy(value = selectedValue)
                         ParametersType.EYE_COLOR -> draftEyeColor = draftEyeColor.copy(value = selectedValue)
-                        ParametersType.SKIN_COLOR -> draftSkinColor = draftSkinColor.copy(value = selectedValue)
                         else -> {
                             draftBlockParams = draftBlockParams.map { item ->
                                 if (item.type == paramType) item.copy(value = selectedValue) else item
@@ -196,7 +194,6 @@ fun EventFilterBottomSheet(
                         ParametersType.HAIR_LENGTH -> draftHairLength = draftHairLength.copy(value = "")
                         ParametersType.HAIR_COLOR -> draftHairColor = draftHairColor.copy(value = "")
                         ParametersType.EYE_COLOR -> draftEyeColor = draftEyeColor.copy(value = "")
-                        ParametersType.SKIN_COLOR -> draftSkinColor = draftSkinColor.copy(value = "")
                         else -> {
                             draftBlockParams = draftBlockParams.map { item ->
                                 if (item.type == paramType) item.copy(value = "") else item
@@ -226,7 +223,6 @@ fun EventFilterBottomSheet(
             draftHairLength = draftHairLength.copy(value = "")
             draftHairColor = draftHairColor.copy(value = "")
             draftEyeColor = draftEyeColor.copy(value = "")
-            draftSkinColor = draftSkinColor.copy(value = "")
             onReset()
         },
     ) {
@@ -308,11 +304,6 @@ fun EventFilterBottomSheet(
                         param = draftEyeColor.copy(value = if (draftEyeColor.value.isEmpty()) stringResource(R.string.AllColorsLabel) else draftEyeColor.getFormatedOptions()),
                         onClick = { openBottomSheet(draftEyeColor.type, listOf(context.getString(R.string.AllColorsLabel)) + uiState.eyeColorOptions.map { it.title.orEmpty() }, draftEyeColor.value) }
                     )
-                    Spacer(Modifier.height(16.dp))
-                    ParameterItem(
-                        param = draftSkinColor.copy(value = if (draftSkinColor.value.isEmpty()) stringResource(R.string.AllColorsLabel) else draftSkinColor.getFormatedOptions()),
-                        onClick = { openBottomSheet(draftSkinColor.type, listOf(context.getString(R.string.AllColorsLabel)) + uiState.skinColorOptions.map { it.title.orEmpty() }, draftSkinColor.value) }
-                    )
 
                     Spacer(Modifier.height(20.dp))
                     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
@@ -347,7 +338,6 @@ fun EventFilterBottomSheet(
                             hairLength = draftHairLength,
                             hairColor = draftHairColor,
                             eyeColor = draftEyeColor,
-                            skinColor = draftSkinColor,
                         )
                     )
                     onDismiss()

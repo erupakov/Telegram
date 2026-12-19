@@ -40,6 +40,8 @@ sealed class EventDetailsIntent : ViewIntent {
     data class ConfirmWithdraw(val id: Int) : EventDetailsIntent()
     data class OnPrevEventClicked(val eventId: Int) : EventDetailsIntent()
     data class OnPhotoClick(val items: List<GalleryItem>, val id: Int) : EventDetailsIntent()
+    /** Тап по названию организатора в карточке события. */
+    data class OnOrganizerClicked(val userId: Int) : EventDetailsIntent()
 }
 
 sealed class EventDetailsEffect : ViewEffect {
@@ -54,4 +56,5 @@ sealed class EventDetailsEffect : ViewEffect {
     data object ApplicationsClosed : EventDetailsEffect()
     data class ShowError(val message: String, val canRetry: Boolean = true) : EventDetailsEffect()
     data class ActionChanged(val resDrawableId: Int, val resStringId: Int) : EventDetailsEffect()
+    data class NavigateToOrganizerProfile(val userId: Int) : EventDetailsEffect()
 }

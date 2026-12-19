@@ -90,6 +90,7 @@ fun EventDetailsScreen(
     onApplyConfirmation: (Int) -> Unit,
     onEventDeleted: () -> Unit,
     onBack: () -> Unit,
+    onNavigateToOrganizerProfile: (Int) -> Unit,
 ) {
     val uiState = viewModel.state.collectAsState().value
     val context = LocalContext.current
@@ -125,6 +126,7 @@ fun EventDetailsScreen(
                 is EventDetailsEffect.NavigateToApplyConfirmation -> onApplyConfirmation(action.eventId)
                 is EventDetailsEffect.ShowWithdrawConfirmation -> { withdrawEventId = action.eventId }
                 is EventDetailsEffect.NavigateToPrevEvent -> { onPrevEventClicked(action.id) }
+                is EventDetailsEffect.NavigateToOrganizerProfile -> onNavigateToOrganizerProfile(action.userId)
                 EventDetailsEffect.ApplicationsClosed -> {
                     snackbarState.show(
                         SnackbarEvent.Success(applicationsClosedText)
@@ -428,11 +430,16 @@ private fun EventDetailsContent(
                 if (!organizerName.isNullOrBlank()) {
                     item(key = "organizer") {
                         Spacer(Modifier.height(16.dp))
+                        // По клику на название — профиль организатора (у сотрудника агентства это аккаунт агентства).
+                        val organizerId = uiState.eventDetails?.displayOrganizer?.id
                         OrganizerCard(
                             avatarModel = uiState.eventDetails?.displayOrganizer?.avatar?.fullUrl ?: uiState.eventDetails?.displayOrganizer?.photo?.fullUrl,
                             name = organizerName,
                             status = "",
-                            isVerified = uiState.eventDetails?.displayOrganizer?.isVerified == true
+                            isVerified = uiState.eventDetails?.displayOrganizer?.isVerified == true,
+                            onNameClick = organizerId?.let { id ->
+                                { onIntent(EventDetailsIntent.OnOrganizerClicked(id)) }
+                            }
                         )
                     }
                 }

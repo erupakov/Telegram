@@ -1,5 +1,7 @@
 package org.telegram.divo.components.bottomsheets
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -76,6 +78,8 @@ fun ParameterBottomSheet(
     optionIndent: ((String) -> Int)? = null,
     initialValue: String = "",
     iconClose: Int = R.drawable.ic_divo_back,
+    /** Показывать ли кнопку справа в шапке (крестик/сброс). */
+    showEndButton: Boolean = true,
     useNumericRangeUi: Boolean = false,
     valuesInMetric: Boolean = false,
     onDismiss: () -> Unit,
@@ -168,6 +172,7 @@ fun ParameterBottomSheet(
         iconClose = iconClose,
         isSaveMode = false,
         isApplyEnable = false,
+        showEndButton = showEndButton,
         onDismiss = onDismiss,
         contentPadding = PaddingValues(horizontal = 16.dp),
         onReset = onDelete
@@ -176,123 +181,137 @@ fun ParameterBottomSheet(
 
         val itemHeight = 40.dp
         Column(modifier = Modifier.fillMaxSize()) {
-            if (isAgePicker) {
-                AgeRangeSelector(
-                    minAge = selectedMinAge,
-                    maxAge = selectedMaxAge,
-                    onAgeChange = { newMin, newMax ->
-                        selectedMinAge = newMin
-                        selectedMaxAge = newMax
-                    }
-                )
-            } else if (isNumericRangePicker && numericFilterBounds != null) {
-                NumericRangeSelector(
-                    bounds = numericFilterBounds,
-                    minVal = selectedMinNumeric,
-                    maxVal = selectedMaxNumeric,
-                    onValueChange = { newMin, newMax ->
-                        selectedMinNumeric = newMin
-                        selectedMaxNumeric = newMax
-                    }
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(AppTheme.colors.onBackground)
-                        .padding(horizontal = 16.dp),
-                    contentAlignment = Alignment.Center
-                ) {
+            val optionsScrollState = rememberScrollState()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .then(
+                        if (options.isNullOrEmpty()) {
+                            Modifier
+                        } else {
+                            Modifier.verticalScroll(optionsScrollState)
+                        }
+                    )
+            ) {
+                if (isAgePicker) {
+                    AgeRangeSelector(
+                        minAge = selectedMinAge,
+                        maxAge = selectedMaxAge,
+                        onAgeChange = { newMin, newMax ->
+                            selectedMinAge = newMin
+                            selectedMaxAge = newMax
+                        }
+                    )
+                } else if (isNumericRangePicker && numericFilterBounds != null) {
+                    NumericRangeSelector(
+                        bounds = numericFilterBounds,
+                        minVal = selectedMinNumeric,
+                        maxVal = selectedMaxNumeric,
+                        onValueChange = { newMin, newMax ->
+                            selectedMinNumeric = newMin
+                            selectedMaxNumeric = newMax
+                        }
+                    )
+                } else {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(itemHeight)
-                            .padding(horizontal = 8.dp)
-                            .clip(RoundedCornerShape(41.dp))
-                            .background(Color(0xFFEBEBEB), RoundedCornerShape(8.dp))
-                    )
-
-                    if (isDatePicker) {
-                        val currentYear = Calendar.getInstance().get(Calendar.YEAR)
-                        val maxYear = currentYear - 14
-
-                        val daysList = (1..daysInMonth).map { it.toString().padStart(2, '0') }
-                        val monthsList = (1..12).map { it.toString().padStart(2, '0') }
-                        val yearsList = (1950..maxYear).map { it.toString() }.reversed()
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            DivoWheelPicker(
-                                items = daysList,
-                                initialIndex = daysList.indexOf(selectedDay).coerceAtLeast(0),
-                                isCyclic = false,
-                                modifier = Modifier.weight(1f),
-                                onItemSelected = { _, item -> selectedDay = item }
-                            )
-                            DivoWheelPicker(
-                                items = monthsList,
-                                initialIndex = monthsList.indexOf(selectedMonth).coerceAtLeast(0),
-                                isCyclic = false,
-                                modifier = Modifier.weight(1f),
-                                onItemSelected = { _, item -> selectedMonth = item }
-                            )
-                            DivoWheelPicker(
-                                items = yearsList,
-                                initialIndex = yearsList.indexOf(selectedYear).coerceAtLeast(0),
-                                isCyclic = false,
-                                modifier = Modifier.weight(1f),
-                                onItemSelected = { _, item -> selectedYear = item }
-                            )
-                        }
-                    } else if (!options.isNullOrEmpty()) {
-                        OptionsBlock(
-                            items = options,
-                            selectedItems = selectedOptions,
-                            indentFor = optionIndent ?: { 0 },
-                            onClick = { clickedItem ->
-                                if (isMultiSelect) {
-                                    val defaultOption =
-                                        options.first() // Наш пункт "Все" (первый в списке)
-
-                                    if (clickedItem == defaultOption) {
-                                        // 1. Если выбрали "Все" -> убираем остальные галочки
-                                        selectedOptions = setOf(defaultOption)
-                                    } else {
-                                        // 2. Если кликают по другим пунктам
-                                        val newSelection =
-                                            if (selectedOptions.contains(clickedItem)) {
-                                                selectedOptions - clickedItem // Снимаем галочку
-                                            } else {
-                                                // Ставим галочку + заодно убираем галочку с "Все"
-                                                (selectedOptions - defaultOption) + clickedItem
-                                            }
-
-                                        // 3. Если после клика не осталось ни одной галочки -> возвращаем на "Все"
-                                        val transformed = selectionTransform?.invoke(clickedItem, newSelection) ?: newSelection
-                                        selectedOptions = transformed.ifEmpty { setOf(defaultOption) }
-                                    }
-                                } else {
-                                    // Логика одиночного выбора остается простой
-                                    selectedOptions = setOf(clickedItem)
-                                }
-                            }
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(AppTheme.colors.onBackground)
+                            .padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(itemHeight)
+                                .padding(horizontal = 8.dp)
+                                .clip(RoundedCornerShape(41.dp))
+                                .background(Color(0xFFEBEBEB), RoundedCornerShape(8.dp))
                         )
-                    } else {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            DivoWheelPicker(
-                                items = integerParts,
-                                initialIndex = integerParts.indexOf(selectedIntPart)
-                                    .coerceAtLeast(0),
-                                isCyclic = true,
-                                modifier = Modifier.width(140.dp),
-                                onItemSelected = { _, item -> selectedIntPart = item }
+
+                        if (isDatePicker) {
+                            val currentYear = Calendar.getInstance().get(Calendar.YEAR)
+                            val maxYear = currentYear - 14
+
+                            val daysList = (1..daysInMonth).map { it.toString().padStart(2, '0') }
+                            val monthsList = (1..12).map { it.toString().padStart(2, '0') }
+                            val yearsList = (1950..maxYear).map { it.toString() }.reversed()
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                DivoWheelPicker(
+                                    items = daysList,
+                                    initialIndex = daysList.indexOf(selectedDay).coerceAtLeast(0),
+                                    isCyclic = false,
+                                    modifier = Modifier.weight(1f),
+                                    onItemSelected = { _, item -> selectedDay = item }
+                                )
+                                DivoWheelPicker(
+                                    items = monthsList,
+                                    initialIndex = monthsList.indexOf(selectedMonth).coerceAtLeast(0),
+                                    isCyclic = false,
+                                    modifier = Modifier.weight(1f),
+                                    onItemSelected = { _, item -> selectedMonth = item }
+                                )
+                                DivoWheelPicker(
+                                    items = yearsList,
+                                    initialIndex = yearsList.indexOf(selectedYear).coerceAtLeast(0),
+                                    isCyclic = false,
+                                    modifier = Modifier.weight(1f),
+                                    onItemSelected = { _, item -> selectedYear = item }
+                                )
+                            }
+                        } else if (!options.isNullOrEmpty()) {
+                            OptionsBlock(
+                                items = options,
+                                selectedItems = selectedOptions,
+                                indentFor = optionIndent ?: { 0 },
+                                onClick = { clickedItem ->
+                                    if (isMultiSelect) {
+                                        val defaultOption =
+                                            options.first() // Наш пункт "Все" (первый в списке)
+
+                                        if (clickedItem == defaultOption) {
+                                            // 1. Если выбрали "Все" -> убираем остальные галочки
+                                            selectedOptions = setOf(defaultOption)
+                                        } else {
+                                            // 2. Если кликают по другим пунктам
+                                            val newSelection =
+                                                if (selectedOptions.contains(clickedItem)) {
+                                                    selectedOptions - clickedItem // Снимаем галочку
+                                                } else {
+                                                    // Ставим галочку + заодно убираем галочку с "Все"
+                                                    (selectedOptions - defaultOption) + clickedItem
+                                                }
+
+                                            // 3. Если после клика не осталось ни одной галочки -> возвращаем на "Все"
+                                            val transformed = selectionTransform?.invoke(clickedItem, newSelection) ?: newSelection
+                                            selectedOptions = transformed.ifEmpty { setOf(defaultOption) }
+                                        }
+                                    } else {
+                                        // Логика одиночного выбора остается простой
+                                        selectedOptions = setOf(clickedItem)
+                                    }
+                                }
                             )
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                DivoWheelPicker(
+                                    items = integerParts,
+                                    initialIndex = integerParts.indexOf(selectedIntPart)
+                                        .coerceAtLeast(0),
+                                    isCyclic = true,
+                                    modifier = Modifier.width(140.dp),
+                                    onItemSelected = { _, item -> selectedIntPart = item }
+                                )
+                            }
                         }
                     }
                 }

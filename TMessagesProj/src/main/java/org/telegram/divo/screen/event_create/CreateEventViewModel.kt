@@ -14,6 +14,7 @@ import org.telegram.divo.common.utils.uriToFile
 import org.telegram.divo.components.items.ParametersType
 import org.telegram.divo.components.items.ProfileParameter
 import org.telegram.divo.dal.dto.event.toCreateEventRequest
+import org.telegram.divo.dal.dto.payment.PaymentFrequencyDto
 import org.telegram.divo.dal.network.DivoApi
 import org.telegram.divo.dal.network.DivoResult
 import org.telegram.divo.dal.network.getErrorMessage
@@ -25,6 +26,7 @@ import org.telegram.divo.entity.TargetGender
 import org.telegram.divo.entity.UploadedFile
 import org.telegram.divo.screen.search.LocalCity
 import org.telegram.messenger.ApplicationLoader
+import org.telegram.messenger.R
 
 class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
 
@@ -53,7 +55,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
                         hairLengthOptions = dict.hairLength.orEmpty(),
                         hairColorOptions  = dict.hairColor.orEmpty(),
                         eyeColorOptions   = dict.eyeColor.orEmpty(),
-                        skinColorOptions  = dict.skinColor.orEmpty()
                     )
                 }
             }
@@ -110,7 +111,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             is Intent.OnHairLengthChanged -> setState { copy(hairLength = intent.param) }
             is Intent.OnHairColorChanged -> setState { copy(hairColor = intent.param) }
             is Intent.OnEyeColorChanged -> setState { copy(eyeColor = intent.param) }
-            is Intent.OnSkinColorChanged -> setState { copy(skinColor = intent.param) }
             is Intent.OnBlockParamChanged -> setState {
                 val base = blockParams.ifEmpty { getDefaultBlockParams() }
                 copy(blockParams = base.map {
@@ -201,7 +201,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
         val hairLengthValue = attrs?.hairLengths?.joinToString(", ") ?: ""
         val hairColorValue = attrs?.hairColors?.joinToString(", ") ?: ""
         val eyeColorValue = attrs?.eyeColors?.joinToString(", ") ?: ""
-        val skinColorValue = attrs?.skinColors?.joinToString(", ") ?: ""
 
         val address = event.address
         val cityObj = allCities.find {
@@ -252,7 +251,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             hairLength = hairLength.copy(value = hairLengthValue),
             hairColor = hairColor.copy(value = hairColorValue),
             eyeColor = eyeColor.copy(value = eyeColorValue),
-            skinColor = skinColor.copy(value = skinColorValue),
             blockParams = listOf(
                 ProfileParameter(ParametersType.AGE, rangeToStr(ParametersType.AGE, attrs?.ageFrom, attrs?.ageTo)),
                 ProfileParameter(ParametersType.HEIGHT, rangeToStr(ParametersType.HEIGHT, attrs?.heightFrom, attrs?.heightTo)),
@@ -344,12 +342,23 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             val result = DivoApi.paymentRepository.getPayments()
             if (result is DivoResult.Success) {
                 val payments = result.value.data
+                val context = ApplicationLoader.applicationContext
+                // Фиксированная шкала из схемы: в час / в смену / за съёмочный день /
+                // за проект / по договоренности. Локальные подписи гарантируют одинаковый
+                // список независимо от того, задеплоена ли новая версия словаря на бэке.
+                val frequencies = listOf(
+                    PaymentFrequencyDto(1, context.getString(R.string.EventPaymentPerHour)),
+                    PaymentFrequencyDto(5, context.getString(R.string.EventPaymentPerShift)),
+                    PaymentFrequencyDto(2, context.getString(R.string.EventPaymentPerShootingDay)),
+                    PaymentFrequencyDto(4, context.getString(R.string.EventPaymentPerProject)),
+                    PaymentFrequencyDto(6, context.getString(R.string.EventPaymentNegotiable)),
+                )
                 setState {
                     copy(
                         paymentTypes = payments.paymentType,
-                        paymentFrequencies = payments.paymentFrequency,
+                        paymentFrequencies = frequencies,
                         selectedPaymentType = payments.paymentType.find { it.title == "Free" },
-                        selectedPaymentFrequency = payments.paymentFrequency.firstOrNull()
+                        selectedPaymentFrequency = frequencies.firstOrNull()
                     )
                 }
             } else {
