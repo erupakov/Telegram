@@ -343,7 +343,7 @@ private fun CurrencyDropdown(
                     modifier = Modifier.background(Color.Transparent),
                     text = {
                         Text(
-                            text = stringResource(option.titleRes),
+                            text = "${option.code} — ${stringResource(option.titleRes)}",
                             style = AppTheme.typography.bodyLarge,
                             color = if (option.code == selected.code) AppTheme.colors.accentOrange
                                     else AppTheme.colors.textPrimary
