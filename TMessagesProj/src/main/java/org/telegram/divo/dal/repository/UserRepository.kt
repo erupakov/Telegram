@@ -269,8 +269,13 @@ class UserRepository(
             apply()
         }
         
-        if (info.role != org.telegram.divo.entity.RoleType.UNKNOWN) {
-            DivoAnalytics.setUserProperty("user_role", info.role.value)
+        // §7.2: GA4 User-ID = внутренний id аккаунта; city_id — GeoNames id города профиля;
+        // user_role/role_category — ID роли онбординга (A1–E1), если он известен.
+        org.telegram.divo.analytics.AnalyticsUserProperties.setUserId(info.id)
+        org.telegram.divo.analytics.AnalyticsUserProperties.setCityId(info.city?.id)
+        org.telegram.divo.analytics.AnalyticsUserProperties.roleId?.let { roleId ->
+            DivoAnalytics.setUserProperty("user_role", roleId)
+            DivoAnalytics.setUserProperty("role_category", org.telegram.divo.analytics.AnalyticsUserProperties.roleCategory(roleId))
         }
         
         scope.launch {

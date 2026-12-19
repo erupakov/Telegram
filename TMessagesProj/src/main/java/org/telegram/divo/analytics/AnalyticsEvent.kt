@@ -21,7 +21,9 @@ sealed class AnalyticsEvent(
     // ==========================================
     class OnboardingStarted : AnalyticsEvent("onboarding_started")
     class OnboardingSkipped : AnalyticsEvent("onboarding_skipped")
-    class OnboardingCompleted : AnalyticsEvent("onboarding_completed")
+    class OnboardingCompleted @JvmOverloads constructor(intent: String? = null) : AnalyticsEvent("onboarding_completed") {
+        init { intent?.takeIf { it.isNotBlank() }?.let { parameters["intent"] = it } }
+    }
     class TermsAccepted : AnalyticsEvent("terms_accepted")
     class TermsDeclined : AnalyticsEvent("terms_declined")
     class TermsLinkClicked : AnalyticsEvent("terms_link_clicked")
@@ -50,7 +52,9 @@ sealed class AnalyticsEvent(
         init { parameters["error_message"] = error }
     }
     
-    class SignUpComplete : AnalyticsEvent("sign_up_complete")
+    class SignUpComplete @JvmOverloads constructor(role: String? = null) : AnalyticsEvent("sign_up_complete") {
+        init { role?.takeIf { it.isNotBlank() }?.let { parameters["role"] = it } }
+    }
     class SignInComplete(method: String) : AnalyticsEvent("sign_in_complete") {
         init { parameters["method"] = method }
     }
@@ -266,6 +270,13 @@ sealed class AnalyticsEvent(
         }
     }
     
+    /** follow_toggled (§7.3): подписка/отписка от профиля. key action категории audience. */
+    class FollowToggled(targetUserId: Long, isFollowed: Boolean) : AnalyticsEvent("follow_toggled") {
+        init {
+            parameters["target_user_id"] = targetUserId
+            parameters["is_followed"] = isFollowed
+        }
+    }
     class LikeToggled(targetUserId: Long, isLiked: Boolean, screenName: String? = null) : AnalyticsEvent("like_toggled", screenName) {
         init {
             parameters["target_user_id"] = targetUserId

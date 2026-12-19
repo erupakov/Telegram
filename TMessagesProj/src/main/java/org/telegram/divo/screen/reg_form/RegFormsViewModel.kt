@@ -400,7 +400,8 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                     val dummyAuth = TLRPC.TL_auth_authorization().apply {
                         user = profileUpdateResult ?: tgUser
                     }
-                    DivoAnalytics.logEvent(AnalyticsEvent.SignUpComplete())
+                    org.telegram.divo.analytics.AnalyticsUserProperties.setSignupDate()
+                    DivoAnalytics.logEvent(AnalyticsEvent.SignUpComplete(role = org.telegram.divo.analytics.AnalyticsUserProperties.roleId))
                     sendEffect(RegFormsEffect.FinishRegistration(dummyAuth))
                 } catch (e: Exception) {
                     e.printStackTrace()
