@@ -111,6 +111,7 @@ fun SettingsNavGraph(
             EventDetailsNavGraph(
                 eventId = eventId,
                 screenName = "Settings",
+                onNavigateToOrganizerProfile = { nav.navigate(SettingsRoute.Profile.createRoute(it)) },
                 onEventDeleted = { nav.popBackStackOrElse() },
                 onNavigateBack = { nav.popBackStackOrElse() },
             )

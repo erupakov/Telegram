@@ -52,6 +52,7 @@ fun EventDetailsNavGraph(
     isOwnProfile: Boolean = false,
     screenName: String = "EventDetails",
     onNavigateToEditEvent: (Int) -> Unit = {},
+    onNavigateToOrganizerProfile: (Int) -> Unit = {},
     onEventDeleted: () -> Unit = {},
     onNavigateBack: () -> Unit,
     onNavControllerReady: (NavController) -> Unit = {},
@@ -93,6 +94,7 @@ fun EventDetailsNavGraph(
                     nav.navigate(EventDetailsRoute.Params.route)
                 },
                 onEditEvent = onNavigateToEditEvent,
+                onNavigateToOrganizerProfile = onNavigateToOrganizerProfile,
                 onPrevEventClicked = {
                     nav.navigate(EventDetailsRoute.Detail.createRoute(it))
                 },

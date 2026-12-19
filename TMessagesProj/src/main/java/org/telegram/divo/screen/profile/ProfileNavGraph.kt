@@ -313,6 +313,7 @@ fun ProfileNavGraph(
                 isOwnProfile = isOwnProfile,
                 screenName = "Profile",
                 onNavigateToEditEvent = { nav.navigate(ProfileRoute.CreateEvent.createRoute(it)) },
+                onNavigateToOrganizerProfile = { nav.navigate(ProfileRoute.Profile.createRoute(it)) },
                 onEventDeleted = {
                     nav.previousBackStackEntry?.savedStateHandle?.set("needsRefresh", true)
                     nav.popBackStackOrElse(onNavigateBack)

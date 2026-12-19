@@ -68,6 +68,10 @@ class FragmentEventDetails : BaseFragment() {
                         eventId = targetEventId,
                         isOwnProfile = false,
                         screenName = "EventDetails",
+                        // Отдельный фрагмент (диплинк на событие) — профиль открываем таким же отдельным фрагментом.
+                        onNavigateToOrganizerProfile = {
+                            presentFragment(org.telegram.divo.screen.profile.FragmentProfileN.newInstance(it))
+                        },
                         onNavigateBack = { finishFragment() },
                         onNavControllerReady = { nav -> navController = nav }
                     )
