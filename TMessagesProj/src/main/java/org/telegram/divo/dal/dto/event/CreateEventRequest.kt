@@ -201,7 +201,6 @@ fun State.toCreateEventRequest(
         hairColor = getAppearanceIds(hairColorOptions, hairColor.value),
         hairLength = getAppearanceIds(hairLengthOptions, hairLength.value),
         eyeColor = getAppearanceIds(eyeColorOptions, eyeColor.value),
-        skinColor = getAppearanceIds(skinColorOptions, skinColor.value),
         selectionFormat = selectionFormat.takeIf { it.isNotBlank() },
         targetGender = targetGender.takeIf { it.isNotBlank() && it != org.telegram.divo.entity.TargetGender.ALL_ID }
     )
@@ -239,7 +238,6 @@ class CreateEventRequest(
     @SerializedName("hairColor") val hairColor: List<Int>?,
     @SerializedName("hairLength") val hairLength: List<Int>?,
     @SerializedName("eyeColor") val eyeColor: List<Int>?,
-    @SerializedName("skinColor") val skinColor: List<Int>?,
     // How the casting takes place; one of the server's selection format ids
     @SerializedName("selectionFormat") val selectionFormat: String? = null,
     // Target gender of the casting; one of the server's target gender ids

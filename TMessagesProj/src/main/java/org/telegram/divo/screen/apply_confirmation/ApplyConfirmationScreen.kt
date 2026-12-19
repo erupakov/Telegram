@@ -499,14 +499,6 @@ private fun ParametersCard(event: EventDetails, userInfo: UserInfo?) {
         rows.add(ParamRowData(stringResource(R.string.ParamEyeColor), reqEyeColorStr, isMatch, mismatchText))
     }
 
-    if (attrs.skinColors.isNotEmpty()) {
-        val userSkinColor = appearance?.skinColor?.title
-        val reqSkinColorStr = attrs.skinColors.joinToString(", ") { it.replaceFirstChar { char -> char.uppercase() } }
-        val isMatch = userSkinColor != null && attrs.skinColors.any { it.equals(userSkinColor, ignoreCase = true) }
-        val mismatchText = if (isMatch) null else stringResource(R.string.MismatchSkinColor)
-        rows.add(ParamRowData(stringResource(R.string.ParamSkinColor), reqSkinColorStr, isMatch, mismatchText))
-    }
-
     if (rows.isEmpty()) return
 
     val hasMismatch = rows.any { !it.isMatch }

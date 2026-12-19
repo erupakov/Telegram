@@ -39,12 +39,10 @@ data class State(
     val hairLength: ProfileParameter = ProfileParameter(ParametersType.HAIR_LENGTH, ""),
     val hairColor: ProfileParameter = ProfileParameter(ParametersType.HAIR_COLOR, ""),
     val eyeColor: ProfileParameter = ProfileParameter(ParametersType.EYE_COLOR, ""),
-    val skinColor: ProfileParameter = ProfileParameter(ParametersType.SKIN_COLOR, ""),
     val blockParams: List<ProfileParameter> = listOf(),
     val hairLengthOptions: List<AppearanceItem> = emptyList(),
     val hairColorOptions: List<AppearanceItem> = emptyList(),
     val eyeColorOptions: List<AppearanceItem> = emptyList(),
-    val skinColorOptions: List<AppearanceItem> = emptyList(),
 
     val eventRequirements: String = "",
     val isNdaRequired: Boolean = false,
@@ -135,7 +133,6 @@ sealed interface Intent : ViewIntent {
     data class OnHairLengthChanged(val param: ProfileParameter) : Intent
     data class OnHairColorChanged(val param: ProfileParameter) : Intent
     data class OnEyeColorChanged(val param: ProfileParameter) : Intent
-    data class OnSkinColorChanged(val param: ProfileParameter) : Intent
     data class OnBlockParamChanged(val param: ProfileParameter) : Intent
     data class OnRequirementsChanged(val value: String) : Intent
     data class OnNdaToggled(val value: Boolean) : Intent

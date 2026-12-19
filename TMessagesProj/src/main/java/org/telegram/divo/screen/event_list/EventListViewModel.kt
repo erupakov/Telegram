@@ -329,12 +329,11 @@ class EventListViewModel :
                 val matchesHairLength = matchValues(filters.hairLength.value, attrs?.hairLengths ?: emptyList())
                 val matchesHairColor = matchValues(filters.hairColor.value, attrs?.hairColors ?: emptyList())
                 val matchesEyeColor = matchValues(filters.eyeColor.value, attrs?.eyeColors ?: emptyList())
-                val matchesSkinColor = matchValues(filters.skinColor.value, attrs?.skinColors ?: emptyList())
 
                 matchesQuery && matchesType && matchesCity && matchesPaid && 
                 matchesAge && matchesHeight && matchesWaist && matchesHips && 
                 matchesShoe && matchesBreast && matchesHairLength && 
-                matchesHairColor && matchesEyeColor && matchesSkinColor
+                matchesHairColor && matchesEyeColor
             }
         }
         
@@ -452,8 +451,7 @@ class EventListViewModel :
                     copy(
                         hairLengthOptions = dict.hairLength.orEmpty(),
                         hairColorOptions = dict.hairColor.orEmpty(),
-                        eyeColorOptions = dict.eyeColor.orEmpty(),
-                        skinColorOptions = dict.skinColor.orEmpty()
+                        eyeColorOptions = dict.eyeColor.orEmpty()
                     )
                 }
             }

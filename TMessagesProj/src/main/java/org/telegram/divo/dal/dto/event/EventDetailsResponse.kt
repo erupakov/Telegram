@@ -87,7 +87,6 @@ class EventModelAttributesDto(
     @SerializedName("hairColor") val hairColor: List<EventTypeDto>?,
     @SerializedName("hairLength") val hairLength: List<EventTypeDto>?,
     @SerializedName("eyeColor") val eyeColor: List<EventTypeDto>?,
-    @SerializedName("skinColor") val skinColor: List<EventTypeDto>?,
     @SerializedName("measuringSystem") val measuringSystem: String?,
     // How the casting takes place (open_call, go_see_invite_only, …); null on old events
     @SerializedName("selectionFormat") val selectionFormat: String? = null,
@@ -173,7 +172,6 @@ fun EventModelAttributesDto.toEntity() = EventModelAttributes(
     hairColors = hairColor?.mapNotNull { it.title } ?: emptyList(),
     hairLengths = hairLength?.mapNotNull { it.title } ?: emptyList(),
     eyeColors = eyeColor?.mapNotNull { it.title } ?: emptyList(),
-    skinColors = skinColor?.mapNotNull { it.title } ?: emptyList(),
     measuringSystem = measuringSystem,
     selectionFormat = selectionFormat,
     targetGender = targetGender

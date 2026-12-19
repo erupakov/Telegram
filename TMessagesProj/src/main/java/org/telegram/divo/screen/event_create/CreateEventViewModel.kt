@@ -55,7 +55,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
                         hairLengthOptions = dict.hairLength.orEmpty(),
                         hairColorOptions  = dict.hairColor.orEmpty(),
                         eyeColorOptions   = dict.eyeColor.orEmpty(),
-                        skinColorOptions  = dict.skinColor.orEmpty()
                     )
                 }
             }
@@ -112,7 +111,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             is Intent.OnHairLengthChanged -> setState { copy(hairLength = intent.param) }
             is Intent.OnHairColorChanged -> setState { copy(hairColor = intent.param) }
             is Intent.OnEyeColorChanged -> setState { copy(eyeColor = intent.param) }
-            is Intent.OnSkinColorChanged -> setState { copy(skinColor = intent.param) }
             is Intent.OnBlockParamChanged -> setState {
                 val base = blockParams.ifEmpty { getDefaultBlockParams() }
                 copy(blockParams = base.map {
@@ -203,7 +201,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
         val hairLengthValue = attrs?.hairLengths?.joinToString(", ") ?: ""
         val hairColorValue = attrs?.hairColors?.joinToString(", ") ?: ""
         val eyeColorValue = attrs?.eyeColors?.joinToString(", ") ?: ""
-        val skinColorValue = attrs?.skinColors?.joinToString(", ") ?: ""
 
         val address = event.address
         val cityObj = allCities.find {
@@ -254,7 +251,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             hairLength = hairLength.copy(value = hairLengthValue),
             hairColor = hairColor.copy(value = hairColorValue),
             eyeColor = eyeColor.copy(value = eyeColorValue),
-            skinColor = skinColor.copy(value = skinColorValue),
             blockParams = listOf(
                 ProfileParameter(ParametersType.AGE, rangeToStr(ParametersType.AGE, attrs?.ageFrom, attrs?.ageTo)),
                 ProfileParameter(ParametersType.HEIGHT, rangeToStr(ParametersType.HEIGHT, attrs?.heightFrom, attrs?.heightTo)),

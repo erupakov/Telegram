@@ -166,12 +166,7 @@ fun EventParametersScreen(
                         params?.hipsFrom,
                         params?.hipsTo,
                         params?.measuringSystem,
-                    )
-                )
-    
-                ParameterItem(
-                    label = stringResource(R.string.LabelSkinColor),
-                    value = params?.skinColors?.joinToString(", ").orEmpty(),
+                    ),
                     showDivider = false
                 )
                 Spacer(Modifier.height(16.dp))
