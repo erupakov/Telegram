@@ -248,6 +248,7 @@ fun SecondPage(
             } else null,
             initialValue = currentValue,
             iconClose = R.drawable.ic_divo_back,
+            showEndButton = false,
             useNumericRangeUi = true,
             onDismiss = { showParametersSheet = false },
             onSave = { selectedValue ->
