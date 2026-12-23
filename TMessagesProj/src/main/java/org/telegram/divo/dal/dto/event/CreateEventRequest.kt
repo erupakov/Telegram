@@ -158,21 +158,25 @@ fun State.toCreateEventRequest(
         typeId = selectedEventType?.id ?: eventTypes.firstOrNull()?.id ?: 1,
         date = formattedDate,
         dateTo = formattedDateTo,
-        isPublic = isPublicEvent,
+        // Тоггл «Публичное мероприятие» убран с шага 3 — событие всегда публичное.
+        isPublic = true,
         ndaRequired = isNdaRequired,
         applicationDeadline = formattedDeadline,
         maxAttendees = maxParticipants,
         requirements = eventRequirements,
-        address = CreateEventAddressRequest(
-            street = eventAddress.trim(), // Free-form address entered by the user
-            house = "",
-            apartment = "",
-            formatted = eventAddress.trim().ifBlank { selectedCity?.name.orEmpty() },
-            latitude = 0.0, // FIXME: Add geolocation
-            longitude = 0.0,
-            cityId = resolvedCityId,
-            geonamesCityId = geonamesCityId,
-        ),
+        // Место проведения необязательно: если не выбраны ни город, ни адрес — address не отправляем.
+        address = if (eventAddress.isNotBlank() || selectedCity != null) {
+            CreateEventAddressRequest(
+                street = eventAddress.trim(), // Free-form address entered by the user
+                house = "",
+                apartment = "",
+                formatted = eventAddress.trim().ifBlank { selectedCity?.name.orEmpty() },
+                latitude = null,
+                longitude = null,
+                cityId = resolvedCityId,
+                geonamesCityId = geonamesCityId,
+            )
+        } else null,
         files = uploadedFiles.mapIndexed { index, file ->
             CreateEventFileRequest(
                 order = index + 1,
@@ -183,7 +187,7 @@ fun State.toCreateEventRequest(
         // раньше всегда уходил selectedPaymentType (дефолт «Free»), и платные события сохранялись бесплатными.
         paymentType = if (isPaid) 1 else 2,
         paymentFrequency = selectedPaymentFrequency?.id ?: 1,
-        cost = if (isPaid) (eventRate.toIntOrNull() ?: 0) else null,
+        cost = if (isPaid) eventRate.toIntOrNull() else null,
         currency = if (isPaid) currency else null,
         role = mapRoleLabelToApiType(role.value),
         gender = mapGenderLabelToApiType(gender.value),
@@ -217,7 +221,7 @@ class CreateEventRequest(
     @SerializedName("applicationDeadline") val applicationDeadline: String?,
     @SerializedName("maxAttendees") val maxAttendees: Int,
     @SerializedName("requirements") val requirements: String,
-    @SerializedName("address") val address: CreateEventAddressRequest,
+    @SerializedName("address") val address: CreateEventAddressRequest?,
     @SerializedName("files") val files: List<CreateEventFileRequest>?,
     @SerializedName("paymentType") val paymentType: Int,
     @SerializedName("paymentFrequency") val paymentFrequency: Int,
@@ -249,8 +253,8 @@ class CreateEventAddressRequest(
     @SerializedName("house") val house: String,
     @SerializedName("apartment") val apartment: String,
     @SerializedName("formatted") val formatted: String,
-    @SerializedName("latitude") val latitude: Double,
-    @SerializedName("longitude") val longitude: Double,
+    @SerializedName("latitude") val latitude: Double?,
+    @SerializedName("longitude") val longitude: Double?,
     @SerializedName("cityId") val cityId: Int?,
     // GeoNames id of the city from cities.txt; the backend prefers it over cityId
     @SerializedName("geonamesCityId") val geonamesCityId: Long? = null,

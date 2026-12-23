@@ -133,6 +133,18 @@ object GoogleSignInHelper {
                         }
                     }
                 } else {
+                    // 404/422 — штатный ответ бэка «пользователя ещё нет» → онбординг + registration-social.
+                    // Иначе (403 — профиль деактивирован, 5xx, сеть) — показываем ошибку и не уводим в регистрацию.
+                    val isNotFound = loginResult is DivoResult.HttpError &&
+                        (loginResult.code == 404 || loginResult.code == 422)
+                    if (!isNotFound) {
+                        val message = loginResult.getErrorMessage().ifBlank { context.getString(R.string.ErrorUnexpected) }
+                        withContext(Dispatchers.Main) {
+                            callback.onError(message)
+                        }
+                        return@launch
+                    }
+
                     val dummyPhoneResult = withContext(Dispatchers.IO) {
                         DivoApi.authRepository.getDummyPhone()
                     }

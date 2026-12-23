@@ -57,13 +57,14 @@ data class State(
     val deadlineTime: String = "",
     val isPaid: Boolean = false,
     val eventRate: String = "",
-    /** Валюта ставки: код ISO 4217 (USD/EUR/JPY/GBP/MXN/BRL). */
+    /** Валюта ставки: код ISO 4217 из /dictionary/currencies (USD, EUR, RUB…). */
     val currency: String = DivoCurrencies.DEFAULT_CODE,
+    /** Коды валют с сервера; до загрузки/при ошибке — запасной список. */
+    val currencyOptions: List<String> = DivoCurrencies.fallbackCodes,
     val paymentTypes: List<PaymentTypeDto> = emptyList(),
     val paymentFrequencies: List<PaymentFrequencyDto> = emptyList(),
     val selectedPaymentType: PaymentTypeDto? = null,
     val selectedPaymentFrequency: PaymentFrequencyDto? = null,
-    val isPublicEvent: Boolean = true,
     val galleryUris: List<Uri> = emptyList(),
     val existingGalleryFiles: List<EventFile> = emptyList(),
     val editingEventId: Int? = null,
@@ -75,29 +76,24 @@ data class State(
 ) : ViewState {
 
     val isFirstPageValid: Boolean
-        get() = galleryUris.firstOrNull() != null &&
-                eventName.trim().isNotEmpty() &&
-                eventDescription.trim().isNotEmpty() &&
-                eventDate.isNotBlank() &&
+        get() = eventDate.isNotBlank() &&
                 eventTime.isNotBlank() &&
-                deadlineDate.isNotBlank() &&
-                deadlineTime.isNotBlank() &&
                 eventDateTo.isNotBlank() &&
                 eventTimeTo.isNotBlank() &&
-                selectedCountries.isNotEmpty() &&
-                selectedCity != null &&
-                eventAddress.trim().isNotEmpty()
+                deadlineDate.isNotBlank() &&
+                deadlineTime.isNotBlank()
 
-    /** На шаге 2 обязательны только гендер (target gender) и возраст, остальное опционально. */
+    /** На шаге 2 обязателен только возраст, остальное опционально. */
     val isSecondPageValid: Boolean
         get() {
             val age = blockParams.ifEmpty { getDefaultBlockParams() }
                 .find { it.type == ParametersType.AGE }?.value.orEmpty()
-            return targetGender.isNotBlank() && age.isNotBlank()
+            return age.isNotBlank()
         }
 
+    /** Все поля шага 3 необязательны. */
     val isThirdPageValid: Boolean
-        get() = !isPaid || (eventRate.trim().isNotEmpty() && selectedPaymentFrequency != null)
+        get() = true
 
     fun getDefaultBlockParams(): List<ProfileParameter> =
         listOf(
@@ -148,7 +144,6 @@ sealed interface Intent : ViewIntent {
     data class OnCurrencySelected(val currency: String) : Intent
     data class OnPaymentTypeSelected(val paymentType: PaymentTypeDto) : Intent
     data class OnPaymentFrequencySelected(val paymentFrequency: PaymentFrequencyDto) : Intent
-    data class OnIsPublicToggled(val value: Boolean) : Intent
     data class OnGalleryPhotosAdded(val uris: List<Uri>) : Intent
     data class OnGalleryPhotoRemoved(val uri: Uri) : Intent
 

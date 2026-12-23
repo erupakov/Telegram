@@ -66,39 +66,60 @@ object DivoDeeplinkDispatcher {
         if (intent == null || intent.action != Intent.ACTION_VIEW) return false
         val data: Uri = intent.data ?: return false
 
-        val scheme = data.scheme
-        val host = data.host
+        val scheme = data.scheme?.lowercase()
+        val host = data.host?.lowercase()
 
-        if (scheme == "https" && (host == "api.divo.fashion" || host == "api-stage.divo.fashion")) {
+        val isApiHost = host == "api.divo.fashion" || host == "api-stage.divo.fashion"
+        val isDivoHost = isApiHost || host == "t.divo.global" || host == "divo.global" || host == "www.divo.global" ||
+                host == "divo.fashion" || host == "www.divo.fashion"
+        if ((scheme == "https" || scheme == "http") && isDivoHost) {
             if (!UserConfig.getInstance(UserConfig.selectedAccount).isClientActivated) {
                 prefs?.edit { putString(PENDING_URL_KEY, data.toString()) }
                 return false
             }
 
-            val path = data.pathSegments.firstOrNull() ?: ""
+            val segments = data.pathSegments
+            val path = segments.firstOrNull() ?: ""
+            val targetId = segments.getOrNull(1)?.toIntOrNull()
 
             when (path) {
                 "profile" -> {
-                    val profileId = data.pathSegments.getOrNull(1)?.toIntOrNull()
-                    if (profileId != null) {
-                        actionBarLayout?.presentFragment(org.telegram.divo.screen.profile.FragmentProfileN.newInstance(profileId))
+                    if (targetId != null) {
+                        if (actionBarLayout == null) {
+                            prefs?.edit { putString(PENDING_URL_KEY, data.toString()) }
+                            return true
+                        }
+                        actionBarLayout.presentFragment(org.telegram.divo.screen.profile.FragmentProfileN.newInstance(targetId))
+                        return true
                     }
+                    return false
                 }
                 "event" -> {
-                    val eventId = data.pathSegments.getOrNull(1)?.toIntOrNull()
-                    if (eventId != null) {
-                        actionBarLayout?.presentFragment(org.telegram.divo.screen.event_details.FragmentEventDetails.newInstance(eventId))
+                    if (targetId != null) {
+                        if (actionBarLayout == null) {
+                            prefs?.edit { putString(PENDING_URL_KEY, data.toString()) }
+                            return true
+                        }
+                        actionBarLayout.presentFragment(org.telegram.divo.screen.event_details.FragmentEventDetails.newInstance(targetId))
+                        return true
                     }
+                    return false
                 }
                 "channel" -> {
                     // Todo реализовать в будущем
                     popToMainTabs(actionBarLayout, 2)
+                    return true
                 }
                 else -> {
-                    popToMainTabs(actionBarLayout, 0)
+                    // Старый REST-хост без пути открывал главный таб; для веб-домена это обычный
+                    // Telegram-путь (например t.divo.global/username) — пусть обрабатывает LaunchActivity.
+                    if (isApiHost) {
+                        popToMainTabs(actionBarLayout, 0)
+                        return true
+                    }
+                    return false
                 }
             }
-            return true
         }
 
         return false

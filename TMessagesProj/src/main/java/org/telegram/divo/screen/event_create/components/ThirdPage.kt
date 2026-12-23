@@ -124,6 +124,7 @@ fun ThirdPage(
                     CurrencyDropdown(
                         modifier = Modifier.fillMaxWidth(),
                         currency = state.currency,
+                        currencies = state.currencyOptions,
                         onSelected = { onIntent(Intent.OnCurrencySelected(it)) }
                     )
                 }
@@ -141,20 +142,6 @@ fun ThirdPage(
                 onSelected = { onIntent(Intent.OnPaymentFrequencySelected(it)) }
             )
         }
-
-        Spacer(Modifier.height(16.dp))
-
-        // Public toggle
-        SwitchItem(
-            text = stringResource(R.string.EventPublicEvent),
-            checked = state.isPublicEvent,
-            onChanged = { onIntent(Intent.OnIsPublicToggled(it)) }
-        )
-        Spacer(Modifier.height(6.dp))
-        SectionHeader(
-            //modifier = Modifier.padding(start = 16.dp),
-            text = stringResource(R.string.EventVisibleToAllUsers)
-        )
 
         Spacer(Modifier.height(if (isEdit) 140.dp else 76.dp))
     }
@@ -295,10 +282,12 @@ private fun GalleryButton(
 private fun CurrencyDropdown(
     modifier: Modifier = Modifier,
     currency: String,
+    currencies: List<String>,
     onSelected: (String) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val selected = DivoCurrencies.byCode(currency)
+    val selectedCode = DivoCurrencies.normalize(currency)
+    val options = if (currencies.contains(selectedCode)) currencies else listOf(selectedCode) + currencies
 
     Box(modifier = modifier) {
         Row(
@@ -314,7 +303,7 @@ private fun CurrencyDropdown(
         ) {
             Text(
                 modifier = Modifier.padding(top = 1.dp),
-                text = selected.symbol,
+                text = selectedCode,
                 style = AppTheme.typography.bodyLarge,
                 color = AppTheme.colors.textPrimary,
                 maxLines = 1,
@@ -338,19 +327,19 @@ private fun CurrencyDropdown(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            DivoCurrencies.all.forEach { option ->
+            options.forEach { code ->
                 DropdownMenuItem(
                     modifier = Modifier.background(Color.Transparent),
                     text = {
                         Text(
-                            text = "${option.code} — ${stringResource(option.titleRes)}",
+                            text = code,
                             style = AppTheme.typography.bodyLarge,
-                            color = if (option.code == selected.code) AppTheme.colors.accentOrange
+                            color = if (code == selectedCode) AppTheme.colors.accentOrange
                                     else AppTheme.colors.textPrimary
                         )
                     },
                     onClick = {
-                        onSelected(option.code)
+                        onSelected(code)
                         expanded = false
                     }
                 )

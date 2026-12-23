@@ -244,8 +244,8 @@
     <string name="NoEventsYet">Пока нет мероприятий</string>
     <string name="CreateEvent">Создать событие</string>
     <string name="EventType">Тип события</string>
-    <string name="EventName">Название бренда или события *</string>
-    <string name="EventDescription">Описание *</string>
+    <string name="EventName">Название бренда или события</string>
+    <string name="EventDescription">Описание</string>
     <string name="EventDescriptionAbout">Описание мероприятия</string>
     <string name="EventDate">Дата события *</string>
     <string name="EventTime">Время события *</string>
@@ -255,13 +255,14 @@
     <string name="EventEndTime">Время завершения события *</string>
     <string name="EventEndDatePlaceholder">01 янв 2000</string>
     <string name="EventChooseCountry">Выберите страну</string>
-    <string name="EventAddressTitle">Адрес * / Ссылка</string>
+    <string name="EventAddressTitle">Адрес / Ссылка</string>
     <string name="EventAddressPlaceholder">Улица, дом, квартира</string>
     <string name="EventLocationLabel">Место проведения</string>
     <string name="EventContinue">Продолжить</string>
     <string name="EventStepProgress">Шаг %1$d/%2$d</string>
     <string name="EventWhoCanApply">Кто может участвовать</string>
     <string name="EventWhoCanApplyAll">Все роли</string>
+    <string name="EventAllLabel">Все</string>
     <string name="EventMaxParticipants">Лимит заявок</string>
     <string name="EventSelectMaxParticipants">Выбрать лимит заявок</string>
     <string name="EventChooseTalent">Выберите талант</string>

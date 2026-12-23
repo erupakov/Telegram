@@ -39,7 +39,7 @@ object DivoSharingHelper {
         customMessage: String? = null
     ) {
         val shareUrl = type.buildUrl(id)
-        val textBody = "$customMessage\n$shareUrl"
+        val textBody = listOfNotNull(customMessage?.takeIf { it.isNotBlank() }, shareUrl).joinToString("\n")
         
         org.telegram.divo.analytics.DivoAnalytics.logEvent(org.telegram.divo.analytics.AnalyticsEvent.ContentShared(type.name.lowercase(), id?.toLong() ?: -1L))
 
