@@ -246,8 +246,8 @@ un modèle</string>
     <string name="NoEventsYet">Il n\'y pas encore d\'événements</string>
     <string name="CreateEvent">Créer un événement</string>
     <string name="EventType">Type d\'événement</string>
-    <string name="EventName">Nom de la marque ou de l\'événement *</string>
-    <string name="EventDescription">Description *</string>
+    <string name="EventName">Nom de la marque ou de l\'événement</string>
+    <string name="EventDescription">Description</string>
     <string name="EventDescriptionAbout">Description de l\'événement</string>
     <string name="EventDate">Date de l\'événement *</string>
     <string name="EventTime">Heure de l\'événement *</string>
@@ -257,13 +257,14 @@ un modèle</string>
     <string name="EventEndTime">Heure de fin de l\'événement *</string>
     <string name="EventEndDatePlaceholder">1er janvier 2000</string>
     <string name="EventChooseCountry">Choisissez un pays</string>
-    <string name="EventAddressTitle">Adresse * / Lien</string>
+    <string name="EventAddressTitle">Adresse / Lien</string>
     <string name="EventAddressPlaceholder">Rue, numéro, appartement</string>
     <string name="EventLocationLabel">Lieu</string>
     <string name="EventContinue">Continuer</string>
     <string name="EventStepProgress">Étape %1$d/%2$d</string>
     <string name="EventWhoCanApply">Qui peut postuler ?</string>
     <string name="EventWhoCanApplyAll">Tous les rôles</string>
+    <string name="EventAllLabel">Tout</string>
     <string name="EventMaxParticipants">Limite de candidatures</string>
     <string name="EventSelectMaxParticipants">Sélectionner la limite de candidatures</string>
     <string name="EventChooseTalent">Choisissez un talent</string>

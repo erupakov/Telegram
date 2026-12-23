@@ -85,7 +85,7 @@ fun FirstPage(
         )
         Spacer(Modifier.height(24.dp))
         EventItem(
-            title = stringResource(R.string.EventType) + " *",
+            title = stringResource(R.string.EventType),
             value = state.selectedEventType?.title.orEmpty(),
             placeholder = stringResource(R.string.EventChooseAnEvent),
             onClick = { showEventTypesSheet = true }
@@ -184,14 +184,14 @@ fun FirstPage(
         }
         Spacer(Modifier.height(16.dp))
         EventItem(
-            title = stringResource(R.string.CountryLabel) + " *",
+            title = stringResource(R.string.CountryLabel),
             value = if (state.selectedCountries.isEmpty()) "" else "${state.selectedCountries.first().flag} ${state.selectedCountries.first().name}",
             placeholder = stringResource(R.string.EventChooseCountry),
             onClick = { showCountrySheet = true }
         )
         Spacer(Modifier.height(16.dp))
         EventItem(
-            title = stringResource(R.string.CityLabel) + " *",
+            title = stringResource(R.string.CityLabel),
             value = state.selectedCity?.let { city ->
                 val flag = org.telegram.messenger.LocaleController.getLanguageFlag(city.countryCode) ?: ""
                 "$flag ${city.name}".trimStart()

@@ -122,11 +122,13 @@ fun EventParametersScreen(
                 )
                 ParameterItem(
                     label = stringResource(R.string.LabelHairLength),
-                    value = params?.hairLengths?.joinToString(", ").orEmpty()
+                    value = if (params?.hairLengthsAll == true) stringResource(R.string.EventAllLabel)
+                            else params?.hairLengths?.joinToString(", ").orEmpty()
                 )
                 ParameterItem(
                     label = stringResource(R.string.LabelEyeColor),
-                    value = params?.eyeColors?.joinToString(", ").orEmpty()
+                    value = if (params?.eyeColorsAll == true) stringResource(R.string.EventAllLabel)
+                            else params?.eyeColors?.joinToString(", ").orEmpty()
                 )
                 ParameterItem(
                     label = stringResource(ParametersType.WAIST.labelRes()),
@@ -157,7 +159,8 @@ fun EventParametersScreen(
                 )
                 ParameterItem(
                     label = stringResource(R.string.LabelHairColor),
-                    value = params?.hairColors?.joinToString(", ").orEmpty()
+                    value = if (params?.hairColorsAll == true) stringResource(R.string.EventAllLabel)
+                            else params?.hairColors?.joinToString(", ").orEmpty()
                 )
                 ParameterItem(
                     label = stringResource(ParametersType.HIPS.labelRes()),

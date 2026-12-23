@@ -11,13 +11,16 @@ import org.telegram.messenger.R
  * so index-alignment is what maps an id to a label and back.
  */
 object SelectionFormat {
+    private const val LEGACY_OTHER_ID = "other"
+
+    /** All ids including the legacy "other" (needed to display old events); aligned with SelectionFormatItems. */
     val ids = listOf(
         "open_call",
         "go_see_invite_only",
         "online_self_tape",
         "client_casting",
         "agency_casting",
-        "other",
+        LEGACY_OTHER_ID,
     )
 
     private fun labels(): List<String> =
@@ -25,8 +28,13 @@ object SelectionFormat {
             .getStringArray(R.array.SelectionFormatItems)
             .toList()
 
-    /** Localized option labels in [ids] order, for the picker sheet. */
-    fun options(): List<String> = labels()
+    /** Localized option labels in [ids] order, for the picker sheet ("other" is no longer offered). */
+    fun options(): List<String> {
+        val allLabels = labels()
+        return ids.indices
+            .filter { ids[it] != LEGACY_OTHER_ID }
+            .mapNotNull { allLabels.getOrNull(it) }
+    }
 
     fun labelFor(id: String?): String? {
         if (id.isNullOrBlank()) return null
@@ -41,7 +49,9 @@ object SelectionFormat {
 
 object TargetGender {
     const val ALL_ID = "all"
+    private const val LEGACY_OTHER_ID = "other"
 
+    /** All ids incl. legacy "other" (needed to display old events); aligned with TargetGenderItems. */
     val ids = listOf(
         ALL_ID,
         "female",
@@ -49,7 +59,7 @@ object TargetGender {
         "non_binary",
         "transgender_female",
         "transgender_male",
-        "other",
+        LEGACY_OTHER_ID,
     )
 
     private fun labels(): List<String> =
@@ -57,15 +67,20 @@ object TargetGender {
             .getStringArray(R.array.TargetGenderItems)
             .toList()
 
-    /** Localized option labels in [ids] order, for the picker sheet. */
-    fun options(): List<String> = labels()
+    /** Localized option labels in [ids] order, for the picker sheet ("other" is no longer offered). */
+    fun options(): List<String> {
+        val allLabels = labels()
+        return ids.indices
+            .filter { ids[it] != LEGACY_OTHER_ID }
+            .mapNotNull { allLabels.getOrNull(it) }
+    }
 
     fun labelFor(id: String?): String? {
         if (id.isNullOrBlank()) return null
         val index = ids.indexOf(id)
         if (index >= 0) return labels().getOrNull(index)
         // Legacy id до объединения custom и other.
-        if (id == "custom") return labels().getOrNull(ids.indexOf("other"))
+        if (id == "custom") return labels().getOrNull(ids.indexOf(LEGACY_OTHER_ID))
         return null
     }
 

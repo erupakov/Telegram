@@ -560,6 +560,14 @@ class UserRepository(
         data.associate { it.id to it.title }
     }
 
+    /** Коды валют ISO 4217 из /dictionary/currencies (USD, EUR, RUB…). */
+    suspend fun getCurrencies(): DivoResult<List<String>> = resultOf {
+        DivoApi.dictionaryService.getCurrencies().data
+            .map { it.id.trim().uppercase() }
+            .filter { it.isNotEmpty() }
+            .distinct()
+    }
+
     override fun didReceivedNotification(id: Int, account: Int, vararg args: Any?) {
         if (id == NotificationCenter.dialogDeleted) {
             val did = args[0] as? Long ?: return

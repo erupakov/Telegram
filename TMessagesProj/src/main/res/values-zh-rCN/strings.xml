@@ -246,8 +246,8 @@
     <string name="NoEventsYet">暂无活动</string>
     <string name="CreateEvent">创建活动</string>
     <string name="EventType">活动类型</string>
-    <string name="EventName">品牌或活动名称 *</string>
-    <string name="EventDescription">描述 *</string>
+    <string name="EventName">品牌或活动名称</string>
+    <string name="EventDescription">描述</string>
     <string name="EventDescriptionAbout">活动详情</string>
     <string name="EventDate">活动日期 *</string>
     <string name="EventTime">活动时间 *</string>
@@ -257,13 +257,14 @@
     <string name="EventEndTime">活动结束时间 *</string>
     <string name="EventEndDatePlaceholder">2000年1月1日</string>
     <string name="EventChooseCountry">选择国家/地区</string>
-    <string name="EventAddressTitle">地址 * / 链接</string>
+    <string name="EventAddressTitle">地址 / 链接</string>
     <string name="EventAddressPlaceholder">街道、门牌、房间</string>
     <string name="EventLocationLabel">地点</string>
     <string name="EventContinue">继续</string>
     <string name="EventStepProgress">第 %1$d/%2$d 步</string>
     <string name="EventWhoCanApply">报名要求</string>
     <string name="EventWhoCanApplyAll">所有角色</string>
+    <string name="EventAllLabel">全部</string>
     <string name="EventMaxParticipants">申请名额上限</string>
     <string name="EventSelectMaxParticipants">选择申请名额上限</string>
     <string name="EventChooseTalent">选择特长</string>

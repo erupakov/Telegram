@@ -244,8 +244,8 @@
     <string name="NoEventsYet">No events yet</string>
     <string name="CreateEvent">Create Event</string>
     <string name="EventType">Event type</string>
-    <string name="EventName">Brand or event name *</string>
-    <string name="EventDescription">Description *</string>
+    <string name="EventName">Brand or event name</string>
+    <string name="EventDescription">Description</string>
     <string name="EventDescriptionAbout">Description about event</string>
     <string name="EventDate">Event date *</string>
     <string name="EventTime">Event time *</string>
@@ -255,13 +255,14 @@
     <string name="EventEndTime">Event end time *</string>
     <string name="EventEndDatePlaceholder">01 Jan 2000</string>
     <string name="EventChooseCountry">Choose a country</string>
-    <string name="EventAddressTitle">Address * / Link</string>
+    <string name="EventAddressTitle">Address / Link</string>
     <string name="EventAddressPlaceholder">Street, house, apartment</string>
     <string name="EventLocationLabel">Location</string>
     <string name="EventContinue">Continue</string>
     <string name="EventStepProgress">Step %1$d/%2$d</string>
     <string name="EventWhoCanApply">Who can apply</string>
     <string name="EventWhoCanApplyAll">All roles</string>
+    <string name="EventAllLabel">All</string>
     <string name="EventMaxParticipants">Application limit</string>
     <string name="EventSelectMaxParticipants">Select application limit</string>
     <string name="EventChooseTalent">Choose a talent</string>

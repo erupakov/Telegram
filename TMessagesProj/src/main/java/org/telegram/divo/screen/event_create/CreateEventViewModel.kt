@@ -39,6 +39,7 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
         loadCities()
         eventTypesJob = getEventTypes()
         loadAppearances()
+        loadCurrencies()
         loadPaymentTypes()
         loadCurrentUser()
     }
@@ -57,6 +58,15 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
                         eyeColorOptions   = dict.eyeColor.orEmpty(),
                     )
                 }
+            }
+        }
+    }
+
+    private fun loadCurrencies() {
+        viewModelScope.launch {
+            val result = DivoApi.userRepository.getCurrencies()
+            if (result is DivoResult.Success && result.value.isNotEmpty()) {
+                setState { copy(currencyOptions = result.value) }
             }
         }
     }
@@ -131,7 +141,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             is Intent.OnCurrencySelected -> setState { copy(currency = intent.currency) }
             is Intent.OnPaymentTypeSelected -> setState { copy(selectedPaymentType = intent.paymentType) }
             is Intent.OnPaymentFrequencySelected -> setState { copy(selectedPaymentFrequency = intent.paymentFrequency) }
-            is Intent.OnIsPublicToggled -> setState { copy(isPublicEvent = intent.value) }
             is Intent.OnGalleryPhotosAdded -> setState { copy(galleryUris = galleryUris + intent.uris) }
             is Intent.OnGalleryPhotoRemoved -> setState {
                 copy(
@@ -198,9 +207,10 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             attrs?.roles.orEmpty()
         )
         val genderValue = attrs?.genders?.mapNotNull { org.telegram.divo.entity.mapGenderToLocalized(it) }?.joinToString(", ") ?: ""
-        val hairLengthValue = attrs?.hairLengths?.joinToString(", ") ?: ""
-        val hairColorValue = attrs?.hairColors?.joinToString(", ") ?: ""
-        val eyeColorValue = attrs?.eyeColors?.joinToString(", ") ?: ""
+        // «Все» в форме хранится пустой строкой (мастер-пункт), при сохранении разворачивается в полный список id.
+        val hairLengthValue = if (attrs?.hairLengthsAll == true) "" else attrs?.hairLengths?.joinToString(", ") ?: ""
+        val hairColorValue = if (attrs?.hairColorsAll == true) "" else attrs?.hairColors?.joinToString(", ") ?: ""
+        val eyeColorValue = if (attrs?.eyeColorsAll == true) "" else attrs?.eyeColors?.joinToString(", ") ?: ""
 
         val address = event.address
         val cityObj = allCities.find {
@@ -245,7 +255,7 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
             deadlineTime = deadlineTimePart,
             isPaid = event.paymentTypeId == 1,
             eventRate = event.cost.orEmpty(),
-            currency = event.currency ?: DivoCurrencies.DEFAULT_CODE,
+            currency = DivoCurrencies.normalize(event.currency),
             role = role.copy(value = roleValue),
             gender = gender.copy(value = genderValue),
             hairLength = hairLength.copy(value = hairLengthValue),
@@ -306,12 +316,6 @@ class CreateEventViewModel : BaseViewModel<State, Intent, Effect>() {
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
-                }
-                
-                if (resolvedCityId == null && geonamesCityId == null) {
-                    sendEffect(Effect.ShowError(org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.EventCityNotSupported)))
-                    setState { copy(isUploading = false) }
-                    return@launch
                 }
                 
                 val request = state.value.toCreateEventRequest(uploadedFiles, resolvedCityId, geonamesCityId)

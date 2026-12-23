@@ -88,5 +88,9 @@ data class EventModelAttributes(
     /** How the casting takes place: open_call, go_see_invite_only, online_self_tape, client_casting, agency_casting */
     val selectionFormat: String? = null,
     /** Target gender of the casting: female, male, non_binary, transgender_female, transgender_male, custom, other */
-    val targetGender: String? = null
+    val targetGender: String? = null,
+    /** В форме выбрано «Все» — в деталях показываем одно слово «Все» вместо перечисления. */
+    val hairColorsAll: Boolean = false,
+    val hairLengthsAll: Boolean = false,
+    val eyeColorsAll: Boolean = false
 )

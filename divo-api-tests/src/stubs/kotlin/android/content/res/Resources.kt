@@ -14,15 +14,16 @@ open class Resources {
             "Online / Self-Tape",
             "Client Casting",
             "Agency Casting",
+            "Other",
         )
         R.array.TargetGenderItems -> arrayOf(
+            "All",
             "Female",
             "Male",
             "Non-binary",
-            "Transgender female",
-            "Transgender male",
-            "Custom",
-            "Other",
+            "Transgender woman",
+            "Transgender man",
+            "Other / Prefer to self-describe",
         )
         else -> emptyArray()
     }
