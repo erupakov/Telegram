@@ -117,9 +117,18 @@ object EventWhoCanApplyRole {
         return valueForIds(context, normalizeIds(ids))
     }
 
-    /** Подписи ролей для показа в параметрах/чек-листе. */
-    fun displayValue(context: Context, ids: List<String>): String =
-        ids.mapNotNull { labelFor(context, it) ?: it }.distinct().joinToString(", ")
+    /** Подписи ролей для показа в параметрах/чек-листе; полный набор — одним словом «Все». */
+    fun displayValue(context: Context, ids: List<String>): String {
+        val selected = ids.toSet()
+        val androidAll = setOf(MODEL_ID, "fan", TALENT_ID)
+        val iosAll = androidAll + subroleIds
+        val isAll = ALL_ID in selected ||
+                (selected.isNotEmpty() && (selected.containsAll(androidAll) || selected.containsAll(iosAll)))
+        if (isAll) {
+            return context.getString(R.string.EventAllLabel)
+        }
+        return ids.mapNotNull { labelFor(context, it) ?: it }.distinct().joinToString(", ")
+    }
 
     /**
      * Совпадение требований события с ролью/подролью пользователя.
