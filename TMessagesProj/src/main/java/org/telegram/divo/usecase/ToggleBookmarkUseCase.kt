@@ -59,6 +59,7 @@ class ToggleBookmarkUseCase(
                 )
             )
             DivoAnalytics.logEvent(AnalyticsEvent.BookmarkToggled(userId.toLong(), newFollowed, screenName))
+            DivoAnalytics.logEvent(AnalyticsEvent.FollowToggled(userId.toLong(), newFollowed))
             
             // Синхронизация с контактами Telegram
             val userInfoResult = userRepository.getUserById(userId)

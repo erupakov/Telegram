@@ -277,6 +277,8 @@ public class MediaDataController extends BaseController {
     private HashSet<String> loadingDiceStickerSets = new HashSet<>();
     private LongSparseArray<Runnable> removingStickerSetsUndos = new LongSparseArray<>();
     private Runnable[] scheduledLoadStickers = new Runnable[7];
+    @SuppressWarnings("unchecked")
+    private Utilities.Callback<ArrayList<TLRPC.TL_messages_stickerSet>>[] scheduledLoadStickersOnFinish = new Utilities.Callback[7]; //DIVO
     private boolean[] loadingStickers = new boolean[7];
     private boolean[] stickersLoaded = new boolean[7];
     private long[] loadHash = new long[7];
@@ -767,14 +769,33 @@ public class MediaDataController extends BaseController {
             });
         } else {
             TLRPC.TL_messages_getAvailableReactions req = new TLRPC.TL_messages_getAvailableReactions();
-            req.hash = lastHash != null ? lastHash : reactionsUpdateHash;
+            //DIVO: with no reactions at hand ask for the full list, or a stale hash keeps it empty
+            req.hash = enabledReactionsList.isEmpty() ? 0 : (lastHash != null ? lastHash : reactionsUpdateHash);
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("reactions: getAvailableReactions hash=" + req.hash + " have=" + reactionsList.size());
+            }
             getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 int date = (int) (System.currentTimeMillis() / 1000);
                 if (response instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                    if (BuildVars.LOGS_ENABLED) {
+                        FileLog.d("reactions: availableReactionsNotModified, have=" + reactionsList.size());
+                    }
                     processLoadedReactions(null, 0, date, false);
                 } else if (response instanceof TLRPC.TL_messages_availableReactions) {
                     TLRPC.TL_messages_availableReactions r = (TLRPC.TL_messages_availableReactions) response;
+                    if (BuildVars.LOGS_ENABLED) {
+                        int inactive = 0, premium = 0;
+                        for (TLRPC.TL_availableReaction reaction : r.reactions) {
+                            if (reaction.inactive) inactive++;
+                            if (reaction.premium) premium++;
+                        }
+                        FileLog.d("reactions: availableReactions hash=" + r.hash + " count=" + r.reactions.size() + " inactive=" + inactive + " premium=" + premium);
+                    }
                     processLoadedReactions(r.reactions, r.hash, date, false);
+                } else {
+                    //DIVO: an error or an unparsed answer left isLoadingReactions set, so the list never reloaded
+                    FileLog.e("reactions: getAvailableReactions failed: " + (error != null ? error.code + " " + error.text : String.valueOf(response)));
+                    isLoadingReactions = false;
                 }
             }));
         }
@@ -2607,7 +2628,7 @@ public class MediaDataController extends BaseController {
                     newStickerArray.add(oldSet);
 
                     if (newStickerSets.size() == res.sets.size()) {
-                        processLoadedStickers(type, newStickerArray, false, (int) (System.currentTimeMillis() / 1000), res.hash2);
+                        processLoadedStickers(type, newStickerArray, false, (int) (System.currentTimeMillis() / 1000), res.hash2, onDone); //DIVO
                     }
                     continue;
                 }
@@ -2631,13 +2652,13 @@ public class MediaDataController extends BaseController {
                                 a1--;
                             }
                         }
-                        processLoadedStickers(type, newStickerArray, false, (int) (System.currentTimeMillis() / 1000), res.hash2);
+                        processLoadedStickers(type, newStickerArray, false, (int) (System.currentTimeMillis() / 1000), res.hash2, onDone); //DIVO
                     }
                 }));
             }
-            if (onDone != null) {
-                onDone.run();
-            }
+            //DIVO: onDone used to run here, before the new sets were fetched and applied. A freshly
+            // installed set then lost its "installing" mark while not yet in the installed list, and
+            // its button jumped back to "Add" until getStickerSet answered (slow on Teamgram).
         }
     }
 
@@ -2910,7 +2931,15 @@ public class MediaDataController extends BaseController {
     public void loadStickers(int type, boolean cache, boolean force, boolean scheduleIfLoading, Utilities.Callback<ArrayList<TLRPC.TL_messages_stickerSet>> onFinish) {
         if (loadingStickers[type]) {
             if (scheduleIfLoading) {
-                scheduledLoadStickers[type] = () -> loadStickers(type, false, force, false, onFinish);
+                //DIVO: only one reload can be scheduled; keep the callbacks of the ones it replaces,
+                // otherwise a set installed in between stays marked as "installing" forever
+                Utilities.Callback<ArrayList<TLRPC.TL_messages_stickerSet>> previous = scheduledLoadStickersOnFinish[type];
+                Utilities.Callback<ArrayList<TLRPC.TL_messages_stickerSet>> combined = previous == null ? onFinish : onFinish == null ? previous : sets -> {
+                    previous.run(sets);
+                    onFinish.run(sets);
+                };
+                scheduledLoadStickersOnFinish[type] = combined;
+                scheduledLoadStickers[type] = () -> loadStickers(type, false, force, false, combined);
             } else {
                 if (onFinish != null) {
                     onFinish.run(null);
@@ -3142,8 +3171,10 @@ public class MediaDataController extends BaseController {
             loadingStickers[type] = false;
             stickersLoaded[type] = true;
             if (scheduledLoadStickers[type] != null) {
-                scheduledLoadStickers[type].run();
+                Runnable scheduled = scheduledLoadStickers[type]; //DIVO
                 scheduledLoadStickers[type] = null;
+                scheduledLoadStickersOnFinish[type] = null;
+                scheduled.run();
             }
         });
         Utilities.stageQueue.postRunnable(() -> {

@@ -21,7 +21,6 @@ data class EventSearchFilters(
     val hairLength: ProfileParameter = ProfileParameter(ParametersType.HAIR_LENGTH, ""),
     val hairColor: ProfileParameter = ProfileParameter(ParametersType.HAIR_COLOR, ""),
     val eyeColor: ProfileParameter = ProfileParameter(ParametersType.EYE_COLOR, ""),
-    val skinColor: ProfileParameter = ProfileParameter(ParametersType.SKIN_COLOR, ""),
 ) {
     val activeFiltersCount: Int
         get() {
@@ -34,7 +33,6 @@ data class EventSearchFilters(
             if (hairLength.value.isNotBlank()) count++
             if (hairColor.value.isNotBlank()) count++
             if (eyeColor.value.isNotBlank()) count++
-            if (skinColor.value.isNotBlank()) count++
             return count
         }
 
@@ -53,7 +51,6 @@ data class EventSearchFilters(
         if (hairLength.value.isNotBlank()) parts.add("hair_length")
         if (hairColor.value.isNotBlank()) parts.add("hair_color")
         if (eyeColor.value.isNotBlank()) parts.add("eye_color")
-        if (skinColor.value.isNotBlank()) parts.add("skin_color")
         return parts.joinToString(",")
     }
 }
@@ -90,7 +87,6 @@ data class EventListViewState(
     val hairLengthOptions: List<org.telegram.divo.entity.AppearanceItem> = emptyList(),
     val hairColorOptions: List<org.telegram.divo.entity.AppearanceItem> = emptyList(),
     val eyeColorOptions: List<org.telegram.divo.entity.AppearanceItem> = emptyList(),
-    val skinColorOptions: List<org.telegram.divo.entity.AppearanceItem> = emptyList(),
 
     // Locations
     val allCountries: List<LocalCountry> = emptyList(),

@@ -43,7 +43,6 @@ class EventDetailsViewModel(
                 sendEffect(NavigateToEditEvent(it)) 
             }
             EventDetailsIntent.OnCloseApplicationsConfirmed -> closeApplications()
-            EventDetailsIntent.OnCancelEventConfirmed -> cancelEvent()
             EventDetailsIntent.OnDeleteEventConfirmed -> deleteEvent()
             is EventDetailsIntent.OnPhotoClick -> sendEffect(NavigateToGallery(intent.items, intent.id))
             EventDetailsIntent.OnParamsClick -> {
@@ -53,6 +52,7 @@ class EventDetailsViewModel(
                 sendEffect(NavigateToParams)
             }
             is EventDetailsIntent.OnPrevEventClicked -> sendEffect(NavigateToPrevEvent(intent.eventId))
+            is EventDetailsIntent.OnOrganizerClicked -> sendEffect(NavigateToOrganizerProfile(intent.userId))
             EventDetailsIntent.OnLikeClicked -> handleLikeClicked()
             EventDetailsIntent.OnFavouriteClicked -> handleFavouriteClicked()
             EventDetailsIntent.OnLoad -> loadData()
@@ -338,20 +338,6 @@ class EventDetailsViewModel(
                     DivoAnalytics.logEvent(AnalyticsEvent.EventApplicationsClosed(id.toLong()))
                     setState { copy(eventDetails = result.value) }
                     sendEffect(ApplicationsClosed)
-                } else {
-                    sendEffect(ShowError(result.getErrorMessage()))
-                }
-            }
-        }
-    }
-
-    private fun cancelEvent() {
-        state.value.eventDetails?.id?.let { id ->
-            viewModelScope.launch {
-                val result = DivoApi.eventRepository.cancelEvent(id)
-                if (result is DivoResult.Success) {
-                    DivoAnalytics.logEvent(AnalyticsEvent.EventCancelled(id.toLong()))
-                    sendEffect(EventDeleted)
                 } else {
                     sendEffect(ShowError(result.getErrorMessage()))
                 }

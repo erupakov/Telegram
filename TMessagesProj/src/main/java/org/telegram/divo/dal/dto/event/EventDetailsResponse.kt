@@ -30,6 +30,7 @@ class EventDetailsDto(
     @SerializedName("paymentType") val paymentType: EventTypeDto?,
     @SerializedName("paymentFrequency") val paymentFrequency: EventTypeDto?,
     @SerializedName("cost") val cost: String?,
+    @SerializedName("currency") val currency: String? = null,
     @SerializedName("isPublic") val isPublic: Boolean?,
     @SerializedName("ndaRequired") val ndaRequired: Boolean?,
     @SerializedName("applicationDeadline") val applicationDeadline: String?,
@@ -39,12 +40,14 @@ class EventDetailsDto(
     @SerializedName("files") val files: List<EventFileDto>?,
     @SerializedName("modelAttributes") val modelAttributes: EventModelAttributesDto?,
     @SerializedName("creator") val creator: EventCreatorDto?,
+    @SerializedName("organizer") val organizer: EventCreatorDto? = null,
     @SerializedName("previousEventsFromSameOrigin") val previousEventsFromSameOrigin: List<PreviousEventDto>?
 )
 
 class EventTypeDto(
     @SerializedName("id") val id: Int,
-    @SerializedName("title") val title: String?
+    @SerializedName("title") val title: String?,
+    @SerializedName("category") val category: String? = null
 )
 
 class EventGenderDto(
@@ -80,11 +83,18 @@ class EventModelAttributesDto(
     @SerializedName("waist") val waist: EventRangeDto?,
     @SerializedName("hips") val hips: EventRangeDto?,
     @SerializedName("shoesSize") val shoesSize: EventRangeDto?,
+    @SerializedName("clothingSize") val clothingSize: EventRangeDto?,
     @SerializedName("hairColor") val hairColor: List<EventTypeDto>?,
     @SerializedName("hairLength") val hairLength: List<EventTypeDto>?,
     @SerializedName("eyeColor") val eyeColor: List<EventTypeDto>?,
-    @SerializedName("skinColor") val skinColor: List<EventTypeDto>?,
-    @SerializedName("measuringSystem") val measuringSystem: String?
+    @SerializedName("hairColorAll") val hairColorAll: Boolean? = null,
+    @SerializedName("hairLengthAll") val hairLengthAll: Boolean? = null,
+    @SerializedName("eyeColorAll") val eyeColorAll: Boolean? = null,
+    @SerializedName("measuringSystem") val measuringSystem: String?,
+    // How the casting takes place (open_call, go_see_invite_only, …); null on old events
+    @SerializedName("selectionFormat") val selectionFormat: String? = null,
+    // Target gender of the casting (female, male, non_binary, …); null on old events
+    @SerializedName("targetGender") val targetGender: String? = null
 )
 
 class EventRangeDto(
@@ -117,6 +127,7 @@ fun EventDetailsDto.toEntity() = EventDetails(
     paymentTypeId = paymentType?.id,
     paymentFrequency = paymentFrequency?.title,
     cost = cost,
+    currency = currency,
     isPublic = isPublic ?: true,
     ndaRequired = ndaRequired ?: false,
     applicationDeadline = applicationDeadline,
@@ -126,6 +137,7 @@ fun EventDetailsDto.toEntity() = EventDetails(
     files = files?.map { it.toEntity() } ?: emptyList(),
     modelAttributes = modelAttributes?.toEntity(),
     creator = creator?.toEntity(),
+    organizer = organizer?.toEntity(),
     previousEventsFromSameOrigin = previousEventsFromSameOrigin?.map { it.toEntity() } ?: emptyList()
 )
 
@@ -158,9 +170,15 @@ fun EventModelAttributesDto.toEntity() = EventModelAttributes(
     hipsTo = hips?.to?.toInt(),
     shoesSizeFrom = shoesSize?.from?.toInt(),
     shoesSizeTo = shoesSize?.to?.toInt(),
+    clothingSizeFrom = clothingSize?.from?.toInt(),
+    clothingSizeTo = clothingSize?.to?.toInt(),
     hairColors = hairColor?.mapNotNull { it.title } ?: emptyList(),
     hairLengths = hairLength?.mapNotNull { it.title } ?: emptyList(),
     eyeColors = eyeColor?.mapNotNull { it.title } ?: emptyList(),
-    skinColors = skinColor?.mapNotNull { it.title } ?: emptyList(),
-    measuringSystem = measuringSystem
+    hairColorsAll = hairColorAll == true,
+    hairLengthsAll = hairLengthAll == true,
+    eyeColorsAll = eyeColorAll == true,
+    measuringSystem = measuringSystem,
+    selectionFormat = selectionFormat,
+    targetGender = targetGender
 )

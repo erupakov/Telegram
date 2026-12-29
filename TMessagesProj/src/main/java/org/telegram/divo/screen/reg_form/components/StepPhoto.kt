@@ -29,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.telegram.divo.components.media.DivoAsyncImage
-import org.telegram.divo.common.controllers.rememberGalleryLauncher
+import org.telegram.divo.common.controllers.rememberAvatarCropLauncher
 import org.telegram.divo.screen.reg_form.RegFormsIntent
 import org.telegram.divo.screen.reg_form.RegistrationFormData
 import org.telegram.divo.screen.reg_select_role.SubRole
@@ -43,8 +43,8 @@ fun StepPhoto(
     onIntent: (RegFormsIntent) -> Unit,
 ) {
     val config = formData.subRole.stepPhotoConfig()
-    val galleryLauncher = rememberGalleryLauncher { uri ->
-        onIntent(RegFormsIntent.OnFieldChanged { copy(photoUri = uri) })
+    val galleryLauncher = rememberAvatarCropLauncher { original, cropped ->
+        onIntent(RegFormsIntent.OnFieldChanged { copy(photoUri = original, avatarUri = cropped) })
     }
 
     Column(
@@ -83,7 +83,9 @@ fun StepPhoto(
         ) {
             if (formData.photoUri != null) {
                 DivoAsyncImage(
-                    model = formData.photoUri,
+                    // Show the area picked in the crop (square, like this card); the uncropped
+                    // original is still uploaded as the main profile photo
+                    model = formData.avatarUri ?: formData.photoUri,
                     contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,

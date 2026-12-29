@@ -67,6 +67,15 @@
     <string name="ReportThisProfile">Denunciar este perfil</string>
     <string name="ReportSent">Denúncia enviada</string>
     <string name="BlockProfile">Bloquear usuário</string>
+    <string name="DivoLinkProofMissing">Não foi possível confirmar sua conta do Telegram: o servidor de mensagens não emitiu a confirmação de vinculação. Tente novamente mais tarde.</string>
+    <string name="DivoUnblockUser">Desbloquear usuário</string>
+    <string name="DivoUnblock">Desbloquear</string>
+    <string name="DivoBlockUserTitle">Bloquear %1$s?</string>
+    <string name="DivoBlockUserDescription">Essa pessoa não poderá ver seu perfil nem enviar mensagens, e vocês deixarão de se seguir. Ela não será notificada.</string>
+    <string name="DivoUserBlocked">Usuário bloqueado</string>
+    <string name="DivoUserUnblocked">Usuário desbloqueado</string>
+    <string name="DivoBlockedUsers">Usuários bloqueados</string>
+    <string name="DivoBlockedUsersEmpty">Nenhum usuário bloqueado</string>
     <string name="SearchByName">Buscar por nome ou @usuario</string>
     <string name="YearsOld">anos</string>
     <string name="NotBio">Este modelo não preencheu sua biografia</string>
@@ -79,6 +88,8 @@
     <string name="AddYourParameters">Adicione seus parâmetros</string>
     <string name="AddWorkHistory">Adicionar histórico de trabalho</string>
     <string name="ThereAreNoWorkExperienceYet">Nenhuma experiência de trabalho ainda</string>
+    <string name="TalentAgencyConfirmationTitle">Confirmação da agência necessária</string>
+    <string name="TalentAgencyConfirmationText">A mudança de Talento para Modelo é possível após a confirmação da sua agência mãe ou principal. Seu status será atualizado automaticamente.</string>
     <string name="ThereAreNoChannels">NÃO HÁ CANAIS NO MOMENTO</string>
     <string name="YouHaveNotCreatedChannels">Você ainda não criou nenhum canal</string>
     <string name="ThisAgencyHasNotCreatedChannels">Esta agência ainda não criou nenhum canal</string>
@@ -100,6 +111,9 @@ visualizado ainda.</string>
     <string name="SelectGender">Selecione um gênero</string>
     <string name="LabelGender">Gênero</string>
     <string name="AllGendersLabel">Todos os gêneros</string>
+    <string name="LabelSelectionFormat">Formato de seleção</string>
+    <string name="LabelTargetGender">Gênero</string>
+    <string name="EventChooseSelectionFormat">Selecione o formato de seleção</string>
     <string name="LabelAge">Idade</string>
     <string name="LabelHeight">Altura (cm)</string>
     <string name="LabelHeightImperial">Altura (in)</string>
@@ -110,9 +124,10 @@ visualizado ainda.</string>
     <string name="LabelWeight">Peso (kg)</string>
     <string name="LabelWeightImperial">Peso (lb)</string>
     <string name="LabelShoeSize">Tamanho do calçado (EU)</string>
+    <string name="LabelClothingSize">Tamanho de roupa</string>
     <string name="LabelShoeSizeUS">Tamanho do calçado (US)</string>
     <string name="LabelBreastSize">Tamanho do busto</string>
-    <string name="LabelBreastSizeImperial">Tamanho do busto (in)</string>
+    <string name="LabelBreastSizeImperial">Busto (in)</string>
     <string name="LabelHairColor">Cor do cabelo</string>
     <string name="LabelHairLength">Comprimento do cabelo</string>
     <string name="LabelEyeColor">Cor dos olhos</string>
@@ -121,7 +136,7 @@ visualizado ainda.</string>
     <string name="ChooseHairColor">Escolha a cor do cabelo</string>
     <string name="ChooseEyeColor">Escolha a cor dos olhos</string>
     <string name="ChooseSkinColor">Escolha a cor da pele</string>
-    <string name="ChooseBreastSize">Escolha o tamanho do busto</string>
+    <string name="ChooseBreastSize">Busto</string>
     <string name="ChoosePrefix">Escolha seu</string>
     <string name="Female">Feminino</string>
     <string name="NoBiographyAvailable">Nenhuma biografia ainda</string>
@@ -131,6 +146,26 @@ visualizado ainda.</string>
         <item>Masculino</item>
         <item>Feminino</item>
     </string-array>
+
+    <string-array name="SelectionFormatItems">
+        <item>Open Call</item>
+        <item>Go-See / apenas por convite</item>
+        <item>Online / self-tape</item>
+        <item>Casting do cliente</item>
+        <item>Casting da agência</item>
+        <item>Outro</item>
+    </string-array>
+
+    <string-array name="TargetGenderItems">
+        <item>Todos</item>
+        <item>Feminino</item>
+        <item>Masculino</item>
+        <item>Não binário</item>
+        <item>Mulher transgênero</item>
+        <item>Homem transgênero</item>
+        <item>Outro / Prefiro me descrever</item>
+    </string-array>
+
 
     <string-array name="BreastSizeItems">
         <item>A</item>
@@ -212,19 +247,27 @@ um modelo</string>
     <string name="NoEventsYet">Nenhum evento ainda</string>
     <string name="CreateEvent">Criar evento</string>
     <string name="EventType">Tipo de evento</string>
-    <string name="EventName">Nome do evento *</string>
-    <string name="EventDescription">Descrição *</string>
+    <string name="EventName">Nome da marca ou do evento</string>
+    <string name="EventDescription">Descrição</string>
     <string name="EventDescriptionAbout">Descrição do evento</string>
     <string name="EventDate">Data do evento *</string>
     <string name="EventTime">Horário do evento *</string>
     <string name="EventDatePlaceholder">01 Jan 2000</string>
     <string name="EventTimePlaceholder">00:00</string>
+    <string name="EventEndDate">Data de fim do evento *</string>
+    <string name="EventEndTime">Horário de fim do evento *</string>
+    <string name="EventEndDatePlaceholder">01 Jan 2000</string>
     <string name="EventChooseCountry">Escolha um país</string>
+    <string name="EventAddressTitle">Endereço / Link</string>
+    <string name="EventAddressPlaceholder">Rua, número, apartamento</string>
+    <string name="EventLocationLabel">Localização</string>
     <string name="EventContinue">Continuar</string>
     <string name="EventStepProgress">Passo %1$d/%2$d</string>
     <string name="EventWhoCanApply">Quem pode se inscrever</string>
-    <string name="EventMaxParticipants">Máx. de participantes</string>
-    <string name="EventSelectMaxParticipants">Selecionar participantes</string>
+    <string name="EventWhoCanApplyAll">Todos os papéis</string>
+    <string name="EventAllLabel">Todos</string>
+    <string name="EventMaxParticipants">Limite de inscrições</string>
+    <string name="EventSelectMaxParticipants">Selecionar limite de inscrições</string>
     <string name="EventChooseTalent">Escolha um talento</string>
     <string name="EventChooseAnEvent">Escolha um evento</string>
     <string name="EventRequirements">Requisitos</string>
@@ -234,15 +277,30 @@ um modelo</string>
     <string name="EventNotRequired">Não obrigatório</string>
     <string name="EventApplicationDeadlineDate">Data limite de inscrição*</string>
     <string name="EventApplicationDeadlineTime">Horário limite de inscrição*</string>
-    <string name="EventPaid">Remunerado</string>
+    <string name="EventPaid">Cachê pelo trabalho</string>
     <string name="EventRate">Valor</string>
+    <string name="EventAmount">Valor</string>
+    <string name="EventPaymentType">Tipo de pagamento</string>
+    <string name="EventChoosePaymentType">Selecione o tipo de pagamento</string>
+    <string name="EventPaymentPerHour">por hora</string>
+    <string name="EventPaymentPerShift">por turno</string>
+    <string name="EventPaymentPerShootingDay">por dia de filmagem</string>
+    <string name="EventPaymentPerProject">por projeto</string>
+    <string name="EventPaymentNegotiable">por acordo</string>
     <string name="EventRatePlaceholder">100</string>
+    <string name="EventCurrency">Moeda</string>
+    <string name="EventCurrencyUsd">Dólar</string>
+    <string name="EventCurrencyEur">Euro</string>
+    <string name="EventCurrencyJpy">Iene</string>
+    <string name="EventCurrencyGbp">Libra</string>
+    <string name="EventCurrencyMxn">Peso</string>
+    <string name="EventCurrencyBrl">Real</string>
     <string name="EventPublicEvent">Evento público</string>
     <string name="EventVisibleToAllUsers">Visível para todos os usuários</string>
     <string name="EventPhotoGallery">Galeria de fotos do evento</string>
     <string name="EventUploadEventPhotos">Fazer upload de fotos do evento</string>
     <string name="EventPreview">Pré-visualização</string>
-    <string name="EventPublish">Publicar evento</string>
+    <string name="EventPublish">Publicar</string>
     <string name="EventUploadingPhotos">Enviando fotos...</string>
     <string name="EventParametersForApplying">Parâmetros para inscrição</string>
     <string name="EventApplied">%d inscritos</string>
@@ -254,9 +312,6 @@ um modelo</string>
     <string name="CloseApplicationsEvent">Encerrar inscrições</string>
     <string name="CloseApplicationsTitle">Encerrar inscrições?</string>
     <string name="CloseApplicationsDescription">Tem certeza de que deseja encerrar as inscrições para \"%s\"? Ninguém mais poderá se inscrever.</string>
-    <string name="CancelEvent">Cancelar evento</string>
-    <string name="CancelEventTitle">Cancelar evento?</string>
-    <string name="CancelEventDescription">Tem certeza de que deseja cancelar \"%s\"? Todas as inscrições serão retiradas.</string>
     <string name="DeleteEvent">Excluir</string>
     <string name="DeleteEventTitle">Excluir \"%s\"?</string>
     <string name="DeleteEventDescription">Esta ação não pode ser desfeita. Todas as inscrições serão canceladas.</string>
@@ -265,6 +320,7 @@ um modelo</string>
     <string name="CheckBackLaterOrCreateEvents">Volte mais tarde ou crie
 um novo</string>
     <string name="ClosesDate">Encerra: %1$s</string>
+    <string name="StoryLinkNoUsername">Para compartilhar links de stories, adicione um nome de usuário público nas Configurações</string>
     <string name="ViewApplications">Ver inscrições</string>
     <string name="ApplyNowPreview">Inscreva-se agora (apenas pré-visualização)</string>
     <plurals name="ParticipantsCount">
@@ -287,7 +343,7 @@ um novo</string>
 
     <!--models screen-->
     <string name="Models">Modelos</string>
-    <string name="NewTalents">Novos talentos</string>
+    <string name="NewTalents">Talentos</string>
     <string name="Agencies">Agências</string>
 
     <string name="DivoAgencyModelRepresentedBy">Este modelo é atualmente
@@ -383,7 +439,7 @@ enquanto ela estiver com outra agência.</string>
     <string name="SortedByFilters">Filtrar por:</string>
     <string name="Model">Modelo</string>
     <string name="Agency">Agência</string>
-    <string name="NewTalent">New Face</string>
+    <string name="NewTalent">Talento</string>
     <plurals name="ProfilesFound">
         <item quantity="one">%d perfil encontrado</item>
         <item quantity="other">%d perfis encontrados</item>
@@ -397,7 +453,7 @@ enquanto ela estiver com outra agência.</string>
     <string-array name="ModelNewTalentAgency">
         <item>Todos os papéis</item>
         <item>Modelo</item>
-        <item>Novo talento</item>
+        <item>Talento</item>
         <item>Agência</item>
     </string-array>
 
@@ -410,8 +466,11 @@ enquanto ela estiver com outra agência.</string>
     <string name="SetUsernameLabel">Definir nome de usuário</string>
     <string name="FillYourParametersLabel">Preencha seus parâmetros</string>
     <string name="SavedMessagesLabel">Mensagens salvas</string>
-    <string name="SavedProfilesLabel">Perfis salvos</string>
+    <string name="SavedProfilesLabel">Salvos</string>
     <string name="SavedProfilesEmpty">Ainda não há perfis salvos</string>
+    <string name="SavedTabProfiles">Perfis</string>
+    <string name="SavedTabCastings">Castings</string>
+    <string name="SavedCastingsEmpty">Ainda não há castings salvos</string>
     <string name="NotificationsAndSoundsLabel">Notificações e Sons</string>
     <string name="PrivacyAndSecurityLabel">Privacidade e Segurança</string>
     <string name="DataAndStorageLabel">Dados e Armazenamento</string>
@@ -424,10 +483,10 @@ enquanto ela estiver com outra agência.</string>
     <!--onboarding screen-->
     <string name="OnboardingTitleGetSeenByTheRightPeople">Seja visto pelas pessoas certas</string>
     <string name="OnboardingSubtitleGetSeenByTheRightPeople">Um perfil profissional que o coloca de frente para agências e marcas que procuram talento ativamente</string>
-    <string name="OnboardingTitleRealCastingsRealOpportunities">Castings reais. Oportunidades reais.</string>
-    <string name="OnboardingSubtitleRealCastingsRealOpportunities">Candidate-se a trabalhos verificados de agências e marcas — sem intermediários, sem adivinhação.</string>
-    <string name="OnboardingTitleDiscoveredFasterWithAI">Descoberto mais rápido com IA.</string>
-    <string name="OnboardingSubtitleDiscoveredFasterWithAI">A IA do DIVO encontra a melhor correspondência entre talento e marcas — para que as oportunidades cheguem até você.</string>
+    <string name="OnboardingTitleRealCastingsRealOpportunities">Castings reais. Oportunidades reais</string>
+    <string name="OnboardingSubtitleRealCastingsRealOpportunities">Candidate-se a trabalhos verificados de agências e marcas — sem intermediários, sem adivinhação</string>
+    <string name="OnboardingTitleDiscoveredFasterWithAI">Descoberto mais rápido com IA</string>
+    <string name="OnboardingSubtitleDiscoveredFasterWithAI">A IA do DIVO encontra a melhor correspondência entre talento e marcas — para que as oportunidades cheguem até você</string>
     <string name="OnboardingEnterCode">Inserir código</string>
     <string name="WelcomeToDivo">Bem-vindo(a) ao DIVO</string>
     <string name="SignOrCreateAccount">Faça login ou crie sua conta</string>
@@ -462,17 +521,17 @@ enquanto ela estiver com outra agência.</string>
     <string name="RoleResultTitleActor">Você é um(a) Ator/Atriz</string>
     <string name="RoleResultDescriptionActor">Seu perfil conectará você com marcas e agências que buscam talentos de atuação para campanhas, filmes de moda e eventos ao vivo.</string>
 
-    <string name="RoleResultTitleDancer">Você é um(a) Dançarino(a)</string>
-    <string name="RoleResultDescriptionDancer">Seu perfil conectará você com shows, campanhas e eventos que buscam talentos de dança em todos os estilos.</string>
+    <string name="RoleResultTitleDancer">Você é AI creator</string>
+    <string name="RoleResultDescriptionDancer">AI — para quem cria perfis de IA de pessoas e personagens: você dá vida a personalidades digitais e as ensina a conversar</string>
 
     <string name="RoleResultTitlePerformer">Você é um(a) Artista</string>
     <string name="RoleResultDescriptionPerformer">Seu perfil conectará você com eventos de moda, campanhas de marcas e projetos criativos que buscam talentos para apresentações ao vivo.</string>
 
     <string name="RoleResultTitleCreativeProfessional">Você é um Profissional Criativo</string>
-    <string name="RoleResultDescriptionCreativeProfessional">Nosso perfil mostrará seu portfólio, permitirá que você publique projetos e se conecte com modelos, marcas e agências — em ambos os lados do mercado.</string>
+    <string name="RoleResultDescriptionCreativeProfessional">Seu perfil mostrará seu portfólio, permitirá que você publique projetos e se conecte com modelos, marcas e agências — em ambos os lados do mercado.</string>
 
     <string name="RoleResultTitleFindTalent">Você Está Aqui Para Encontrar Talentos</string>
-    <string name="RoleResultDescriptionFindTalent">Nosso perfil será configurado para pesquisar, publicar castings e se conectar diretamente com modelos e criativos — seja você uma agência global ou uma marca local.</string>
+    <string name="RoleResultDescriptionFindTalent">Seu perfil será configurado para pesquisar, publicar castings e se conectar diretamente com modelos e criativos — seja você uma agência global ou uma marca local.</string>
 
     <string name="RoleResultTitleIndustryProfessional">Você é um Profissional da Indústria</string>
     <string name="RoleResultDescriptionIndustryProfessional">Seu perfil lhe dará acesso direto ao banco de dados de talentos do DIVO, ferramentas avançadas de pesquisa e fluxo de trabalho de castings — criados para a maneira como os profissionais realmente trabalham.</string>
@@ -500,9 +559,9 @@ enquanto ela estiver com outra agência.</string>
     <string name="SubRoleStudio">Estúdio</string>
     <!-- Talent (D) -->
     <string name="SubRoleModel">Modelo</string>
-    <string name="SubRoleNewTalent">New Face / Novo Talento</string>
+    <string name="SubRoleNewTalent">Novo talento</string>
     <string name="SubRoleActor">Ator ou Atriz</string>
-    <string name="SubRoleDancer">Dançarino(a)</string>
+    <string name="SubRoleDancer">AI creator</string>
     <string name="SubRoleSingerOrPerformer">Cantor(a) ou Artista</string>
     <!-- Audience (E) -->
     <string name="SubRoleFan">Fã</string>
@@ -2007,6 +2066,7 @@ crie um novo.</string>
     <string name="ApplyAnywaySuffix">Aplicar mesmo assim?</string>
     <string name="MismatchMultipleApplyAnyway">Alguns parâmetros não coincidem. Aplicar mesmo assim?</string>
     <string name="ApplyConfirmationShareInfo">Vamos partilhar com o organizador</string>
+    <string name="ApplyConfirmationOrganizer">Organizador</string>
     <string name="ApplyConfirmationParametersTitle">Parâmetros da candidatura</string>
     <string name="PortfolioLinkTitle">LINK DO PORTFÓLIO</string>
     <string name="FollowersOnlineText">%1$s seguidores</string>
@@ -2237,4 +2297,22 @@ crie um novo.</string>
     <string name="NoPhotosYetBottomSheet">Ainda sem fotos</string>
     <string name="NoVideos">Ainda sem vídeos</string>
     <string name="PermissionGalleryDeniedToast">Permita o acesso a fotos e vídeos nas configurações.</string>
+    <string name="DivoAppVersion">Divo %1$s</string>
+    <string name="DivoAppVersionBuild">Divo %1$s (build %2$d)</string>
+    <!-- DIVO: localization audit -->
+    <string name="ChoosePhoto">Escolher foto</string>
+    <string name="ChoosePhotoOrVideo">Escolher foto ou vídeo</string>
+    <string name="Confirm">Confirmar</string>
+    <string name="EditProfileFirstName">Nome</string>
+    <string name="EditProfileLastName">Sobrenome</string>
+    <string name="EventPublished">Evento publicado</string>
+    <string name="EventUpdated">Evento atualizado</string>
+    <string name="ShareFile">Compartilhar</string>
+    <string name="ErrorOccurred">Ocorreu um erro.</string>
+    <string name="EventApplicationsClosedSuccess">Inscrições encerradas</string>
+    <string name="RoleSelectRequired">Selecione um papel</string>
+    <string name="RegistrationFailed">Falha no cadastro: %1$s</string>
+    <string name="EventCityNotSupported">Esta cidade ainda não é suportada. Escolha outra cidade.</string>
+    <string name="DivoNetworkError">Sem conexão. Verifique sua internet e tente novamente.</string>
+    <string name="RequestToJoinChannel">Pedir para entrar</string>
 </resources>

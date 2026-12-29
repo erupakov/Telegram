@@ -43,14 +43,23 @@ fun FirstPage(
     onAvatarSelected: (Uri) -> Unit,
     onEventDateChanged: (String) -> Unit,
     onEventTimeChanged: (String) -> Unit,
+    onEventDateToChanged: (String) -> Unit,
+    onEventTimeToChanged: (String) -> Unit,
     onCountriesChanged: (List<LocalCountry>) -> Unit,
-    onCitySelected: (LocalCity) -> Unit
+    onCitySelected: (LocalCity) -> Unit,
+    onEventAddressChanged: (String) -> Unit,
+    onDeadlineDateChanged: (String) -> Unit,
+    onDeadlineTimeChanged: (String) -> Unit
 ) {
     var showCountrySheet by rememberSaveable { mutableStateOf(false) }
     var showCitySheet by rememberSaveable { mutableStateOf(false) }
     var showEventTypesSheet by rememberSaveable { mutableStateOf(false) }
     var showDatePickerSheet by rememberSaveable { mutableStateOf(false) }
     var showTimePickerSheet by rememberSaveable { mutableStateOf(false) }
+    var showDateToPickerSheet by rememberSaveable { mutableStateOf(false) }
+    var showTimeToPickerSheet by rememberSaveable { mutableStateOf(false) }
+    var showDeadlineDateSheet by rememberSaveable { mutableStateOf(false) }
+    var showDeadlineTimeSheet by rememberSaveable { mutableStateOf(false) }
 
     val selectedAvatarUri = state.galleryUris.firstOrNull()
 
@@ -114,7 +123,7 @@ fun FirstPage(
             horizontalContentPadding = 16.dp
         )
         Spacer(Modifier.height(16.dp))
-        // Date & Time
+        // Start date & time
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             DateTimeField(
                 modifier = Modifier.weight(1f),
@@ -134,21 +143,77 @@ fun FirstPage(
             )
         }
         Spacer(Modifier.height(16.dp))
+        // End date & time
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            DateTimeField(
+                modifier = Modifier.weight(1f),
+                date = state.eventDateTo,
+                title = stringResource(R.string.EventEndDate),
+                placeholder = stringResource(R.string.EventEndDatePlaceholder),
+                trailingIcon = R.drawable.ic_divo_calendar_20,
+                onClick = { showDateToPickerSheet = true }
+            )
+            DateTimeField(
+                modifier = Modifier.weight(1f),
+                date = state.eventTimeTo,
+                title = stringResource(R.string.EventEndTime),
+                placeholder = stringResource(R.string.EventTimePlaceholder),
+                trailingIcon = R.drawable.ic_divo_clock_20,
+                onClick = { showTimeToPickerSheet = true }
+            )
+        }
+        Spacer(Modifier.height(16.dp))
+        // Дедлайн приема заявок — после времени завершения события (порядок из схемы шага 1).
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            DateTimeField(
+                modifier = Modifier.weight(1f),
+                date = state.deadlineDate,
+                title = stringResource(R.string.EventApplicationDeadlineDate),
+                placeholder = stringResource(R.string.EventDatePlaceholder),
+                trailingIcon = R.drawable.ic_divo_calendar_20,
+                onClick = { showDeadlineDateSheet = true }
+            )
+            DateTimeField(
+                modifier = Modifier.weight(1f),
+                date = state.deadlineTime,
+                title = stringResource(R.string.EventApplicationDeadlineTime),
+                placeholder = stringResource(R.string.EventTimePlaceholder),
+                trailingIcon = R.drawable.ic_divo_clock_20,
+                onClick = { showDeadlineTimeSheet = true }
+            )
+        }
+        Spacer(Modifier.height(16.dp))
         EventItem(
-            title = stringResource(R.string.CountryLabel) + " *",
+            title = stringResource(R.string.CountryLabel),
             value = if (state.selectedCountries.isEmpty()) "" else "${state.selectedCountries.first().flag} ${state.selectedCountries.first().name}",
             placeholder = stringResource(R.string.EventChooseCountry),
             onClick = { showCountrySheet = true }
         )
         Spacer(Modifier.height(16.dp))
         EventItem(
-            title = stringResource(R.string.CityLabel) + " *",
+            title = stringResource(R.string.CityLabel),
             value = state.selectedCity?.let { city ->
                 val flag = org.telegram.messenger.LocaleController.getLanguageFlag(city.countryCode) ?: ""
                 "$flag ${city.name}".trimStart()
             } ?: "",
             placeholder = stringResource(R.string.CityLabel),
             onClick = { showCitySheet = true }
+        )
+        Spacer(Modifier.height(16.dp))
+        SectionHeader(text = stringResource(R.string.EventAddressTitle))
+        Spacer(Modifier.height(6.dp))
+        DivoTextField(
+            value = state.eventAddress,
+            onValueChange = onEventAddressChanged,
+            placeholder = stringResource(R.string.EventAddressPlaceholder),
+            backgroundColor = AppTheme.colors.onBackground,
+            cornerRadius = 16.dp,
+            height = 46.dp,
+            placeholderColor = AppTheme.colors.textPrimary.copy(0.4f),
+            textStyle = AppTheme.typography.bodyLarge.copy(
+                color = AppTheme.colors.textPrimary
+            ),
+            horizontalContentPadding = 16.dp
         )
         Spacer(Modifier.height(72.dp))
     }
@@ -211,6 +276,56 @@ fun FirstPage(
             onTimeSelected = { time ->
                 onEventTimeChanged(time)
                 showTimePickerSheet = false
+            }
+        )
+    }
+
+    if (showDeadlineDateSheet) {
+        EventDatePickerSheet(
+            initialDate = state.deadlineDate,
+            maxDate = state.eventDate,
+            title = stringResource(R.string.EventApplicationDeadlineDate),
+            onDismiss = { showDeadlineDateSheet = false },
+            onDateSelected = { date ->
+                onDeadlineDateChanged(date)
+                showDeadlineDateSheet = false
+            }
+        )
+    }
+
+    if (showDeadlineTimeSheet) {
+        EventTimePickerSheet(
+            initialTime = state.deadlineTime,
+            title = stringResource(R.string.EventApplicationDeadlineTime),
+            onDismiss = { showDeadlineTimeSheet = false },
+            onTimeSelected = { time ->
+                onDeadlineTimeChanged(time)
+                showDeadlineTimeSheet = false
+            }
+        )
+    }
+
+    if (showDateToPickerSheet) {
+        EventDatePickerSheet(
+            initialDate = state.eventDateTo.ifBlank { state.eventDate },
+            minDate = state.eventDate,
+            title = stringResource(R.string.EventEndDate),
+            onDismiss = { showDateToPickerSheet = false },
+            onDateSelected = { date ->
+                onEventDateToChanged(date)
+                showDateToPickerSheet = false
+            }
+        )
+    }
+
+    if (showTimeToPickerSheet) {
+        EventTimePickerSheet(
+            initialTime = state.eventTimeTo.ifBlank { state.eventTime },
+            title = stringResource(R.string.EventEndTime),
+            onDismiss = { showTimeToPickerSheet = false },
+            onTimeSelected = { time ->
+                onEventTimeToChanged(time)
+                showTimeToPickerSheet = false
             }
         )
     }

@@ -67,6 +67,15 @@
     <string name="ReportThisProfile">举报此主页</string>
     <string name="ReportSent">举报已发送</string>
     <string name="BlockProfile">屏蔽用户</string>
+    <string name="DivoLinkProofMissing">无法确认您的 Telegram 账户：消息服务器未签发绑定确认。请稍后再试。</string>
+    <string name="DivoUnblockUser">解除屏蔽</string>
+    <string name="DivoUnblock">解除屏蔽</string>
+    <string name="DivoBlockUserTitle">屏蔽 %1$s？</string>
+    <string name="DivoBlockUserDescription">对方将无法查看您的主页或给您发消息，你们之间的关注也将被取消。对方不会收到通知。</string>
+    <string name="DivoUserBlocked">已屏蔽该用户</string>
+    <string name="DivoUserUnblocked">已解除屏蔽</string>
+    <string name="DivoBlockedUsers">已屏蔽的用户</string>
+    <string name="DivoBlockedUsersEmpty">没有已屏蔽的用户</string>
     <string name="SearchByName">按姓名或 @用户名 搜索</string>
     <string name="YearsOld">岁</string>
     <string name="NotBio">该模特尚未填写简介</string>
@@ -79,6 +88,8 @@
     <string name="AddYourParameters">添加您的参数</string>
     <string name="AddWorkHistory">添加工作记录</string>
     <string name="ThereAreNoWorkExperienceYet">暂无工作经历</string>
+    <string name="TalentAgencyConfirmationTitle">需要经纪公司确认</string>
+    <string name="TalentAgencyConfirmationText">经您的母公司或主要经纪公司确认后，即可从“新人”转为“模特”。状态将自动更新。</string>
     <string name="ThereAreNoChannels">目前没有频道</string>
     <string name="YouHaveNotCreatedChannels">您还没有创建任何频道</string>
     <string name="ThisAgencyHasNotCreatedChannels">该机构还没有创建任何频道</string>
@@ -100,6 +111,9 @@
     <string name="SelectGender">选择性别</string>
     <string name="LabelGender">性别</string>
     <string name="AllGendersLabel">所有性别</string>
+    <string name="LabelSelectionFormat">选拔形式</string>
+    <string name="LabelTargetGender">性别</string>
+    <string name="EventChooseSelectionFormat">选择选拔形式</string>
     <string name="LabelAge">年龄</string>
     <string name="LabelHeight">身高 (cm)</string>
     <string name="LabelHeightImperial">身高 (英寸)</string>
@@ -110,9 +124,10 @@
     <string name="LabelWeight">体重 (kg)</string>
     <string name="LabelWeightImperial">体重 (磅)</string>
     <string name="LabelShoeSize">鞋码 (EU)</string>
+    <string name="LabelClothingSize">服装尺码</string>
     <string name="LabelShoeSizeUS">鞋码 (US)</string>
     <string name="LabelBreastSize">罩杯尺寸</string>
-    <string name="LabelBreastSizeImperial">罩杯尺寸 (英寸)</string>
+    <string name="LabelBreastSizeImperial">胸围（英寸）</string>
     <string name="LabelHairColor">发色</string>
     <string name="LabelHairLength">发长</string>
     <string name="LabelEyeColor">瞳色</string>
@@ -121,7 +136,7 @@
     <string name="ChooseHairColor">选择发色</string>
     <string name="ChooseEyeColor">选择瞳色</string>
     <string name="ChooseSkinColor">选择肤色</string>
-    <string name="ChooseBreastSize">选择罩杯尺寸</string>
+    <string name="ChooseBreastSize">胸围</string>
     <string name="ChoosePrefix">选择您的</string>
     <string name="Female">女性</string>
     <string name="NoBiographyAvailable">暂无简介</string>
@@ -131,6 +146,26 @@
         <item>男性</item>
         <item>女性</item>
     </string-array>
+
+    <string-array name="SelectionFormatItems">
+        <item>公开招募</item>
+        <item>Go-See / 仅限邀请</item>
+        <item>线上 / 自拍试镜</item>
+        <item>客户试镜</item>
+        <item>经纪公司试镜</item>
+        <item>其他</item>
+    </string-array>
+
+    <string-array name="TargetGenderItems">
+        <item>全部</item>
+        <item>女性</item>
+        <item>男性</item>
+        <item>非二元</item>
+        <item>跨性别女性</item>
+        <item>跨性别男性</item>
+        <item>其他 / 自定义描述</item>
+    </string-array>
+
 
     <string-array name="BreastSizeItems">
         <item>A</item>
@@ -211,19 +246,27 @@
     <string name="NoEventsYet">暂无活动</string>
     <string name="CreateEvent">创建活动</string>
     <string name="EventType">活动类型</string>
-    <string name="EventName">活动名称 *</string>
-    <string name="EventDescription">描述 *</string>
+    <string name="EventName">品牌或活动名称</string>
+    <string name="EventDescription">描述</string>
     <string name="EventDescriptionAbout">活动详情</string>
     <string name="EventDate">活动日期 *</string>
     <string name="EventTime">活动时间 *</string>
     <string name="EventDatePlaceholder">2000年1月1日</string>
     <string name="EventTimePlaceholder">00:00</string>
+    <string name="EventEndDate">活动结束日期 *</string>
+    <string name="EventEndTime">活动结束时间 *</string>
+    <string name="EventEndDatePlaceholder">2000年1月1日</string>
     <string name="EventChooseCountry">选择国家/地区</string>
+    <string name="EventAddressTitle">地址 / 链接</string>
+    <string name="EventAddressPlaceholder">街道、门牌、房间</string>
+    <string name="EventLocationLabel">地点</string>
     <string name="EventContinue">继续</string>
     <string name="EventStepProgress">第 %1$d/%2$d 步</string>
     <string name="EventWhoCanApply">报名要求</string>
-    <string name="EventMaxParticipants">人数上限</string>
-    <string name="EventSelectMaxParticipants">选择人数上限</string>
+    <string name="EventWhoCanApplyAll">所有角色</string>
+    <string name="EventAllLabel">全部</string>
+    <string name="EventMaxParticipants">申请名额上限</string>
+    <string name="EventSelectMaxParticipants">选择申请名额上限</string>
     <string name="EventChooseTalent">选择特长</string>
     <string name="EventChooseAnEvent">选择一个活动</string>
     <string name="EventRequirements">活动要求</string>
@@ -233,15 +276,30 @@
     <string name="EventNotRequired">非必需</string>
     <string name="EventApplicationDeadlineDate">报名截止日期*</string>
     <string name="EventApplicationDeadlineTime">报名截止时间*</string>
-    <string name="EventPaid">是否有酬劳</string>
+    <string name="EventPaid">工作酬金</string>
     <string name="EventRate">薪酬</string>
+    <string name="EventAmount">金额</string>
+    <string name="EventPaymentType">付款类型</string>
+    <string name="EventChoosePaymentType">选择付款类型</string>
+    <string name="EventPaymentPerHour">每小时</string>
+    <string name="EventPaymentPerShift">每班次</string>
+    <string name="EventPaymentPerShootingDay">每个拍摄日</string>
+    <string name="EventPaymentPerProject">每个项目</string>
+    <string name="EventPaymentNegotiable">面议</string>
     <string name="EventRatePlaceholder">100</string>
+    <string name="EventCurrency">货币</string>
+    <string name="EventCurrencyUsd">美元</string>
+    <string name="EventCurrencyEur">欧元</string>
+    <string name="EventCurrencyJpy">日元</string>
+    <string name="EventCurrencyGbp">英镑</string>
+    <string name="EventCurrencyMxn">比索</string>
+    <string name="EventCurrencyBrl">雷亚尔</string>
     <string name="EventPublicEvent">公开活动</string>
     <string name="EventVisibleToAllUsers">对所有用户可见</string>
     <string name="EventPhotoGallery">活动图库</string>
     <string name="EventUploadEventPhotos">上传活动照片</string>
     <string name="EventPreview">预览</string>
-    <string name="EventPublish">发布活动</string>
+    <string name="EventPublish">发布</string>
     <string name="EventUploadingPhotos">正在上传照片...</string>
     <string name="EventParametersForApplying">报名条件</string>
     <string name="EventApplied">%d 人已报名</string>
@@ -253,9 +311,6 @@
     <string name="CloseApplicationsEvent">关闭申请</string>
     <string name="CloseApplicationsTitle">关闭申请？</string>
     <string name="CloseApplicationsDescription">您确定要关闭 \"%s\" 的申请吗？将不再有人能申请。</string>
-    <string name="CancelEvent">取消活动</string>
-    <string name="CancelEventTitle">取消活动？</string>
-    <string name="CancelEventDescription">您确定要取消 \"%s\" 吗？所有已申请的人才将会收到通知。</string>
     <string name="DeleteEvent">删除</string>
     <string name="DeleteEventTitle">要删除 \"%s\" 吗？</string>
     <string name="DeleteEventDescription">此操作无法撤销，所有报名申请都将被取消。</string>
@@ -264,6 +319,7 @@
     <string name="CheckBackLaterOrCreateEvents">请稍后查看或
 创建一个新活动</string>
     <string name="ClosesDate">截止时间：%1$s</string>
+    <string name="StoryLinkNoUsername">要分享快拍链接，请在设置中添加公开用户名</string>
     <string name="ViewApplications">查看报名申请</string>
     <string name="ApplyNowPreview">立即报名 (仅限预览)</string>
     <plurals name="ParticipantsCount">
@@ -286,7 +342,7 @@
 
     <!--models screen-->
     <string name="Models">模特</string>
-    <string name="NewTalents">新面孔</string>
+    <string name="NewTalents">人才</string>
     <string name="Agencies">机构</string>
 
     <string name="DivoAgencyModelRepresentedBy">该模特目前由
@@ -381,7 +437,7 @@
     <string name="SortedByFilters">过滤条件：</string>
     <string name="Model">模特</string>
     <string name="Agency">机构</string>
-    <string name="NewTalent">新面孔</string>
+    <string name="NewTalent">人才</string>
     <plurals name="ProfilesFound">
         <item quantity="one">找到 %d 个主页</item>
         <item quantity="other">找到 %d 个主页</item>
@@ -395,7 +451,7 @@
     <string-array name="ModelNewTalentAgency">
         <item>所有角色</item>
         <item>模特</item>
-        <item>新面孔</item>
+        <item>人才</item>
         <item>机构</item>
     </string-array>
 
@@ -408,8 +464,11 @@
     <string name="SetUsernameLabel">设置用户名</string>
     <string name="FillYourParametersLabel">填写您的参数</string>
     <string name="SavedMessagesLabel">收藏的消息</string>
-    <string name="SavedProfilesLabel">保存的个人资料</string>
+    <string name="SavedProfilesLabel">已保存</string>
     <string name="SavedProfilesEmpty">暂无保存的个人主页</string>
+    <string name="SavedTabProfiles">个人资料</string>
+    <string name="SavedTabCastings">选角</string>
+    <string name="SavedCastingsEmpty">暂无已保存的选角</string>
     <string name="NotificationsAndSoundsLabel">通知与声音</string>
     <string name="PrivacyAndSecurityLabel">隐私与安全</string>
     <string name="DataAndStorageLabel">数据与存储</string>
@@ -423,10 +482,10 @@
     <!--onboarding screen-->
     <string name="OnboardingTitleGetSeenByTheRightPeople">被对的人看见</string>
     <string name="OnboardingSubtitleGetSeenByTheRightPeople">专业的个人主页，让正在寻找合适人才的经纪公司和品牌一眼看到您</string>
-    <string name="OnboardingTitleRealCastingsRealOpportunities">真实的试镜。真正的机会。</string>
-    <string name="OnboardingSubtitleRealCastingsRealOpportunities">申请来自机构和品牌的经过验证的工作 — 没有中间商，无需猜测。</string>
-    <string name="OnboardingTitleDiscoveredFasterWithAI">AI 助力，更快被发掘。</string>
-    <string name="OnboardingSubtitleDiscoveredFasterWithAI">DIVO的 AI 为人才和品牌进行最佳匹配 — 让机会主动找上门。</string>
+    <string name="OnboardingTitleRealCastingsRealOpportunities">真实的试镜。真正的机会</string>
+    <string name="OnboardingSubtitleRealCastingsRealOpportunities">申请来自机构和品牌的经过验证的工作 — 没有中间商，无需猜测</string>
+    <string name="OnboardingTitleDiscoveredFasterWithAI">AI 助力，更快被发掘</string>
+    <string name="OnboardingSubtitleDiscoveredFasterWithAI">DIVO的 AI 为人才和品牌进行最佳匹配 — 让机会主动找上门</string>
     <string name="OnboardingEnterCode">输入验证码</string>
     <string name="WelcomeToDivo">欢迎来到 DIVO</string>
     <string name="SignOrCreateAccount">登录或创建您的账户</string>
@@ -461,8 +520,8 @@
     <string name="RoleResultTitleActor">您是一位演员</string>
     <string name="RoleResultDescriptionActor">您的主页将把您与正在为广告、时尚短片和现场活动寻找演员的品牌及机构联系起来。</string>
 
-    <string name="RoleResultTitleDancer">您是一位舞者</string>
-    <string name="RoleResultDescriptionDancer">您的主页将把您与各种寻求各类舞蹈人才的演出、宣传和活动联系起来。</string>
+    <string name="RoleResultTitleDancer">您是一位 AI creator</string>
+    <string name="RoleResultDescriptionDancer">AI — 适合为真人和角色打造 AI 形象的创作者：您让数字人格鲜活起来，并教会它们交流</string>
 
     <string name="RoleResultTitlePerformer">您是一位表演者</string>
     <string name="RoleResultDescriptionPerformer">您的主页将把您与寻找现场表演人才的时尚活动、品牌宣传及创意项目联系起来。</string>
@@ -499,9 +558,9 @@
     <string name="SubRoleStudio">工作室</string>
     <!-- Talent (D) -->
     <string name="SubRoleModel">模特</string>
-    <string name="SubRoleNewTalent">新面孔</string>
+    <string name="SubRoleNewTalent">新秀</string>
     <string name="SubRoleActor">演员</string>
-    <string name="SubRoleDancer">舞者</string>
+    <string name="SubRoleDancer">AI creator</string>
     <string name="SubRoleSingerOrPerformer">歌手或表演者</string>
     <!-- Audience (E) -->
     <string name="SubRoleFan">爱好者</string>
@@ -683,6 +742,7 @@
     <string name="ApplyAnywaySuffix">仍然申请？</string>
     <string name="MismatchMultipleApplyAnyway">某些参数不符合。仍然申请？</string>
     <string name="ApplyConfirmationShareInfo">我们将与主办方分享</string>
+    <string name="ApplyConfirmationOrganizer">组织者</string>
     <string name="ApplyConfirmationParametersTitle">申请参数</string>
     <string name="PortfolioLinkTitle">作品集链接</string>
     <string name="FollowersOnlineText">%1$s 粉丝</string>
@@ -940,4 +1000,22 @@
     <string name="NoPhotosYetBottomSheet">暂无照片</string>
     <string name="NoVideos">暂无视频</string>
     <string name="PermissionGalleryDeniedToast">请在设置中开启照片和视频访问权限。</string>
+    <string name="DivoAppVersion">Divo %1$s</string>
+    <string name="DivoAppVersionBuild">Divo %1$s（构建 %2$d）</string>
+    <!-- DIVO: localization audit -->
+    <string name="ChoosePhoto">选择照片</string>
+    <string name="ChoosePhotoOrVideo">选择照片或视频</string>
+    <string name="Confirm">确认</string>
+    <string name="EditProfileFirstName">名字</string>
+    <string name="EditProfileLastName">姓氏</string>
+    <string name="EventPublished">活动已发布</string>
+    <string name="EventUpdated">活动已更新</string>
+    <string name="ShareFile">分享</string>
+    <string name="ErrorOccurred">发生错误。</string>
+    <string name="EventApplicationsClosedSuccess">已停止接受报名</string>
+    <string name="RoleSelectRequired">请选择角色</string>
+    <string name="RegistrationFailed">注册失败：%1$s</string>
+    <string name="EventCityNotSupported">暂不支持该城市，请选择其他城市。</string>
+    <string name="DivoNetworkError">无网络连接，请检查网络后重试。</string>
+    <string name="RequestToJoinChannel">申请加入</string>
 </resources>

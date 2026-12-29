@@ -17,6 +17,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -32,7 +34,7 @@ import org.telegram.divo.common.controllers.AppSnackbarHost
 import org.telegram.divo.common.controllers.AppSnackbarHostState
 import org.telegram.divo.components.media.DivoAsyncImage
 import org.telegram.divo.common.controllers.SnackbarEvent
-import org.telegram.divo.common.compose.clickableWithoutRipple
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.common.utils.MeasuringUnits
 import org.telegram.divo.common.utils.toAge
 import org.telegram.divo.common.utils.toEventDisplayDate
@@ -44,6 +46,8 @@ import org.telegram.divo.components.media.LottieProgressIndicator
 import org.telegram.divo.components.media.TelegramPhotoBackground
 import org.telegram.divo.components.navigation.TransparentToolBarBackground
 import org.telegram.divo.components.navigation.TransparentToolBarContent
+import org.telegram.divo.common.utils.EventWhoCanApplyRole
+import org.telegram.divo.entity.EventCreator
 import org.telegram.divo.entity.EventDetails
 import org.telegram.divo.entity.UserInfo
 import org.telegram.divo.style.AppTheme
@@ -84,6 +88,8 @@ fun ApplyConfirmationScreen(
         val toolbarHeight = statusBarHeight + 56.dp
         val toolbarHeightPx = with(density) { toolbarHeight.toPx() }
         val fadeRangePx = with(density) { 40.dp.toPx() }
+        // Height of the Cancel / Submit bar, nav bar inset included; the list scrolls clear of it
+        var bottomBarHeight by remember { mutableStateOf(76.dp) }
 
         val transitionProgress by remember {
             derivedStateOf {
@@ -157,7 +163,7 @@ fun ApplyConfirmationScreen(
                         LazyColumn(
                             state = lazyListState,
                             modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(bottom = 76.dp)
+                            contentPadding = PaddingValues(bottom = bottomBarHeight + 16.dp)
                         ) {
                             item(key = "header") {
                                 Spacer(modifier = Modifier.height(imageHeight - 32.dp))
@@ -213,7 +219,7 @@ fun ApplyConfirmationScreen(
                                         ).orEmpty()
                                         if (!event.cost.isNullOrEmpty() && (event.cost.toDoubleOrNull() ?: 0.0) > 0.0) {
                                             val formattedCost = event.cost.toDoubleOrNull()?.toInt()?.toString() ?: event.cost
-                                            subtitle += " · $$formattedCost"
+                                            subtitle += " · ${DivoCurrencies.symbolOf(event.currency)} $formattedCost"
                                         }
                                         Text(
                                             text = subtitle,
@@ -225,7 +231,7 @@ fun ApplyConfirmationScreen(
 
                                     Spacer(modifier = Modifier.height(32.dp))
                                     Text(
-                                        text = stringResource(R.string.ApplyConfirmationShareInfo),
+                                        text = stringResource(R.string.ApplyConfirmationOrganizer),
                                         style = AppTheme.typography.helveticaNeueRegular,
                                         fontSize = 16.sp,
                                         color = AppTheme.colors.textPrimary.copy(0.8f),
@@ -233,7 +239,8 @@ fun ApplyConfirmationScreen(
                                         textAlign = TextAlign.Start
                                     )
                                     Spacer(modifier = Modifier.height(12.dp))
-                                    UserInfoCard(userInfo = uiState.userInfo)
+                                    // The event's organizer (this used to show the applicant's own profile)
+                                    OrganizerInfoCard(creator = event.displayOrganizer)
 
                                     Spacer(modifier = Modifier.height(24.dp))
                                     Text(
@@ -250,7 +257,7 @@ fun ApplyConfirmationScreen(
 
                                 // Overlapping Logo
                                 DivoAsyncImage(
-                                    model = event.creator?.photo?.fullUrl,
+                                    model = event.displayOrganizer?.photo?.fullUrl,
                                     modifier = Modifier
                                         .size(68.dp)
                                         .align(Alignment.TopCenter)
@@ -268,6 +275,7 @@ fun ApplyConfirmationScreen(
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
                                 .fillMaxWidth()
+                                .onSizeChanged { bottomBarHeight = with(density) { it.height.toDp() } }
                                 .background(
                                     Brush.verticalGradient(
                                         colors = listOf(
@@ -300,7 +308,7 @@ fun ApplyConfirmationScreen(
 
 
 @Composable
-private fun UserInfoCard(userInfo: UserInfo?) {
+private fun OrganizerInfoCard(creator: EventCreator?) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -315,7 +323,7 @@ private fun UserInfoCard(userInfo: UserInfo?) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             DivoAsyncImage(
-                model = userInfo?.avatarUrl,
+                model = creator?.avatar?.fullUrl ?: creator?.photo?.fullUrl,
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape),
@@ -325,12 +333,12 @@ private fun UserInfoCard(userInfo: UserInfo?) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = userInfo?.fullName.orEmpty(),
+                        text = creator?.fullName.orEmpty(),
                         style = AppTheme.typography.helveticaNeueRegular,
                         fontSize = 16.sp,
                         color = AppTheme.colors.textPrimary
                     )
-                    if (userInfo?.isVerified == true) {
+                    if (creator?.isVerified == true) {
                         Spacer(Modifier.width(4.dp))
                         Image(
                             painter = painterResource(R.drawable.ic_divo_verified),
@@ -339,34 +347,18 @@ private fun UserInfoCard(userInfo: UserInfo?) {
                         )
                     }
                 }
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                val roleLabel = creator?.roleLabel
+                if (!roleLabel.isNullOrBlank()) {
+                    Spacer(Modifier.height(8.dp))
                     DivoChip(
                         modifier = Modifier.height(20.dp),
-                        text = userInfo?.roleLabel.orEmpty(),
+                        text = roleLabel,
                         textColor = Color.White,
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.FollowersOnlineText, userInfo?.statistic?.followersCount ?: 0),
-                        style = AppTheme.typography.helveticaNeueRegular,
-                        fontSize = 14.sp,
-                        color = AppTheme.colors.textPrimary.copy(0.6f)
                     )
                 }
             }
         }
-        Text(
-            text = stringResource(R.string.PortfolioLinkTitle),
-            style = AppTheme.typography.helveticaNeueLtCom,
-            fontSize = 10.sp,
-            color = AppTheme.colors.textPrimary,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(bottom = 8.dp, end = 16.dp)
-                .clickableWithoutRipple { /* TODO */ }
-        )
     }
 }
 
@@ -390,15 +382,17 @@ private fun formatRange(from: Int?, to: Int?, unit: String? = null): String {
 @Composable
 private fun ParametersCard(event: EventDetails, userInfo: UserInfo?) {
     val attrs = event.modelAttributes ?: return
+    val context = LocalContext.current
     val appearance = userInfo?.model?.appearance
     val isImperial = MeasuringUnits.isImperial()
 
     val rows = mutableListOf<ParamRowData>()
 
     if (attrs.roles.isNotEmpty()) {
-        val userRole = userInfo?.roleLabel
-        val reqRoleStr = attrs.roles.joinToString(", ") { it.replaceFirstChar { char -> char.uppercase() } }
-        val isMatch = userRole != null && attrs.roles.any { it.equals(userRole, ignoreCase = true) }
+        val userRoleId = userInfo?.role?.value
+        val userSubrole = userInfo?.subrole
+        val reqRoleStr = EventWhoCanApplyRole.displayValue(context, attrs.roles)
+        val isMatch = EventWhoCanApplyRole.matches(attrs.roles, userRoleId, userSubrole)
         val mismatchText = if (isMatch) null else stringResource(R.string.MismatchRole)
         rows.add(ParamRowData(stringResource(R.string.ParamRole), reqRoleStr, isMatch, mismatchText))
     }
@@ -431,18 +425,6 @@ private fun ParametersCard(event: EventDetails, userInfo: UserInfo?) {
             (attrs.heightTo == null || userHeight <= attrs.heightTo)
         val mismatchText = if (isMatch) null else stringResource(R.string.MismatchHeight)
         rows.add(ParamRowData(stringResource(R.string.ParamHeight), reqHeightStr, isMatch, mismatchText))
-    }
-
-    if (attrs.weightFrom != null || attrs.weightTo != null) {
-        val userWeight = appearance?.weight
-        val displayFrom = attrs.weightFrom?.let { if (isImperial) MeasuringUnits.toDisplayValue(ParametersType.WEIGHT, it) else it }
-        val displayTo = attrs.weightTo?.let { if (isImperial) MeasuringUnits.toDisplayValue(ParametersType.WEIGHT, it) else it }
-        val reqWeightStr = formatRange(displayFrom, displayTo, if (isImperial) "lb" else "kg")
-        val isMatch = userWeight != null && 
-            (attrs.weightFrom == null || userWeight >= attrs.weightFrom) && 
-            (attrs.weightTo == null || userWeight <= attrs.weightTo)
-        val mismatchText = if (isMatch) null else stringResource(R.string.MismatchWeight)
-        rows.add(ParamRowData(stringResource(R.string.ParamWeight), reqWeightStr, isMatch, mismatchText))
     }
 
     if (attrs.breastSizeFrom != null || attrs.breastSizeTo != null) {
@@ -515,14 +497,6 @@ private fun ParametersCard(event: EventDetails, userInfo: UserInfo?) {
         val isMatch = userEyeColor != null && attrs.eyeColors.any { it.equals(userEyeColor, ignoreCase = true) }
         val mismatchText = if (isMatch) null else stringResource(R.string.MismatchEyeColor)
         rows.add(ParamRowData(stringResource(R.string.ParamEyeColor), reqEyeColorStr, isMatch, mismatchText))
-    }
-
-    if (attrs.skinColors.isNotEmpty()) {
-        val userSkinColor = appearance?.skinColor?.title
-        val reqSkinColorStr = attrs.skinColors.joinToString(", ") { it.replaceFirstChar { char -> char.uppercase() } }
-        val isMatch = userSkinColor != null && attrs.skinColors.any { it.equals(userSkinColor, ignoreCase = true) }
-        val mismatchText = if (isMatch) null else stringResource(R.string.MismatchSkinColor)
-        rows.add(ParamRowData(stringResource(R.string.ParamSkinColor), reqSkinColorStr, isMatch, mismatchText))
     }
 
     if (rows.isEmpty()) return

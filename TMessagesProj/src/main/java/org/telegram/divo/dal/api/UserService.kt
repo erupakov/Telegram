@@ -105,6 +105,16 @@ interface UserService {
         @Part files: List<MultipartBody.Part>
     ): UploadFilesResponse
 
+    @POST("user-gallery/like")
+    suspend fun likeGalleryItem(@Body request: org.telegram.divo.dal.dto.publication.LikeRequest)
+
+    @POST("user-gallery/unlike")
+    suspend fun unlikeGalleryItem(@Body request: org.telegram.divo.dal.dto.publication.LikeRequest)
+
+    /** Counts one view of a gallery photo by the current user. */
+    @POST("user-gallery/view")
+    suspend fun viewGalleryItem(@Body request: org.telegram.divo.dal.dto.publication.LikeRequest)
+
     @POST("user-gallery/add")
     suspend fun addToGallery(
         @Body request: AddGalleryRequest
@@ -133,6 +143,23 @@ interface UserService {
     suspend fun reportProfile(
         @Body request: org.telegram.divo.dal.dto.user.ReportProfileRequest
     ): EmptyResponse
+
+    // Unit: the body isn't used, and an empty 200 / 204 is still a success
+    @POST("user/block")
+    suspend fun blockUser(
+        @Body request: org.telegram.divo.dal.dto.user.UserBlockRequest
+    )
+
+    // Unit: the body isn't used, and an empty 200 / 204 is still a success
+    @POST("user/unblock")
+    suspend fun unblockUser(
+        @Body request: org.telegram.divo.dal.dto.user.UserBlockRequest
+    )
+
+    @POST("user/blocked")
+    suspend fun getBlockedUsers(
+        @Body request: org.telegram.divo.dal.dto.user.UserBlockedListRequest
+    ): com.google.gson.JsonObject
 
     @GET("channels/list")
     suspend fun getChannels(

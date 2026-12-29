@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.telegram.divo.analytics.AnalyticsEvent
 import org.telegram.divo.analytics.DivoAnalytics
+import org.telegram.divo.common.featureflags.DivoFeatureFlags
 import org.telegram.divo.common.controllers.AppSnackbarHost
 import org.telegram.divo.common.controllers.AppSnackbarHostState
 import org.telegram.divo.common.controllers.SnackbarEvent.Error
@@ -181,7 +182,7 @@ private fun SearchContent(
             } else {
                 val isEmpty = state.hasSearched && state.searchResults.isEmpty() && !state.isLoading
 
-                if (state.frSearchHistory.isNotEmpty() && state.query.isBlank()) {
+                if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION) && state.frSearchHistory.isNotEmpty() && state.query.isBlank()) {
                     FRSearchHistoryContent(
                         history = state.frSearchHistory,
                         onSeeAllClicked = { onIntent(Intent.OnFaceSearchHistoryClicked) },

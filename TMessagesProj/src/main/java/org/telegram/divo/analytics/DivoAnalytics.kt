@@ -57,7 +57,12 @@ object DivoAnalytics {
      * This property will be attached to ALL subsequent events (including automatic session timers).
      * Useful for splitting standard metrics (like session duration) by user role.
      */
-    fun setUserProperty(key: String, value: String) {
+    fun setUserProperty(key: String, value: String?) {
         firebaseAnalytics?.setUserProperty(key, value)
+    }
+
+    /** GA4 User-ID (§7.2): внутренний id аккаунта, не email. */
+    fun setUserId(userId: String?) {
+        firebaseAnalytics?.setUserId(userId)
     }
 }

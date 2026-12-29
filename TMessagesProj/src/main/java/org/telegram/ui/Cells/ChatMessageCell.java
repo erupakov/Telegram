@@ -1239,6 +1239,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private int seekBarX;
     private int seekBarY;
 
+    // DIVO: расшифровка голосовых в текст (messages.transcribeAudio) на нашем сервере не работает —
+    // кнопка показывалась, но ничего не делала. Скрываем её всегда; для возврата поставить true.
+    private static final boolean TRANSCRIBE_BUTTON_ENABLED = false;
+
     private boolean useTranscribeButton;
     public TranscribeButton transcribeButton;
     private float transcribeX, transcribeY;
@@ -11604,7 +11608,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (seekBarWaveform != null) {
             seekBarWaveform.setWaveform(waveform);
         }
-        useTranscribeButton = (
+        useTranscribeButton = TRANSCRIBE_BUTTON_ENABLED && (
             currentMessageObject != null &&
             !currentMessageObject.isQuickReply() &&
             !currentMessageObject.isRepostPreview &&

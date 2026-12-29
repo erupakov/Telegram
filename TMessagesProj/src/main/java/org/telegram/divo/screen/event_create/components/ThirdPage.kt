@@ -36,7 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.rememberAsyncImagePainter
 import org.telegram.divo.common.compose.clickableWithoutRipple
 import org.telegram.divo.common.controllers.rememberMultipleGalleryLauncher
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.components.inputs.DivoTextField
 import org.telegram.divo.components.media.LottieProgressIndicator
 import org.telegram.divo.screen.event_create.Intent
@@ -67,9 +67,6 @@ fun ThirdPage(
     isEdit: Boolean,
     onIntent: (Intent) -> Unit,
 ) {
-    var showDeadlineDateSheet by rememberSaveable { mutableStateOf(false) }
-    var showDeadlineTimeSheet by rememberSaveable { mutableStateOf(false) }
-
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
@@ -78,27 +75,6 @@ fun ThirdPage(
     ) {
         Spacer(Modifier.height(12.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            DateTimeField(
-                modifier = Modifier.weight(1f),
-                date = state.deadlineDate,
-                title = stringResource(R.string.EventApplicationDeadlineDate),
-                placeholder = stringResource(R.string.EventDatePlaceholder),
-                trailingIcon = R.drawable.ic_divo_calendar_20,
-                onClick = { showDeadlineDateSheet = true }
-            )
-            DateTimeField(
-                modifier = Modifier.weight(1f),
-                date = state.deadlineTime,
-                title = stringResource(R.string.EventApplicationDeadlineTime),
-                placeholder = stringResource(R.string.EventTimePlaceholder),
-                trailingIcon = R.drawable.ic_divo_clock_20,
-                onClick = { showDeadlineTimeSheet = true }
-            )
-        }
-
-        Spacer(Modifier.height(16.dp))
-
         // Paid toggle
         SwitchItem(
             text = stringResource(R.string.EventPaid),
@@ -106,89 +82,68 @@ fun ThirdPage(
             onChanged = { onIntent(Intent.OnIsPaidToggled(it)) }
         )
 
-        // Rate fields — shown only when paid
+        // Fee fields — shown only when paid
         if (state.isPaid) {
             Spacer(Modifier.height(20.dp))
-            SectionHeader(text = stringResource(R.string.EventRate))
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                DivoTextField(
-                    modifier = Modifier.weight(1f),
-                    value = state.eventRate,
-                    onValueChange = { onIntent(Intent.OnEventRateChanged(it)) },
-                    placeholder = stringResource(R.string.EventRatePlaceholder),
-                    backgroundColor = AppTheme.colors.onBackground,
-                    cornerRadius = 41.dp,
-                    trailingIcon = R.drawable.ic_divo_paid,
-                    placeholderColor = AppTheme.colors.textPrimary.copy(0.4f),
-                    textStyle = AppTheme.typography.bodyLarge.copy(
-                        color = AppTheme.colors.textPrimary
-                    ),
-                    keyboardType = KeyboardType.Number,
-                    horizontalContentPadding = 16.dp
-                )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.EventAmount),
+                        style = AppTheme.typography.bodyLarge,
+                        fontSize = 12.sp,
+                        color = AppTheme.colors.textPrimary.copy(0.6f)
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    DivoTextField(
+                        modifier = Modifier.fillMaxWidth(),
+                        value = state.eventRate,
+                        onValueChange = { onIntent(Intent.OnEventRateChanged(it)) },
+                        placeholder = stringResource(R.string.EventRatePlaceholder),
+                        backgroundColor = AppTheme.colors.onBackground,
+                        cornerRadius = 41.dp,
+                        placeholderColor = AppTheme.colors.textPrimary.copy(0.4f),
+                        textStyle = AppTheme.typography.bodyLarge.copy(
+                            color = AppTheme.colors.textPrimary
+                        ),
+                        keyboardType = KeyboardType.Number,
+                        horizontalContentPadding = 16.dp
+                    )
+                }
 
-                PaymentFrequencyDropdown(
-                    modifier = Modifier.weight(1f),
-                    frequencies = state.paymentFrequencies,
-                    selected = state.selectedPaymentFrequency,
-                    onSelected = { onIntent(Intent.OnPaymentFrequencySelected(it)) }
-                )
+                Column(modifier = Modifier.width(96.dp)) {
+                    Text(
+                        text = stringResource(R.string.EventCurrency),
+                        style = AppTheme.typography.bodyLarge,
+                        fontSize = 12.sp,
+                        color = AppTheme.colors.textPrimary.copy(0.6f)
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    CurrencyDropdown(
+                        modifier = Modifier.fillMaxWidth(),
+                        currency = state.currency,
+                        currencies = state.currencyOptions,
+                        onSelected = { onIntent(Intent.OnCurrencySelected(it)) }
+                    )
+                }
             }
+
+            Spacer(Modifier.height(16.dp))
+
+            SectionHeader(text = stringResource(R.string.EventPaymentType))
+            Spacer(Modifier.height(6.dp))
+
+            PaymentFrequencyDropdown(
+                modifier = Modifier.fillMaxWidth(),
+                frequencies = state.paymentFrequencies,
+                selected = state.selectedPaymentFrequency,
+                onSelected = { onIntent(Intent.OnPaymentFrequencySelected(it)) }
+            )
         }
 
-        Spacer(Modifier.height(16.dp))
-
-        // Public toggle
-        SwitchItem(
-            text = stringResource(R.string.EventPublicEvent),
-            checked = state.isPublicEvent,
-            onChanged = { onIntent(Intent.OnIsPublicToggled(it)) }
-        )
-        Spacer(Modifier.height(6.dp))
-        SectionHeader(
-            //modifier = Modifier.padding(start = 16.dp),
-            text = stringResource(R.string.EventVisibleToAllUsers)
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        // Photo gallery
-        SectionHeader(text = stringResource(R.string.EventPhotoGallery))
-        Spacer(Modifier.height(14.dp))
-
-        GallerySection(
-            uris = state.galleryUris.drop(1),
-            onPhotosAdded = { onIntent(Intent.OnGalleryPhotosAdded(it)) },
-            onPhotoRemoved = { onIntent(Intent.OnGalleryPhotoRemoved(it)) }
-        )
-
         Spacer(Modifier.height(if (isEdit) 140.dp else 76.dp))
-    }
-
-    // Deadline date picker
-    if (showDeadlineDateSheet) {
-        EventDatePickerSheet(
-            initialDate = state.deadlineDate,
-            maxDate = state.eventDate,
-            onDismiss = { showDeadlineDateSheet = false },
-            onDateSelected = { date ->
-                onIntent(Intent.OnDeadlineDateChanged(date))
-                showDeadlineDateSheet = false
-            }
-        )
-    }
-
-    // Deadline time picker
-    if (showDeadlineTimeSheet) {
-        EventTimePickerSheet(
-            initialTime = state.deadlineTime,
-            onDismiss = { showDeadlineTimeSheet = false },
-            onTimeSelected = { time ->
-                onIntent(Intent.OnDeadlineTimeChanged(time))
-                showDeadlineTimeSheet = false
-            }
-        )
     }
 }
 
@@ -324,6 +279,76 @@ private fun GalleryButton(
 }
 
 @Composable
+private fun CurrencyDropdown(
+    modifier: Modifier = Modifier,
+    currency: String,
+    currencies: List<String>,
+    onSelected: (String) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val selectedCode = DivoCurrencies.normalize(currency)
+    val options = if (currencies.contains(selectedCode)) currencies else listOf(selectedCode) + currencies
+
+    Box(modifier = modifier) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(46.dp)
+                .clickableWithoutRipple { expanded = true }
+                .clip(RoundedCornerShape(46.dp))
+                .background(AppTheme.colors.onBackground)
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                modifier = Modifier.padding(top = 1.dp),
+                text = selectedCode,
+                style = AppTheme.typography.bodyLarge,
+                color = AppTheme.colors.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Icon(
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = stringResource(R.string.EventCurrency),
+                tint = AppTheme.colors.textPrimary
+            )
+        }
+
+        DropdownMenu(
+            modifier = Modifier
+                .width(180.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(AppTheme.colors.onBackground),
+            containerColor = Color.Transparent,
+            shadowElevation = 0.dp,
+            tonalElevation = 0.dp,
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            options.forEach { code ->
+                DropdownMenuItem(
+                    modifier = Modifier.background(Color.Transparent),
+                    text = {
+                        Text(
+                            text = code,
+                            style = AppTheme.typography.bodyLarge,
+                            color = if (code == selectedCode) AppTheme.colors.accentOrange
+                                    else AppTheme.colors.textPrimary
+                        )
+                    },
+                    onClick = {
+                        onSelected(code)
+                        expanded = false
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun PaymentFrequencyDropdown(
     modifier: Modifier = Modifier,
     frequencies: List<PaymentFrequencyDto>,
@@ -346,7 +371,7 @@ private fun PaymentFrequencyDropdown(
         ) {
             Text(
                 modifier = Modifier.padding(top = 1.dp),
-                text = selected?.title ?: stringResource(R.string.EventRatePlaceholder),
+                text = selected?.title ?: stringResource(R.string.EventChoosePaymentType),
                 style = AppTheme.typography.bodyLarge,
                 color = AppTheme.colors.textPrimary,
                 maxLines = 1,

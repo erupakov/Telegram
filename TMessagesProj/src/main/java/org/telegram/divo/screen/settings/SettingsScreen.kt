@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -39,6 +41,7 @@ import org.telegram.divo.screen.settings.components.ContainerItems
 import org.telegram.divo.screen.settings.components.MeasuringSystemDialog
 import org.telegram.divo.screen.settings.components.ProfileRow
 import org.telegram.divo.screen.settings.components.QrCodeBottomSheet
+import org.telegram.divo.screen.settings.components.SavedItemsBottomSheet
 import org.telegram.divo.screen.settings.components.SavedProfilesBottomSheet
 import org.telegram.divo.screen.settings.components.SettingsItemRow
 import org.telegram.divo.screen.settings.components.SettingsTopBar
@@ -50,6 +53,7 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = viewModel(),
     navigateToFillParameters: () -> Unit = {},
     navigateToProfile: (Int) -> Unit = {},
+    navigateToEvent: (Int) -> Unit = {},
     navigateToSavedMessages: () -> Unit = {},
     navigateToNotifications: () -> Unit = {},
     navigateToPrivacy: () -> Unit = {},
@@ -148,9 +152,26 @@ fun SettingsScreen(
     }
 
     if (state.isSavedProfilesSheetVisible) {
-        SavedProfilesBottomSheet(
-            paginator = viewModel.savedProfilesPaginator,
+        SavedItemsBottomSheet(
+            profilesPaginator = viewModel.savedProfilesPaginator,
+            castingsPaginator = viewModel.savedCastingsPaginator,
+            selectedTab = state.savedTab,
+            isModel = state.isModel,
+            onTabSelected = { viewModel.setIntent(SettingsViewIntent.OnSavedTabSelected(it)) },
             onDismiss = { viewModel.setIntent(SettingsViewIntent.OnCloseSavedProfilesSheet) },
+            onProfileClick = { userId -> navigateToProfile(userId) },
+            onEventClick = { eventId -> navigateToEvent(eventId) },
+        )
+    }
+
+    if (state.isBlockedUsersSheetVisible) {
+        SavedProfilesBottomSheet(
+            paginator = viewModel.blockedUsersPaginator,
+            title = stringResource(R.string.DivoBlockedUsers),
+            emptyText = stringResource(R.string.DivoBlockedUsersEmpty),
+            actionLabel = stringResource(R.string.DivoUnblock),
+            onAction = { userId -> viewModel.setIntent(SettingsViewIntent.OnUnblockUser(userId)) },
+            onDismiss = { viewModel.setIntent(SettingsViewIntent.OnCloseBlockedUsersSheet) },
             onProfileClick = { userId -> navigateToProfile(userId) }
         )
     }
@@ -266,6 +287,15 @@ fun SettingsScreen(
                     HorizontalDivider(modifier = Modifier.padding(start = 39.dp), color = dividerColor)
                     SettingsItemRow(
                         item = SettingsItem(
+                            title = stringResource(R.string.DivoBlockedUsers),
+                            iconResId = R.drawable.ic_divo_block,
+                            intent = SettingsViewIntent.OnBlockedUsersClicked
+                        ),
+                        viewModel = viewModel
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(start = 39.dp), color = dividerColor)
+                    SettingsItemRow(
+                        item = SettingsItem(
                             title = stringResource(R.string.DataAndStorageLabel),
                             iconResId = R.drawable.ic_divo_settings_data_and_storage,
                             intent = SettingsViewIntent.OnDataStorageClicked
@@ -315,10 +345,37 @@ fun SettingsScreen(
                     )
                 }
 
+                Spacer(Modifier.height(16.dp))
+                AppVersionText()
                 Spacer(Modifier.height(76.dp))
             }
         }
     }
+}
+
+/** "Divo 2.0.0 (build 133)" — the CI build number testers quote in bug reports; tap to copy. */
+@Composable
+private fun AppVersionText() {
+    val buildNumber = org.telegram.messenger.BuildConfig.DIVO_BUILD_NUMBER
+    val versionName = org.telegram.messenger.BuildVars.BUILD_VERSION_STRING
+    val text = if (buildNumber > 0) {
+        stringResource(R.string.DivoAppVersionBuild, versionName, buildNumber)
+    } else {
+        stringResource(R.string.DivoAppVersion, versionName)
+    }
+    androidx.compose.material3.Text(
+        text = text,
+        style = AppTheme.typography.helveticaNeueRegular,
+        fontSize = androidx.compose.ui.unit.TextUnit(13f, androidx.compose.ui.unit.TextUnitType.Sp),
+        color = AppTheme.colors.textPrimary.copy(alpha = 0.5f),
+        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                org.telegram.messenger.AndroidUtilities.addToClipboard(text)
+            }
+            .padding(vertical = 8.dp)
+    )
 }
 
 @Preview

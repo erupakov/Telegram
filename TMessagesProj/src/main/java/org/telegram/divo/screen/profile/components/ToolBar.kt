@@ -40,11 +40,13 @@ import org.telegram.divo.analytics.DivoAnalytics
 import org.telegram.divo.common.compose.clickableWithoutRipple
 import org.telegram.divo.common.utils.formattedAge
 import org.telegram.divo.common.utils.toCountryFlagEmoji
+import org.telegram.divo.components.items.roleChipLabel
 import org.telegram.divo.components.navigation.DivoPopupMenu
 import org.telegram.divo.components.navigation.PopupMenuItem
 import org.telegram.divo.components.inputs.RoundedGlassButton
 import org.telegram.divo.components.inputs.RoundedGlassContainer
 import org.telegram.divo.screen.profile.ProfileViewState
+import org.telegram.divo.common.featureflags.DivoFeatureFlags
 import org.telegram.divo.style.AppTheme
 import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
@@ -113,6 +115,8 @@ fun ToolBarContent(
     onManageWorkExperienceClicked: () -> Unit = {},
     onFindSimilarProfiles: () -> Unit = {},
     onReportProfile: () -> Unit = {},
+    onBlockProfile: () -> Unit = {},
+    onUnblockProfile: () -> Unit = {},
     onDeleteProfileClicked: () -> Unit = {},
     isSolid: Boolean = false,
     showBackButton: Boolean = true,
@@ -125,12 +129,22 @@ fun ToolBarContent(
     val buttonIconColor = lerp(Color.White, Color.Black, transitionProgress)
     val buttonBorderColor = lerp(AppTheme.colors.onBackground.copy(alpha = 0.1f), Color.Transparent, transitionProgress)
 
-    val options = listOf(
-        PopupMenuItem(R.string.FindSimilarProfiles, onFindSimilarProfiles, R.drawable.ic_divo_face_rec),
-        PopupMenuItem(R.string.ReportThisProfile, onReportProfile, R.drawable.ic_divo_report)
-    )
+    val options = buildList {
+        // «Найти похожие» — Face Recognition, выключенный фича-флагом из админки.
+        if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION)) {
+            add(PopupMenuItem(R.string.FindSimilarProfiles, onFindSimilarProfiles, R.drawable.ic_divo_face_rec))
+        }
+        add(PopupMenuItem(R.string.ReportThisProfile, onReportProfile, R.drawable.ic_divo_report))
+        add(
+            if (uiState.isBlocked) {
+                PopupMenuItem(R.string.DivoUnblockUser, onUnblockProfile, R.drawable.ic_divo_block)
+            } else {
+                PopupMenuItem(R.string.BlockProfile, onBlockProfile, R.drawable.ic_divo_block)
+            }
+        )
+    }
 
-    val editOptions = remember(uiState.userId, uiState.isModel) {
+    val editOptions = remember(uiState.userId, uiState.hasWorkHistory) {
         buildList {
             add(PopupMenuItem(R.string.EditProfile, {
                 DivoAnalytics.logEvent(AnalyticsEvent.ProfileEditOptionTapped(uiState.userId, "edit_profile"))
@@ -144,7 +158,7 @@ fun ToolBarContent(
                 DivoAnalytics.logEvent(AnalyticsEvent.ProfileEditOptionTapped(uiState.userId, "edit_social_links"))
                 onEditSocialLinksClicked()
             }))
-            if (uiState.isModel) {
+            if (uiState.hasWorkHistory) {
                 add(PopupMenuItem(R.string.ManageWorkExperience, {
                     DivoAnalytics.logEvent(AnalyticsEvent.ProfileEditOptionTapped(uiState.userId, "manage_work_experience"))
                     onManageWorkExperienceClicked()
@@ -286,7 +300,8 @@ private fun TitleContent(
         ) {
             uiState.userInfo.let { userInfo ->
                 Text(
-                    text = userInfo.roleLabel.lowercase(),
+                    // "AI creator" keeps its capitals; backend role labels are shown lowercased
+                    text = if (userInfo.isAiCreator) userInfo.roleChipLabel() else userInfo.roleLabel.lowercase(),
                     color = AppTheme.colors.textPrimary,
                     style = AppTheme.typography.helveticaNeueRegular,
                     fontSize = 12.sp,
