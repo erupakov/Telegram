@@ -34,10 +34,12 @@ fun ParticipantsPickerSheet(
     onDismiss: () -> Unit,
     onSelected: (Int) -> Unit,
 ) {
-    val items = remember { (1..100).map { it.toString() } }
+    // Бэкенд число участников сверху не ограничивает (integer, min:1) — не режем
+    // пользовательский выбор на 100 (при вводе 200 сохранялось 100).
+    val items = remember { (1..10_000).map { it.toString() } }
 
     var selectedIndex by remember {
-        val idx = if (initialValue in 1..100) initialValue - 1 else 0
+        val idx = if (initialValue in 1..10_000) initialValue - 1 else 0
         mutableIntStateOf(idx)
     }
 

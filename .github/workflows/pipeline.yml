@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -30,6 +30,10 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+
+      - name: Divo API tests
+        # JVM tests of the client <-> backend contract; fail fast before the long APK build
+        run: ./gradlew -p divo-api-tests test
 
       - name: Decode Google Services JSON
         env:
@@ -49,6 +53,7 @@ jobs:
         env:
           TELEGRAM_APP_ID: ${{ secrets.TELEGRAM_APP_ID }}
           TELEGRAM_APP_HASH: ${{ secrets.TELEGRAM_APP_HASH }}
+          BUILD_NUMBER: ${{ github.run_number }}
         run: ./gradlew :TMessagesProj_App:assembleAfatDebug
 
       - name: Build Release APK and AAB
@@ -56,6 +61,7 @@ jobs:
         env:
           TELEGRAM_APP_ID: ${{ secrets.TELEGRAM_APP_ID }}
           TELEGRAM_APP_HASH: ${{ secrets.TELEGRAM_APP_HASH }}
+          BUILD_NUMBER: ${{ github.run_number }}
           RELEASE_STORE_FILE: release.keystore
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
@@ -64,7 +70,7 @@ jobs:
 
       - name: Upload Debug Artifacts
         if: github.base_ref == 'dev' || github.event.inputs.build_type == 'debug'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: divo-debug-apk
           path: TMessagesProj_App/build/outputs/apk/afat/debug/Divo-Global.apk
@@ -94,7 +100,7 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           message: |
             🛠 **Divo Global (Debug)**
-            Версия: ${{ env.APP_VERSION }}
+            Версия: ${{ env.APP_VERSION }} (сборка ${{ github.run_number }})
             PR/Ветка: ${{ github.head_ref || github.ref_name }}
             
             📥 **Скачать APK (Artifacts):**
@@ -108,7 +114,7 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           message: |
             🔍 **Divo Global (Release)**
-            Версия: ${{ env.APP_VERSION }}
+            Версия: ${{ env.APP_VERSION }} (сборка ${{ github.run_number }})
             Тэг: v${{ env.APP_VERSION }}-build${{ github.run_number }}
             PR/Ветка: ${{ github.head_ref || github.ref_name }}
             

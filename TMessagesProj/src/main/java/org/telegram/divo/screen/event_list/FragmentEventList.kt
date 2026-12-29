@@ -1,12 +1,18 @@
 package org.telegram.divo.screen.event_list
 
 import android.content.Context
+import android.os.Bundle
 import android.view.View
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
 import androidx.navigation.NavController
 import org.telegram.divo.common.utils.DivoDeeplinkDispatcher
 import org.telegram.divo.common.arch.setDivoContent
+import org.telegram.messenger.MessagesController
+import org.telegram.messenger.UserConfig
+import org.telegram.tgnet.TLRPC
+import org.telegram.ui.ChannelCreateActivity
+import org.telegram.ui.ChatActivity
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.MainTabsActivityController
 
@@ -41,6 +47,27 @@ class FragmentEventList : BaseFragment() {
                     onInnerNavControllerReady = { navController ->
                         detailNavController = navController
                     },
+                    // Переходы из профиля организатора — те же, что во вкладках «Модели» и «Настройки».
+                    onNavigateToChat = { tgId, tgHash, tgUsername ->
+                            val currentAccount = UserConfig.selectedAccount
+                            var user = MessagesController.getInstance(currentAccount).getUser(tgId)
+                            if (user == null) {
+                                user = TLRPC.TL_user()
+                                user.id = tgId
+                                user.first_name = tgUsername ?: "User"
+                                user.username = tgUsername
+                                user.access_hash = tgHash ?: 0L
+                                MessagesController.getInstance(currentAccount).putUser(user, false)
+                            }
+                            val args = Bundle()
+                            args.putLong("user_id", tgId)
+                            presentFragment(ChatActivity(args))
+                        },
+                        onNavigateToCreateChannel = {
+                            val args = Bundle()
+                            args.putInt("step", 0)
+                            presentFragment(ChannelCreateActivity(args))
+                        },
                 )
             }
         }

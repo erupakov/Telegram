@@ -63,7 +63,8 @@ import org.telegram.divo.components.bottomsheets.DivoWithdrawBottomSheet
 import org.telegram.divo.components.navigation.TransparentToolBarBackground
 import org.telegram.divo.components.navigation.TransparentToolBarContent
 import org.telegram.divo.screen.event_details.components.AboutCard
-import org.telegram.divo.screen.event_details.components.CancelEventConfirmationDialog
+import org.telegram.divo.screen.event_details.components.AddressCard
+import org.telegram.divo.screen.event_details.components.displayText
 import org.telegram.divo.screen.event_details.components.CapacityCard
 import org.telegram.divo.screen.event_details.components.CloseApplicationsConfirmationDialog
 import org.telegram.divo.screen.event_details.components.DeleteEventConfirmationDialog
@@ -72,7 +73,6 @@ import org.telegram.divo.screen.event_details.components.OrganizerCard
 import org.telegram.divo.screen.event_details.components.ParametersCard
 import org.telegram.divo.screen.event_details.components.PreviousEvents
 import org.telegram.divo.screen.event_details.components.RequirementsCard
-import org.telegram.divo.screen.event_details.components.ThumbnailRow
 import org.telegram.divo.screen.event_details.components.isEventClosed
 import org.telegram.divo.screen.gallery.GalleryItem
 import org.telegram.divo.style.AppTheme
@@ -90,11 +90,13 @@ fun EventDetailsScreen(
     onApplyConfirmation: (Int) -> Unit,
     onEventDeleted: () -> Unit,
     onBack: () -> Unit,
+    onNavigateToOrganizerProfile: (Int) -> Unit,
 ) {
     val uiState = viewModel.state.collectAsState().value
     val context = LocalContext.current
     val snackbarState = remember { AppSnackbarHostState() }
     val retryText = stringResource(R.string.RetryLabel)
+    val applicationsClosedText = stringResource(R.string.EventApplicationsClosedSuccess)
     var isSolid by remember { mutableStateOf(false) }
     var withdrawEventId by remember { mutableStateOf<Int?>(null) }
 
@@ -124,9 +126,10 @@ fun EventDetailsScreen(
                 is EventDetailsEffect.NavigateToApplyConfirmation -> onApplyConfirmation(action.eventId)
                 is EventDetailsEffect.ShowWithdrawConfirmation -> { withdrawEventId = action.eventId }
                 is EventDetailsEffect.NavigateToPrevEvent -> { onPrevEventClicked(action.id) }
+                is EventDetailsEffect.NavigateToOrganizerProfile -> onNavigateToOrganizerProfile(action.userId)
                 EventDetailsEffect.ApplicationsClosed -> {
                     snackbarState.show(
-                        SnackbarEvent.Success("Applications closed successfully")
+                        SnackbarEvent.Success(applicationsClosedText)
                     )
                 }
                 is EventDetailsEffect.ActionChanged -> {
@@ -226,7 +229,6 @@ private fun EventDetailsContent(
 
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showCloseAppsDialog by remember { mutableStateOf(false) }
-    var showCancelDialog by remember { mutableStateOf(false) }
 
     if (showDeleteDialog) {
         DeleteEventConfirmationDialog(
@@ -246,17 +248,6 @@ private fun EventDetailsContent(
             onConfirm = {
                 showCloseAppsDialog = false
                 onIntent(EventDetailsIntent.OnCloseApplicationsConfirmed)
-            }
-        )
-    }
-
-    if (showCancelDialog) {
-        CancelEventConfirmationDialog(
-            eventName = uiState.eventDetails?.title.orEmpty(),
-            onDismissRequest = { showCancelDialog = false },
-            onConfirm = {
-                showCancelDialog = false
-                onIntent(EventDetailsIntent.OnCancelEventConfirmed)
             }
         )
     }
@@ -305,8 +296,8 @@ private fun EventDetailsContent(
                                         scope = scope,
                                         type = DivoShareType.EVENT,
                                         id = uiState.eventDetails?.id,
-                                        customMessage = "${uiState.eventDetails?.title} - ${uiState.eventDetails?.creator?.roleLabel}",
-                                        imageUrl = uiState.eventDetails?.creator?.photo?.fullUrl
+                                        customMessage = "${uiState.eventDetails?.title} - ${uiState.eventDetails?.displayOrganizer?.roleLabel}",
+                                        imageUrl = uiState.eventDetails?.displayOrganizer?.photo?.fullUrl
                                     )
                                 },
                             painter = painterResource(R.drawable.ic_divo_share_model),
@@ -339,8 +330,8 @@ private fun EventDetailsContent(
                                 scope = scope,
                                 type = DivoShareType.EVENT,
                                 id = uiState.eventDetails?.id,
-                                customMessage = "${uiState.eventDetails?.title} - ${uiState.eventDetails?.creator?.roleLabel}",
-                                imageUrl = uiState.eventDetails?.creator?.photo?.fullUrl
+                                customMessage = "${uiState.eventDetails?.title} - ${uiState.eventDetails?.displayOrganizer?.roleLabel}",
+                                imageUrl = uiState.eventDetails?.displayOrganizer?.photo?.fullUrl
                             )
                         }
                     )
@@ -360,7 +351,6 @@ private fun EventDetailsContent(
         if (!isClosed) {
             options.add(PopupMenuItem(R.string.CloseApplicationsEvent, { showCloseAppsDialog = true; showMenu = false }, R.drawable.ic_divo_close_20))
         }
-        options.add(PopupMenuItem(R.string.CancelEvent, { showCancelDialog = true; showMenu = false }, R.drawable.ic_divo_report))
         options.add(PopupMenuItem(R.string.DeleteEvent, { showDeleteDialog = true; showMenu = false }, R.drawable.ic_divo_cart))
 
         DivoPopupMenu(
@@ -415,6 +405,19 @@ private fun EventDetailsContent(
                     item(key = "empty_item") {  }
                 }
 
+                uiState.eventDetails?.address?.let { address ->
+                    val addressText = address.displayText()
+                    if (addressText.isNotBlank()) {
+                        item(key = "address") {
+                            Spacer(Modifier.height(20.dp))
+                            AddressCard(
+                                address = address,
+                                text = addressText
+                            )
+                        }
+                    }
+                }
+
                 item(key = "capacity") {
                     Spacer(Modifier.height(20.dp))
                     CapacityCard(
@@ -423,15 +426,20 @@ private fun EventDetailsContent(
                     )
                 }
 
-                val organizerName = uiState.eventDetails?.creator?.fullName
+                val organizerName = uiState.eventDetails?.displayOrganizer?.fullName
                 if (!organizerName.isNullOrBlank()) {
                     item(key = "organizer") {
                         Spacer(Modifier.height(16.dp))
+                        // По клику на название — профиль организатора (у сотрудника агентства это аккаунт агентства).
+                        val organizerId = uiState.eventDetails?.displayOrganizer?.id
                         OrganizerCard(
-                            avatarModel = uiState.eventDetails?.creator?.avatar?.fullUrl ?: uiState.eventDetails?.creator?.photo?.fullUrl,
+                            avatarModel = uiState.eventDetails?.displayOrganizer?.avatar?.fullUrl ?: uiState.eventDetails?.displayOrganizer?.photo?.fullUrl,
                             name = organizerName,
                             status = "",
-                            isVerified = uiState.eventDetails?.creator?.isVerified == true
+                            isVerified = uiState.eventDetails?.displayOrganizer?.isVerified == true,
+                            onNameClick = organizerId?.let { id ->
+                                { onIntent(EventDetailsIntent.OnOrganizerClicked(id)) }
+                            }
                         )
                     }
                 }
@@ -463,19 +471,6 @@ private fun EventDetailsContent(
                         )
                     }
                 }
-
-                uiState.eventDetails?.files
-                    ?.drop(1)
-                    ?.takeIf { it.isNotEmpty() }
-                    ?.let { eventFiles ->
-                        item(key = "gallery") {
-                            Spacer(Modifier.height(20.dp))
-                            ThumbnailRow(
-                                files = eventFiles,
-                                onClicked = { items, index -> onIntent(EventDetailsIntent.OnPhotoClick(items, index)) }
-                            )
-                        }
-                    }
 
                 uiState.eventDetails?.previousEventsFromSameOrigin?.let {
                     if (it.isNotEmpty()) {

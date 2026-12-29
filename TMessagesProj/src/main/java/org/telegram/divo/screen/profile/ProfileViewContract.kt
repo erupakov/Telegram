@@ -68,6 +68,7 @@ data class ProfileViewState(
 
     val reportTypes: Map<String, String>? = null,
     val showReportSheet: Boolean = false,
+    val isBlocked: Boolean = false,
 
     val portfolioLoading: Boolean = false,
     val mediaUploading: Boolean = false,
@@ -102,6 +103,9 @@ data class ProfileViewState(
     val isModel: Boolean
         get() = userInfo.role.isModel()
 
+    val hasWorkHistory: Boolean
+        get() = userInfo.role.hasWorkHistory()
+
     val pageCount: Int
         get() = when {
             !isModel -> 5
@@ -130,7 +134,7 @@ data class ProfileViewState(
         }
 
     val destinationInfoTabs: List<TabConfig>
-        get() = listOf(
+        get() = listOfNotNull(
             TabConfig(
                 id = ProfileInfoDestination.BIOGRAPHY.name,
                 textResId = R.string.TabBiography,
@@ -142,7 +146,7 @@ data class ProfileViewState(
             TabConfig(
                 id = ProfileInfoDestination.EXPERIENCE.name,
                 textResId = R.string.TabExperience
-            )
+            ).takeIf { hasWorkHistory }
         )
 
     val instagramUser get() = userInfo.instagramLink.trimEnd('/').substringAfterLast("/")
@@ -239,6 +243,8 @@ sealed class ProfileIntent : ViewIntent {
     class OnAddAgencyModel(val userId: Int, val note: String? = null) : ProfileIntent()
     class OnFindSimilarProfiles(val photoUrl: String, val profileId: Int) : ProfileIntent()
     object OnDeleteProfileConfirmed : ProfileIntent()
+    object OnBlockConfirmed : ProfileIntent()
+    object OnUnblockClicked : ProfileIntent()
 }
 
 sealed class ProfileEffect : ViewEffect {

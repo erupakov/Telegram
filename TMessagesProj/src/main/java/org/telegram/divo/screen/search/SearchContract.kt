@@ -33,7 +33,6 @@ data class State(
 
     val allCities: List<LocalCity> = emptyList(),
     val selectedCity: LocalCity? = null,
-    val resolvedGeoCityId: Int? = null,
 
     val allCountries: List<LocalCountry> = emptyList(),
     val selectedCountries: List<LocalCountry> = emptyList(),
@@ -135,5 +134,9 @@ data class LocalCity(
     val alternateNames: String,
     val countryCode: String,
     val population: Int,
-    val matchedName: String? = null
+    val matchedName: String? = null,
+    /** GeoNames admin1 code: a US state like "NJ", often a number elsewhere. Tells same-named cities apart. */
+    val adminCode: String = "",
+    /** Russian name from GeoNames language tags ("Дубай"), empty when GeoNames has none. */
+    val ruName: String = "",
 )

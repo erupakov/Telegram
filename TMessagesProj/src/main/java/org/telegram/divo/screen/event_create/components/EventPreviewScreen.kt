@@ -3,7 +3,6 @@ package org.telegram.divo.screen.event_create.components
 import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,10 +24,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -43,11 +39,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -58,7 +52,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil.compose.rememberAsyncImagePainter
 import dev.chrisbanes.haze.HazeProgressive
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
@@ -69,6 +62,7 @@ import org.telegram.divo.common.controllers.AppSnackbarHost
 import org.telegram.divo.common.controllers.AppSnackbarHostState
 import org.telegram.divo.components.media.DivoAsyncImage
 import org.telegram.divo.common.controllers.SnackbarEvent
+import org.telegram.divo.common.utils.DivoCurrencies
 import org.telegram.divo.common.utils.toMonthDayFormat
 import org.telegram.divo.common.utils.toShortString
 import org.telegram.divo.components.inputs.DivoChip
@@ -279,12 +273,6 @@ fun EventPreviewScreen(
                         )
                     }
 
-                    if (state.galleryUris.drop(1).isNotEmpty()) {
-                        item(key = "gallery") {
-                            Spacer(Modifier.height(20.dp))
-                            PreviewThumbnailRow(uris = state.galleryUris.drop(1))
-                        }
-                    }
                 }
 
                 PreviewBottomBar(
@@ -314,11 +302,12 @@ private fun State.toEventModelAttributes(): EventModelAttributes {
 
     val (ageFrom, ageTo) = parseRange(ParametersType.AGE)
     val (heightFrom, heightTo) = parseRange(ParametersType.HEIGHT)
-    val (weightFrom, weightTo) = parseRange(ParametersType.WEIGHT)
+    // Вес убран из параметров события — в превью его не показываем.
     val (breastFrom, breastTo) = parseRange(ParametersType.BREAST_SIZE)
     val (waistFrom, waistTo) = parseRange(ParametersType.WAIST)
     val (hipsFrom, hipsTo) = parseRange(ParametersType.HIPS)
     val (shoesFrom, shoesTo) = parseRange(ParametersType.SHOE_SIZE)
+    val (clothingFrom, clothingTo) = parseRange(ParametersType.CLOTHING_SIZE)
 
     return EventModelAttributes(
         roles = parseList(role.value),
@@ -328,8 +317,8 @@ private fun State.toEventModelAttributes(): EventModelAttributes {
             ?: listOf("male", "female"),
         heightFrom = heightFrom,
         heightTo = heightTo,
-        weightFrom = weightFrom,
-        weightTo = weightTo,
+        weightFrom = null,
+        weightTo = null,
         breastSizeFrom = breastFrom,
         breastSizeTo = breastTo,
         waistFrom = waistFrom,
@@ -338,11 +327,14 @@ private fun State.toEventModelAttributes(): EventModelAttributes {
         hipsTo = hipsTo,
         shoesSizeFrom = shoesFrom,
         shoesSizeTo = shoesTo,
+        clothingSizeFrom = clothingFrom,
+        clothingSizeTo = clothingTo,
         hairColors = parseList(hairColor.value),
         hairLengths = parseList(hairLength.value),
         eyeColors = parseList(eyeColor.value),
-        skinColors = parseList(skinColor.value),
-        measuringSystem = DivoSettings.measuringSystem
+        measuringSystem = DivoSettings.measuringSystem,
+        selectionFormat = selectionFormat.takeIf { it.isNotBlank() },
+        targetGender = targetGender.takeIf { it.isNotBlank() }
     )
 }
 
@@ -422,7 +414,9 @@ private fun PreviewHeader(
                 if (state.isPaid) {
                     DivoChip(
                         modifier = Modifier.height(27.dp),
-                        text = state.selectedPaymentType?.title ?: stringResource(R.string.EventPaid),
+                        // Берём словарный title «Paid», а не selectedPaymentType:
+                        // он по умолчанию Free и в превью давал «Бесплатно» при включённой оплате.
+                        text = state.paymentTypes.find { it.id == 1 }?.title ?: stringResource(R.string.EventPaid),
                         resId = R.drawable.ic_divo_paid,
                         background = Color.White.copy(alpha = 0.3f),
                         textColor = Color.White,
@@ -454,7 +448,7 @@ private fun PreviewHeader(
                 }
                 if (state.isPaid && state.eventRate.isNotBlank()) {
                     if (isNotEmpty()) append(" · ")
-                    append("$ ${state.eventRate}")
+                    append("${DivoCurrencies.symbolOf(state.currency)} ${state.eventRate}")
                 }
             }
             if (dateLabel.isNotBlank()) {
@@ -508,23 +502,6 @@ private fun PreviewHeader(
                 }
             }
             Spacer(Modifier.height(20.dp))
-        }
-    }
-}
-
-@Composable
-private fun PreviewThumbnailRow(uris: List<Uri>) {
-    LazyRow(modifier = Modifier.fillMaxWidth()) {
-        itemsIndexed(uris) { _, uri ->
-            Image(
-                painter = rememberAsyncImagePainter(uri),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .width(134.dp)
-                    .height(136.dp)
-                    .clip(RoundedCornerShape(0.dp))
-            )
         }
     }
 }

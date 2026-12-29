@@ -22,9 +22,12 @@ import org.telegram.divo.dal.network.getErrorMessage
 import org.telegram.divo.dal.utils.DivoAuthHelper
 import org.telegram.divo.entity.Photo
 import org.telegram.divo.entity.RoleType
+import org.telegram.divo.entity.Subrole
 import org.telegram.divo.entity.mapGenderToEnglish
 import org.telegram.divo.screen.reg_select_role.SubRole
 import org.telegram.messenger.ApplicationLoader
+import org.telegram.messenger.LocaleController
+import org.telegram.messenger.R
 import org.telegram.tgnet.TLRPC
 
 class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsEffect>() {
@@ -83,38 +86,26 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
 
             viewModelScope.launch {
                 var telegramPhotoFile: java.io.File? = null
+                val tempFiles = mutableListOf<java.io.File>()
                 try {
                     // 0. Upload Photo (can be done without auth)
                     var uploadedPhotoUuid: String? = null
                     var uploadedPhotoUrl: String? = null
                     data.photoUri?.let { uri ->
-                        try {
-                            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                val context = ApplicationLoader.applicationContext
-                                val inputStream = if (uri.scheme == "http" || uri.scheme == "https") {
-                                    val request = okhttp3.Request.Builder().url(uri.toString()).build()
-                                    val response = okhttp3.OkHttpClient().newCall(request).execute()
-                                    response.body?.byteStream()
-                                } else {
-                                    context.contentResolver.openInputStream(uri)
-                                }
-                                if (inputStream != null) {
-                                    val tempFile = java.io.File(context.cacheDir, "upload_avatar_${System.currentTimeMillis()}.jpg")
-                                    val outputStream = java.io.FileOutputStream(tempFile)
-                                    inputStream.copyTo(outputStream)
-                                    inputStream.close()
-                                    outputStream.close()
-                                    
-                                    val uploadResult = DivoApi.userRepository.uploadPhoto(tempFile)
-                                    if (uploadResult is DivoResult.Success) {
-                                        uploadedPhotoUuid = uploadResult.value.uuid
-                                        uploadedPhotoUrl = uploadResult.value.fullUrl
-                                    }
-                                    telegramPhotoFile = tempFile
-                                }
-                            }
-                        } catch (e: Exception) {
-                            e.printStackTrace()
+                        uploadRegistrationPhoto(uri)?.let { (uploaded, file) ->
+                            uploadedPhotoUuid = uploaded.uuid
+                            uploadedPhotoUrl = uploaded.fullUrl
+                            tempFiles += file
+                            telegramPhotoFile = file
+                        }
+                    }
+                    // Circle crop of the photo: used as the avatar (and the round Telegram avatar)
+                    var uploadedAvatarUuid: String? = uploadedPhotoUuid
+                    data.avatarUri?.takeIf { it != data.photoUri && uploadedPhotoUuid != null }?.let { uri ->
+                        uploadRegistrationPhoto(uri)?.let { (uploaded, file) ->
+                            uploadedAvatarUuid = uploaded.uuid
+                            tempFiles += file
+                            telegramPhotoFile = file
                         }
                     }
 
@@ -201,7 +192,7 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                         if (divoResponse !is DivoResult.Success) {
                             val errorMessage = divoResponse.getErrorMessage()
                             DivoAnalytics.logEvent(AnalyticsEvent.SignUpError(errorMessage))
-                            sendEffect(RegFormsEffect.ShowError("Registration failed: $errorMessage"))
+                            sendEffect(RegFormsEffect.ShowError(org.telegram.messenger.LocaleController.formatString(org.telegram.messenger.R.string.RegistrationFailed, errorMessage)))
                             setState { copy(isLoading = false) }
                             return@launch
                         }
@@ -222,7 +213,7 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                         if (divoResponse !is DivoResult.Success) {
                             val errorMessage = divoResponse.getErrorMessage()
                             DivoAnalytics.logEvent(AnalyticsEvent.SignUpError(errorMessage))
-                            sendEffect(RegFormsEffect.ShowError("Registration failed: $errorMessage"))
+                            sendEffect(RegFormsEffect.ShowError(org.telegram.messenger.LocaleController.formatString(org.telegram.messenger.R.string.RegistrationFailed, errorMessage)))
                             setState { copy(isLoading = false) }
                             return@launch
                         }
@@ -288,7 +279,15 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                         DivoAnalytics.logEvent(AnalyticsEvent.SignUpError(errorMessage))
 
                         DivoApi.accessTokenProvider.setAccessToken(null)
-                        sendEffect(RegFormsEffect.ShowError("Linking failed: $errorMessage"))
+                        sendEffect(
+                            RegFormsEffect.ShowError(
+                                if (DivoTelegramLinker.isProofMissing(linkResponse)) {
+                                    LocaleController.getString(R.string.DivoLinkProofMissing)
+                                } else {
+                                    "Linking failed: $errorMessage"
+                                }
+                            )
+                        )
                         setState { copy(isLoading = false) }
                         return@launch
                     }
@@ -296,17 +295,10 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                     // 4. Divo Update Profile (REST)
                     val fullName = listOf(firstName, lastName).filter { it.isNotBlank() }.joinToString(" ")
                     val photoContainer = uploadedPhotoUuid?.let { org.telegram.divo.dal.dto.common.UuidContainerDto(it) }
+                    val avatarContainer = uploadedAvatarUuid?.let { org.telegram.divo.dal.dto.common.UuidContainerDto(it) }
 
-                    // Resolve geoCityId from city name via geo API
-                    var resolvedCityId: Int? = null
-                    if (data.city != null) {
-                        try {
-                            val geoResponse = DivoApi.geoService.searchByAddressName(data.city.name)
-                            resolvedCityId = geoResponse.data?.firstOrNull()?.city?.id
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    }
+                    // The city comes from the bundled GeoNames list: sent by its GeoNames id, the backend maps it
+                    val geonamesCityId = data.city?.id?.takeIf { it > 0 }
 
                     // Build role-specific DTOs from form data
                     val modelDto: UpdateProfileModelDto? =
@@ -348,7 +340,7 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                                 site = data.websiteUrl.takeIf { it.isNotBlank() }?.withHttpsScheme(),
                                 address = null,
                                 background = null,
-                                photo = photoContainer,
+                                photo = avatarContainer,
                                 tiktokUrl = null,
                                 youtubeUrl = data.showreelUrl.takeIf { it.isNotBlank() }?.withHttpsScheme(),
                                 telegramUrl = null,
@@ -363,16 +355,17 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                         timezone = java.util.TimeZone.getDefault().id,
                         gender = mapGenderToEnglish(data.gender) ?: "female",
                         birthday = data.dateOfBirth ?: "",
-                        geoCityId = resolvedCityId?.takeIf { it > 0 },
+                        geoCityId = null,
                         measuringSystem = org.telegram.divo.common.DivoSettings.measuringSystem,
                         subrole = mappedSubrole,
                         pushNotifications = true,
                         isRegistrationFinished = true,
                         photo = photoContainer,
-                        avatar = photoContainer,
+                        avatar = avatarContainer,
                         model = modelDto,
                         agency = agencyDto,
-                        customer = customerDto
+                        customer = customerDto,
+                        geonamesCityId = geonamesCityId,
                     )
                     
                     val updateResponse = DivoApi.userRepository.updateProfile(updateProfileRequest)
@@ -382,7 +375,7 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                         sendEffect(RegFormsEffect.ShowError(errorMessage))
                     } else if (mappedRole == RoleType.AGENCY.value) {
                         try {
-                            val agencyPhoto = uploadedPhotoUuid?.let {
+                            val agencyPhoto = uploadedAvatarUuid?.let {
                                 Photo(photoId = 0, fileUuid = it)
                             }
                             val agencyTitle = data.companyName.takeIf { it.isNotBlank() } ?: fullName
@@ -407,7 +400,8 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                     val dummyAuth = TLRPC.TL_auth_authorization().apply {
                         user = profileUpdateResult ?: tgUser
                     }
-                    DivoAnalytics.logEvent(AnalyticsEvent.SignUpComplete())
+                    org.telegram.divo.analytics.AnalyticsUserProperties.setSignupDate()
+                    DivoAnalytics.logEvent(AnalyticsEvent.SignUpComplete(role = org.telegram.divo.analytics.AnalyticsUserProperties.roleId))
                     sendEffect(RegFormsEffect.FinishRegistration(dummyAuth))
                 } catch (e: Exception) {
                     e.printStackTrace()
@@ -419,12 +413,40 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
                         sendEffect(RegFormsEffect.ShowError(e.message ?: "Unknown error occurred"))
                     }
                 } finally {
-                    telegramPhotoFile?.delete()
+                    tempFiles.forEach { it.delete() }
                 }
             }
         } else {
             setState { copy(currentStepIndex = currentStepIndex + 1) }
         }
+    }
+
+    /** Copies [uri] (local or http) to a temp file and uploads it; null if that failed. */
+    private suspend fun uploadRegistrationPhoto(uri: Uri): Pair<org.telegram.divo.entity.UploadedFile, java.io.File>? = try {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val context = ApplicationLoader.applicationContext
+            val inputStream = if (uri.scheme == "http" || uri.scheme == "https") {
+                val request = okhttp3.Request.Builder().url(uri.toString()).build()
+                val response = okhttp3.OkHttpClient().newCall(request).execute()
+                response.body?.byteStream()
+            } else {
+                context.contentResolver.openInputStream(uri)
+            }
+            inputStream?.let { input ->
+                val tempFile = java.io.File(context.cacheDir, "upload_avatar_${System.nanoTime()}.jpg")
+                java.io.FileOutputStream(tempFile).use { output -> input.use { it.copyTo(output) } }
+                val uploadResult = DivoApi.userRepository.uploadPhoto(tempFile)
+                if (uploadResult is DivoResult.Success) {
+                    uploadResult.value to tempFile
+                } else {
+                    tempFile.delete()
+                    null
+                }
+            }
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
     }
 
     private fun onBack() {
@@ -458,12 +480,13 @@ class RegFormsViewModel : BaseViewModel<RegFormsState, RegFormsIntent, RegFormsE
             SubRole.SCOUT -> RoleType.AGENCY.value to null //"scout"
             SubRole.BOOKER -> RoleType.AGENCY.value to null //"booker"
             SubRole.CASTING_DIRECTOR, SubRole.TALENT_MANAGER -> RoleType.AGENCY.value to null //"agent"
-            SubRole.PHOTOGRAPHER -> RoleType.NEW_FACE.value to null //"photographer"
-            SubRole.STYLIST, SubRole.MUA, SubRole.HAIR_STYLIST, SubRole.FASHION_DESIGNER -> RoleType.NEW_FACE.value to null //"stylist"
-            SubRole.VIDEOGRAPHER, SubRole.CREATIVE_DIRECTOR -> RoleType.NEW_FACE.value to null //"media"
-            SubRole.STUDIO -> RoleType.NEW_FACE.value to null //"place"
+            // new_face sub-roles are stored by the backend in `subrole`, which drives roleLabel and the subrole filter
+            SubRole.PHOTOGRAPHER, SubRole.STYLIST, SubRole.MUA, SubRole.HAIR_STYLIST, SubRole.FASHION_DESIGNER,
+            SubRole.VIDEOGRAPHER, SubRole.CREATIVE_DIRECTOR, SubRole.STUDIO,
+            SubRole.NEW_TALENT, SubRole.ACTOR, SubRole.SINGER -> RoleType.NEW_FACE.value to this.name.lowercase()
+            // AI creator is still the DANCER sub-role in the app
+            SubRole.DANCER -> RoleType.NEW_FACE.value to Subrole.AI_CREATOR
             SubRole.MODEL -> RoleType.MODEL.value to null
-            SubRole.NEW_TALENT, SubRole.ACTOR, SubRole.DANCER, SubRole.SINGER -> RoleType.NEW_FACE.value to null
             SubRole.FAN -> RoleType.FAN.value to null //"fan"
         }
     }

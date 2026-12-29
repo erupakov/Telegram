@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -58,6 +59,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.telegram.divo.analytics.AnalyticsEvent
 import org.telegram.divo.analytics.DivoAnalytics
+import org.telegram.divo.common.featureflags.DivoFeatureFlags
 import org.telegram.divo.common.controllers.AppSnackbarHost
 import org.telegram.divo.common.controllers.AppSnackbarHostState
 import org.telegram.divo.common.controllers.SnackbarEvent.Error
@@ -86,6 +88,7 @@ import org.telegram.divo.screen.profile.components.ToolBarBackground
 import org.telegram.divo.screen.profile.components.ToolBarContent
 import org.telegram.divo.screen.profile.components.VideoGrid
 import org.telegram.divo.style.AppTheme
+import androidx.compose.ui.res.stringResource
 import org.telegram.messenger.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -117,11 +120,24 @@ fun ProfileScreen(
     val snackbarState = remember { AppSnackbarHostState() }
     var withdrawEventId by remember { mutableStateOf<Int?>(null) }
     var showDeleteProfileDialog by remember { mutableStateOf(false) }
+    var showBlockProfileDialog by remember { mutableStateOf(false) }
 
     var isRefreshing by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.isLoading) {
         if (!uiState.isLoading) isRefreshing = false
+    }
+
+    // Удалённое организатором событие должно исчезнуть из активных у смотрящих:
+    // тихо обновляем блок событий при возврате на экран (первый resume пропускаем).
+    var isFirstEventsResume by remember { mutableStateOf(true) }
+    LifecycleResumeEffect(Unit) {
+        if (isFirstEventsResume) {
+            isFirstEventsResume = false
+        } else {
+            viewModel.refreshEventsSilently()
+        }
+        onPauseOrDispose { }
     }
 
     LaunchedEffect(Unit) {
@@ -157,7 +173,9 @@ fun ProfileScreen(
                     is ProfileEffect.NavigateToEvent -> onEventClicked(effect.eventId)
                     is ProfileEffect.NavigateToApplyConfirmation -> onNavigateToApplyConfirmation(effect.eventId)
                     is ProfileEffect.ShowWithdrawConfirmation -> { withdrawEventId = effect.eventId }
-                    is ProfileEffect.NavigateToFindSimilarProfiles -> onFindSimilarProfiles(effect.photoUrl, effect.profileId)
+                    is ProfileEffect.NavigateToFindSimilarProfiles -> if (DivoFeatureFlags.isEnabled(DivoFeatureFlags.FACE_RECOGNITION)) {
+                        onFindSimilarProfiles(effect.photoUrl, effect.profileId)
+                    }
                     is ProfileEffect.NavigateToEditLinks -> onEditLinksClicked()
                     ProfileEffect.ShowAppearances -> onNavigateToAppearances(viewModel.state.value.physicalParams)
                     ProfileEffect.NavigateToCreateEvent -> onEventCreateClicked()
@@ -233,6 +251,7 @@ fun ProfileScreen(
                         isRefreshing = isRefreshing,
                         showBackButton = showBackButton,
                         onDeleteProfileClicked = { showDeleteProfileDialog = true },
+                        onBlockProfileClicked = { showBlockProfileDialog = true },
                         onIntent = { intent ->
                             viewModel.setIntent(intent)
                         }
@@ -278,6 +297,19 @@ fun ProfileScreen(
                 }
             )
         }
+
+        if (showBlockProfileDialog) {
+            org.telegram.divo.screen.profile.components.DestructiveConfirmationDialog(
+                title = stringResource(R.string.DivoBlockUserTitle, uiState.userInfo.displayName),
+                description = stringResource(R.string.DivoBlockUserDescription),
+                confirmText = stringResource(R.string.BlockProfile),
+                onDismissRequest = { showBlockProfileDialog = false },
+                onConfirm = {
+                    showBlockProfileDialog = false
+                    viewModel.setIntent(ProfileIntent.OnBlockConfirmed)
+                }
+            )
+        }
     }
 }
 
@@ -289,11 +321,12 @@ private fun ProfileScreenContent(
     isRefreshing: Boolean,
     showBackButton: Boolean,
     onDeleteProfileClicked: () -> Unit,
+    onBlockProfileClicked: () -> Unit,
     onIntent: (ProfileIntent) -> Unit
 ) {
     val pageCount = uiState.pageCount
     val pagerState = rememberPagerState(pageCount = { pageCount })
-    val pagerInfoState = rememberPagerState(pageCount = { 3 })
+    val pagerInfoState = rememberPagerState(pageCount = { uiState.destinationInfoTabs.size })
     val lazyListState = rememberLazyListState()
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
 
@@ -540,6 +573,7 @@ private fun ProfileScreenContent(
                         physicalParams = uiState.physicalParams,
                         agency = agency,
                         isOwnProfile = uiState.isOwnProfile,
+                        awaitsAgencyConfirmation = uiState.isOwnProfile && uiState.userInfo.role.awaitsAgencyConfirmation(),
                         onWorkHistoryClicked = { onIntent(ProfileIntent.OnShowWorkHistory) },
                         onAppearanceClicked = { onIntent(ProfileIntent.OnShowAppearances) },
                         onEditClicked = { onIntent(ProfileIntent.OnEditClicked(it)) }
@@ -691,8 +725,22 @@ private fun ProfileScreenContent(
             isTabsPinned = isTabsPinned
         )
 
+        // Background: pick, then crop to the header's shape (full width x half the screen height)
+        var backgroundToCrop by remember { mutableStateOf<android.net.Uri?>(null) }
         val openGalleryForBg = rememberGalleryLauncher { uri ->
-            onIntent(ProfileIntent.OnBackgroundPhotoSelected(context.uriToFile(uri)))
+            backgroundToCrop = uri
+        }
+        backgroundToCrop?.let { uri ->
+            val configuration = LocalConfiguration.current
+            org.telegram.divo.components.media.ImageCropDialog(
+                uri = uri,
+                aspectRatio = configuration.screenWidthDp / (configuration.screenHeightDp * 0.5f),
+                onCropped = { file ->
+                    backgroundToCrop = null
+                    onIntent(ProfileIntent.OnBackgroundPhotoSelected(Result.success(file)))
+                },
+                onDismiss = { backgroundToCrop = null }
+            )
         }
 
         ToolBarContent(
@@ -711,6 +759,8 @@ private fun ProfileScreenContent(
             onNavigateBack = { onIntent(ProfileIntent.OnNavigateBack) },
             onFindSimilarProfiles = { onIntent(ProfileIntent.OnFindSimilarProfiles(uiState.userInfo.photoUrl, uiState.userId)) },
             onReportProfile = { onIntent(ProfileIntent.OnReportProfileClicked) },
+            onBlockProfile = onBlockProfileClicked,
+            onUnblockProfile = { onIntent(ProfileIntent.OnUnblockClicked) },
             onDeleteProfileClicked = onDeleteProfileClicked
         )
 

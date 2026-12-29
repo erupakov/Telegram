@@ -1,5 +1,6 @@
 package org.telegram.divo.screen.event_list
 
+import org.telegram.divo.common.compose.popBackStackOrElse
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -20,6 +21,7 @@ import org.telegram.divo.screen.event_create.CreateEventScreen
 import org.telegram.divo.screen.event_create.CreateEventViewModel
 import org.telegram.divo.screen.event_create.components.EventPreviewScreen
 import org.telegram.divo.screen.event_details.EventDetailsNavGraph
+import org.telegram.divo.screen.profile.ProfileNavGraph
 
 sealed class EventRoute(val route: String) {
     data object Events : EventRoute("events")
@@ -37,12 +39,20 @@ sealed class EventRoute(val route: String) {
     data object ApplyConfirmation : EventRoute("apply_confirmation/{eventId}") {
         fun createRoute(eventId: Int) = "apply_confirmation/$eventId"
     }
+
+    /** Профиль организатора, открытый по клику на его название в карточке события. */
+    data object Profile : EventRoute("profile/{userId}") {
+        const val ROUTE = "profile/{userId}"
+        fun createRoute(userId: Int) = "profile/$userId"
+    }
 }
 
 @Composable
 fun EventsNavGraph(
     onNavControllerReady: (NavController) -> Unit,
     onInnerNavControllerReady: (NavController?) -> Unit,
+    onNavigateToChat: (tgId: Long, tgHash: Long?, tgUsername: String?) -> Unit = { _, _, _ -> },
+    onNavigateToCreateChannel: () -> Unit = {},
 ) {
     val nav = rememberNavController()
 
@@ -113,7 +123,7 @@ fun EventsNavGraph(
                 },
                 onCloseSearch = {
                     viewModel.handleIntent(EventListIntent.OnCloseSearch)
-                    nav.popBackStack()
+                    nav.popBackStackOrElse()
                 },
                 onSearchQueryChanged = {
                     viewModel.handleIntent(EventListIntent.OnSearchQueryChanged(it))
@@ -142,7 +152,7 @@ fun EventsNavGraph(
             val editingEventId = entry.arguments?.getInt("eventId")?.takeIf { it > 0 }
             CreateEventScreen(
                 editingEventId = editingEventId,
-                onBack = { nav.popBackStack() },
+                onBack = { nav.popBackStackOrElse() },
                 onPreviewClicked = {
                     nav.navigate(EventRoute.EventPreview.route)
                 },
@@ -163,7 +173,7 @@ fun EventsNavGraph(
                 onPublish = {
                     nav.popBackStack(EventRoute.Events.route, inclusive = false)
                 },
-                onBack = { nav.popBackStack() }
+                onBack = { nav.popBackStackOrElse() }
             )
         }
         composable(
@@ -178,10 +188,28 @@ fun EventsNavGraph(
                 screenName = "EventList",
                 onNavControllerReady = { onInnerNavControllerReady(it) },
                 onNavigateToEditEvent = { nav.navigate(EventRoute.CreateEvent.createRoute(it)) },
+                onNavigateToOrganizerProfile = { nav.navigate(EventRoute.Profile.createRoute(it)) },
                 onEventDeleted = {
-                    nav.popBackStack()
+                    nav.popBackStackOrElse()
                 },
-                onNavigateBack = { nav.popBackStack() },
+                onNavigateBack = { nav.popBackStackOrElse() },
+            )
+        }
+        composable(
+            route = EventRoute.Profile.ROUTE,
+            arguments = listOf(navArgument("userId") { type = NavType.IntType })
+        ) { backStackEntry ->
+            val userId = backStackEntry.arguments?.getInt("userId", -1)
+                ?.takeIf { it != -1 } ?: -1
+            val currentUserId = org.telegram.divo.dal.network.DivoApi.userRepository.currentUserFlow.value?.id
+
+            ProfileNavGraph(
+                userId = userId,
+                isOwnProfile = userId == currentUserId,
+                onNavControllerReady = { onInnerNavControllerReady(it) },
+                onNavigateToChat = onNavigateToChat,
+                onNavigateToCreateChannel = onNavigateToCreateChannel,
+                onNavigateBack = { nav.popBackStackOrElse() }
             )
         }
         composable(
@@ -191,8 +219,8 @@ fun EventsNavGraph(
             val eventId = backStackEntry.arguments?.getInt("eventId") ?: return@composable
             org.telegram.divo.screen.apply_confirmation.ApplyConfirmationScreen(
                 eventId = eventId,
-                onSuccessDismiss = { nav.popBackStack() },
-                onBack = { nav.popBackStack() }
+                onSuccessDismiss = { nav.popBackStackOrElse() },
+                onBack = { nav.popBackStackOrElse() }
             )
         }
     }

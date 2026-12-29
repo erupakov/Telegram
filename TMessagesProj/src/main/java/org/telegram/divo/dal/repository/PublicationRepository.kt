@@ -89,6 +89,7 @@ class PublicationRepository(
         modelsOnly: Boolean? = null,
         modelParameters: ModelParametersDto? = null,
         geoCityId: Int? = null,
+        geonamesCityId: Long? = null,
         countryCode: String? = null,
     ): DivoResult<FeedlineSearchResult> = resultOf {
         service.searchFeedline(
@@ -106,6 +107,7 @@ class PublicationRepository(
                 modelsOnly = modelsOnly,
                 modelParameters = modelParameters,
                 geoCityId = geoCityId,
+                geonamesCityId = geonamesCityId,
                 countryCode = countryCode
             )
         ).toEntities()
@@ -184,6 +186,45 @@ class PublicationRepository(
         }
 
         publicationWithThumbnails
+    }
+
+    /**
+     * Likes / unlikes one video publication of [userId]. The cache is updated right away (the viewer
+     * and the grid follow it) and reverted if the request fails.
+     */
+    suspend fun setPublicationLiked(userId: Int, publicationId: Int, liked: Boolean): DivoResult<Unit> {
+        fun apply(isLiked: Boolean) = _publicationCache.update { cache ->
+            val existing = cache[userId] ?: return@update cache
+            cache + (userId to existing.copy(items = existing.items.map { item ->
+                if (item.id != publicationId || item.isLikedByUser == isLiked) item
+                else item.copy(
+                    isLikedByUser = isLiked,
+                    likesCount = (item.likesCount + if (isLiked) 1 else -1).coerceAtLeast(0)
+                )
+            }))
+        }
+        apply(liked)
+        val request = org.telegram.divo.dal.dto.publication.LikeRequest(publicationId)
+        val result = resultOf {
+            if (liked) service.likePublication(request) else service.unlikePublication(request)
+        }
+        if (result !is DivoResult.Success) apply(!liked)
+        return result
+    }
+
+    /** Reports a view of a publication and bumps its cached counter; the counter is restored if the call fails. */
+    suspend fun markPublicationViewed(userId: Int, publicationId: Int): DivoResult<Unit> {
+        fun apply(delta: Int) = _publicationCache.update { cache ->
+            val existing = cache[userId] ?: return@update cache
+            cache + (userId to existing.copy(items = existing.items.map { item ->
+                if (item.id != publicationId) item
+                else item.copy(viewsCount = ((item.viewsCount ?: 0) + delta).coerceAtLeast(0))
+            }))
+        }
+        apply(1)
+        val result = resultOf { service.viewPublication(org.telegram.divo.dal.dto.publication.LikeRequest(publicationId)) }
+        if (result !is DivoResult.Success) apply(-1)
+        return result
     }
 
     suspend fun deletePublication(id: Int, userId: Int): DivoResult<Unit> = resultOf {

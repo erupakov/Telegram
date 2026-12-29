@@ -53,10 +53,13 @@ class RoleSelectionViewModel : BaseViewModel<RoleSelectionState, RoleSelectionIn
 
     private fun onContinue() {
         val finalRole = resolveFinalSubRole(state.value) ?: run {
-            sendEffect(RoleSelectionEffect.ShowError("Please select a role"))
+            sendEffect(RoleSelectionEffect.ShowError(org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.RoleSelectRequired)))
             return
         }
-        org.telegram.divo.analytics.DivoAnalytics.logEvent(org.telegram.divo.analytics.AnalyticsEvent.SignUpRoleSelected(finalRole.name))
+        // §7.2/7.3: в аналитику уходит ID роли A1–E1 (как на iOS), а не имя enum.
+        val roleId = finalRole.analyticsRoleId
+        org.telegram.divo.analytics.AnalyticsUserProperties.roleId = roleId
+        org.telegram.divo.analytics.DivoAnalytics.logEvent(org.telegram.divo.analytics.AnalyticsEvent.SignUpRoleSelected(roleId))
         sendEffect(RoleSelectionEffect.NavigateToResult(finalRole))
     }
 

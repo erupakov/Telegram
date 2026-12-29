@@ -1,5 +1,6 @@
 package org.telegram.divo.screen.settings
 
+import org.telegram.divo.common.compose.popBackStackOrElse
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavController
@@ -8,6 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import org.telegram.divo.screen.event_details.EventDetailsNavGraph
 import org.telegram.divo.screen.profile.ProfileNavGraph
 import org.telegram.divo.screen.your_parameters.YourParametersScreen
 
@@ -19,6 +21,12 @@ sealed class SettingsRoute(val route: String) {
     data object Profile : SettingsRoute("profile/{userId}") {
         const val ROUTE = "profile/{userId}"
         fun createRoute(userId: Int) = "profile/$userId"
+    }
+
+    /** Сохранённый кастинг из вкладки «Кастинги» экрана «Сохраненные». */
+    data object EventDetails : SettingsRoute("event/{eventId}") {
+        const val ROUTE = "event/{eventId}"
+        fun createRoute(eventId: Int) = "event/$eventId"
     }
 }
 
@@ -49,6 +57,7 @@ fun SettingsNavGraph(
             SettingsScreen(
                 navigateToFillParameters = { nav.navigate(SettingsRoute.Parameters.route) },
                 navigateToProfile = { nav.navigate(SettingsRoute.Profile.createRoute(it)) },
+                navigateToEvent = { nav.navigate(SettingsRoute.EventDetails.createRoute(it)) },
                 navigateToSavedMessages = navigateToSavedMessages,
                 navigateToNotifications = navigateToNotifications,
                 navigateToPrivacy = navigateToPrivacy,
@@ -73,7 +82,7 @@ fun SettingsNavGraph(
                 onNavControllerReady = { onInnerNavControllerReady(it) },
                 onNavigateToChat = onNavigateToChat,
                 onNavigateToCreateChannel = onNavigateToCreateChannel,
-                onNavigateBack = { nav.popBackStack() }
+                onNavigateBack = { nav.popBackStackOrElse() }
             )
         }
 
@@ -84,11 +93,27 @@ fun SettingsNavGraph(
                 showTopBar = true,
                 showTitle = false,
                 onSaved = {
-                    nav.popBackStack()
+                    nav.popBackStackOrElse()
                 },
                 onBack = {
-                    nav.popBackStack()
+                    nav.popBackStackOrElse()
                 }
+            )
+        }
+
+        composable(
+            route = SettingsRoute.EventDetails.ROUTE,
+            arguments = listOf(navArgument("eventId") { type = NavType.IntType })
+        ) { backStackEntry ->
+            val eventId = backStackEntry.arguments?.getInt("eventId", -1)
+                ?.takeIf { it != -1 } ?: return@composable
+
+            EventDetailsNavGraph(
+                eventId = eventId,
+                screenName = "Settings",
+                onNavigateToOrganizerProfile = { nav.navigate(SettingsRoute.Profile.createRoute(it)) },
+                onEventDeleted = { nav.popBackStackOrElse() },
+                onNavigateBack = { nav.popBackStackOrElse() },
             )
         }
     }

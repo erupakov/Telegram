@@ -161,7 +161,7 @@ private fun EventItem(
                 modifier = Modifier
                     .size(60.dp)
                     .clip(CircleShape),
-                model = item.files.firstOrNull()?.fullUrl ?: item.creator?.avatar?.fullUrl ?: item.creator?.photo?.fullUrl,
+                model = item.files.firstOrNull()?.fullUrl ?: item.displayOrganizer?.avatar?.fullUrl ?: item.displayOrganizer?.photo?.fullUrl,
                 errorContent = {
                     Image(
                         painter = painterResource(R.drawable.divo_event_placeholder),
@@ -257,6 +257,7 @@ private fun EmptyEvent(
 
         Column(
             modifier = Modifier
+                .fillMaxWidth()
                 .offset(y = currentOffset),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -294,17 +295,16 @@ private fun EmptyEvent(
                     textAlign = TextAlign.Center,
                 )
             }
-        }
-
-        if (isOwnProfile) {
-            UIButton(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = bottomPadding)
-                    .align(Alignment.BottomCenter),
-                text = stringResource(R.string.CreateEvent),
-                onClick = onClick
-            )
+            if (isOwnProfile) {
+                // Right under the text: pinned to the bottom of the page it sat below the screen
+                // edge until the profile header was scrolled away
+                Spacer(modifier = Modifier.height(20.dp))
+                UIButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = stringResource(R.string.CreateEvent),
+                    onClick = onClick
+                )
+            }
         }
     }
 }

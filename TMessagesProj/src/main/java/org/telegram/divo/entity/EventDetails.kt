@@ -21,6 +21,8 @@ data class EventDetails(
     val paymentTypeId: Int?,
     val paymentFrequency: String?,
     val cost: String?,
+    /** Валюта ставки (ISO 4217). null у старых событий — показываем $. */
+    val currency: String?,
     val isPublic: Boolean,
     val ndaRequired: Boolean,
     val applicationDeadline: String?,
@@ -29,9 +31,15 @@ data class EventDetails(
     val address: EventAddress?,
     val files: List<EventFile>,
     val modelAttributes: EventModelAttributes?,
+    /** The real author: "my event" checks and the creatorId filter use it. */
     val creator: EventCreator?,
+    /** Who the event is shown as organized by (the agency for an agency employee's event); null on old backends. */
+    val organizer: EventCreator? = null,
     val previousEventsFromSameOrigin: List<PreviousEvent>
-)
+) {
+    /** Organizer card (name, avatar, verified badge): the organizer, else the creator. */
+    val displayOrganizer: EventCreator? get() = organizer ?: creator
+}
 
 data class PreviousEvent(
     val id: Int,
@@ -71,9 +79,18 @@ data class EventModelAttributes(
     val hipsTo: Int?,
     val shoesSizeFrom: Int?,
     val shoesSizeTo: Int?,
+    val clothingSizeFrom: Int?,
+    val clothingSizeTo: Int?,
     val hairColors: List<String>,
     val hairLengths: List<String>,
     val eyeColors: List<String>,
-    val skinColors: List<String>,
-    val measuringSystem: String?
+    val measuringSystem: String?,
+    /** How the casting takes place: open_call, go_see_invite_only, online_self_tape, client_casting, agency_casting */
+    val selectionFormat: String? = null,
+    /** Target gender of the casting: female, male, non_binary, transgender_female, transgender_male, custom, other */
+    val targetGender: String? = null,
+    /** В форме выбрано «Все» — в деталях показываем одно слово «Все» вместо перечисления. */
+    val hairColorsAll: Boolean = false,
+    val hairLengthsAll: Boolean = false,
+    val eyeColorsAll: Boolean = false
 )

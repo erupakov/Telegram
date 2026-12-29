@@ -27,6 +27,9 @@ import org.telegram.divo.dal.dto.common.toEntity
 import org.telegram.divo.dal.dto.user.AddGalleryRequest
 import org.telegram.divo.dal.dto.user.AgencyModelsRequest
 import org.telegram.divo.dal.dto.user.ReportProfileRequest
+import org.telegram.divo.dal.dto.user.UserBlockRequest
+import org.telegram.divo.dal.dto.user.UserBlockedListRequest
+import org.telegram.divo.dal.dto.user.toBlockedUsers
 import org.telegram.divo.dal.dto.user.UpdateProfileRequest
 import org.telegram.divo.dal.dto.user.UpsertSocialNetworkRequest
 import org.telegram.divo.dal.dto.user.UserGalleryListRequest
@@ -42,6 +45,7 @@ import org.telegram.divo.entity.AgencyModels
 import org.telegram.divo.entity.AgencySearchModel
 import org.telegram.divo.entity.Appearances
 import org.telegram.divo.entity.Engagement
+import org.telegram.divo.entity.SavedProfile
 import org.telegram.divo.entity.UploadedFile
 import org.telegram.divo.entity.UserGalleryItem
 import org.telegram.divo.entity.UserGalleryList
@@ -201,8 +205,12 @@ class UserRepository(
     suspend fun updateProfile(
         userInfo: UserInfo
     ): DivoResult<UserInfo> = resultOf {
-        var resolvedCityId = userInfo.city?.id?.takeIf { it > 0 }
-        if (resolvedCityId == null && userInfo.city?.name?.isNotBlank() == true) {
+        // A city picked from the bundled list (no backend id yet) is sent by its GeoNames id:
+        // no name lookup through the geocoder
+        val city = userInfo.city
+        val geonamesCityId = if (city != null && city.id <= 0) city.geonamesId?.takeIf { it > 0 } else null
+        var resolvedCityId = city?.id?.takeIf { it > 0 }
+        if (geonamesCityId == null && resolvedCityId == null && userInfo.city?.name?.isNotBlank() == true) {
             try {
                 val geoResponse = DivoApi.geoService.searchByAddressName(userInfo.city.name)
                 resolvedCityId = geoResponse.data?.firstOrNull()?.city?.id
@@ -233,7 +241,8 @@ class UserRepository(
                 avatar = UuidContainerDto(userInfo.avatarUuid),
                 model = userInfo.model?.toDto(),
                 agency = userInfo.agency?.toDto(),
-                customer = userInfo.customer?.toDto()
+                customer = userInfo.customer?.toDto(),
+                geonamesCityId = geonamesCityId,
             )
         )
         val existingChannels = _currentUserCache.value?.channels ?: emptyList()
@@ -260,8 +269,13 @@ class UserRepository(
             apply()
         }
         
-        if (info.role != org.telegram.divo.entity.RoleType.UNKNOWN) {
-            DivoAnalytics.setUserProperty("user_role", info.role.value)
+        // §7.2: GA4 User-ID = внутренний id аккаунта; city_id — GeoNames id города профиля;
+        // user_role/role_category — ID роли онбординга (A1–E1), если он известен.
+        org.telegram.divo.analytics.AnalyticsUserProperties.setUserId(info.id)
+        org.telegram.divo.analytics.AnalyticsUserProperties.setCityId(info.city?.id)
+        org.telegram.divo.analytics.AnalyticsUserProperties.roleId?.let { roleId ->
+            DivoAnalytics.setUserProperty("user_role", roleId)
+            DivoAnalytics.setUserProperty("role_category", org.telegram.divo.analytics.AnalyticsUserProperties.roleCategory(roleId))
         }
         
         scope.launch {
@@ -396,6 +410,45 @@ class UserRepository(
         }
     }
 
+    /**
+     * Likes / unlikes one photo of [userId]'s gallery. The cache is updated right away (the viewer and
+     * the grid follow it) and reverted if the request fails.
+     */
+    suspend fun setGalleryItemLiked(userId: Int, itemId: Int, liked: Boolean): DivoResult<Unit> {
+        fun apply(isLiked: Boolean) = _galleryCache.update { cache ->
+            val existing = cache[userId] ?: return@update cache
+            cache + (userId to existing.copy(items = existing.items.map { item ->
+                if (item.id != itemId || item.isLikedByUser == isLiked) item
+                else item.copy(
+                    isLikedByUser = isLiked,
+                    likesCount = (item.likesCount + if (isLiked) 1 else -1).coerceAtLeast(0)
+                )
+            }))
+        }
+        apply(liked)
+        val request = org.telegram.divo.dal.dto.publication.LikeRequest(itemId)
+        val result = resultOf {
+            if (liked) service.likeGalleryItem(request) else service.unlikeGalleryItem(request)
+        }
+        if (result !is DivoResult.Success) apply(!liked)
+        return result
+    }
+
+    /** Reports a view of a gallery photo and bumps its cached counter; the counter is restored if the call fails. */
+    suspend fun markGalleryItemViewed(userId: Int, itemId: Int): DivoResult<Unit> {
+        fun apply(delta: Int) = _galleryCache.update { cache ->
+            val existing = cache[userId] ?: return@update cache
+            cache + (userId to existing.copy(items = existing.items.map { item ->
+                if (item.id != itemId) item
+                else item.copy(viewsCount = ((item.viewsCount ?: 0) + delta).coerceAtLeast(0))
+            }))
+        }
+        apply(1)
+        val result = resultOf { service.viewGalleryItem(org.telegram.divo.dal.dto.publication.LikeRequest(itemId)) }
+        if (result !is DivoResult.Success) apply(-1)
+        return result
+    }
+
     suspend fun deleteFromGallery(id: Int): DivoResult<Unit> = resultOf {
         service.deleteFromGallery(id)
         _currentUserCache.value?.id?.let { userId ->
@@ -465,6 +518,34 @@ class UserRepository(
         service.getAppearances().data.toEntity()
     }
 
+    suspend fun blockUser(userId: Int): DivoResult<Unit> = resultOf {
+        service.blockUser(UserBlockRequest(userId))
+    }
+
+    suspend fun unblockUser(userId: Int): DivoResult<Unit> = resultOf {
+        service.unblockUser(UserBlockRequest(userId))
+    }
+
+    suspend fun getBlockedUsers(
+        offset: Int = 0,
+        limit: Int = 20,
+    ): DivoResult<PaginatedResult<SavedProfile>> = resultOf {
+        service.getBlockedUsers(UserBlockedListRequest(offset, limit)).toBlockedUsers(offset, limit)
+    }
+
+    /** The backend has no per-user block flag, so look the user up in the blocked list. */
+    suspend fun isUserBlocked(userId: Int): DivoResult<Boolean> = resultOf {
+        val pageSize = 100
+        var offset = 0
+        var found = false
+        do {
+            val page = service.getBlockedUsers(UserBlockedListRequest(offset, pageSize)).toBlockedUsers(offset, pageSize)
+            found = page.items.any { it.id == userId }
+            offset += page.items.size
+        } while (!found && page.items.isNotEmpty() && offset < page.totalCount && offset < MAX_BLOCKED_LOOKUP)
+        found
+    }
+
     suspend fun reportProfile(userId: Int, reportKey: String): DivoResult<Unit> = resultOf {
         service.reportProfile(
             ReportProfileRequest(
@@ -477,6 +558,14 @@ class UserRepository(
     suspend fun getFeedReportTypes(): DivoResult<Map<String, String>> = resultOf {
         val data = DivoApi.dictionaryService.getFeedReportTypes().data
         data.associate { it.id to it.title }
+    }
+
+    /** Коды валют ISO 4217 из /dictionary/currencies (USD, EUR, RUB…). */
+    suspend fun getCurrencies(): DivoResult<List<String>> = resultOf {
+        DivoApi.dictionaryService.getCurrencies().data
+            .map { it.id.trim().uppercase() }
+            .filter { it.isNotEmpty() }
+            .distinct()
     }
 
     override fun didReceivedNotification(id: Int, account: Int, vararg args: Any?) {
@@ -501,3 +590,4 @@ class UserRepository(
     }
 }
 
+private const val MAX_BLOCKED_LOOKUP = 1000

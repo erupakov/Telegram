@@ -99,7 +99,7 @@ fun CreateEventScreenView(
     val scope = rememberCoroutineScope()
     val isActionEnabled = when (pagerState.currentPage) {
         0 -> state.isFirstPageValid
-        1 -> true
+        1 -> state.isSecondPageValid
         else -> state.isThirdPageValid
     }
 
@@ -163,8 +163,13 @@ fun CreateEventScreenView(
                             onAvatarSelected = { onIntent(Intent.OnAvatarSelected(it)) },
                             onEventDateChanged = { onIntent(Intent.OnEventDateChanged(it)) },
                             onEventTimeChanged = { onIntent(Intent.OnEventTimeChanged(it)) },
+                            onEventDateToChanged = { onIntent(Intent.OnEventDateToChanged(it)) },
+                            onEventTimeToChanged = { onIntent(Intent.OnEventTimeToChanged(it)) },
                             onCountriesChanged = { onIntent(Intent.OnCountriesChanged(it)) },
-                            onCitySelected = { onIntent(Intent.OnCitySelected(it)) }
+                            onCitySelected = { onIntent(Intent.OnCitySelected(it)) },
+                            onEventAddressChanged = { onIntent(Intent.OnEventAddressChanged(it)) },
+                            onDeadlineDateChanged = { onIntent(Intent.OnDeadlineDateChanged(it)) },
+                            onDeadlineTimeChanged = { onIntent(Intent.OnDeadlineTimeChanged(it)) }
                         )
                     }
                     1 -> {

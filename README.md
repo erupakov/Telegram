@@ -41,3 +41,7 @@ Security guidelines: https://core.telegram.org/mtproto/security_guidelines
 ### Localization
 
 We moved all translations to https://translations.telegram.org/en/android/. Please use it.
+
+### Build debug
+
+To build debug package use pull request from dev

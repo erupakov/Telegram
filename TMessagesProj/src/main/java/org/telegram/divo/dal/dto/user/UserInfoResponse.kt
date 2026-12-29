@@ -15,6 +15,7 @@ import org.telegram.divo.entity.Customer
 import org.telegram.divo.entity.Gender
 import org.telegram.divo.entity.Model
 import org.telegram.divo.entity.RoleType
+import org.telegram.divo.entity.Subrole
 import org.telegram.divo.entity.Statistic
 import org.telegram.divo.entity.UserInfo
 import org.telegram.divo.common.utils.AdditionalInfoKeys
@@ -42,17 +43,20 @@ class UserDataDto(
     @SerializedName("isRegistrationFinished") val isRegistrationFinished: Boolean,
     @SerializedName("model") val model: ModelDto?,
     @SerializedName("agency") val agency: AgencyDto?,
-    @SerializedName("statistic") val statistic: StatisticDto,
+    // Null for some profiles (e.g. a blocked user), so keep these nullable
+    @SerializedName("statistic") val statistic: StatisticDto?,
     @SerializedName("isFavorite") val isFavorite: Boolean,
     @SerializedName("isFollowed") val isFollowed: Boolean,
     @SerializedName("isLikedByUser") val isLikedByUser: Boolean?,
     @SerializedName("is_premium") val isPremium: Boolean,
     @SerializedName("isVerified") val isVerified: Boolean?,
     @SerializedName("userRatingStatus") val userRatingStatus: String?,
-    @SerializedName("userSocialNetworks") val userSocialNetworks: List<UserSocialNetworkDto>,
+    @SerializedName("userSocialNetworks") val userSocialNetworks: List<UserSocialNetworkDto>?,
     @SerializedName("customer") val customer: CustomerDto?,
     @SerializedName("agencyEmployee") val agencyEmployee: AgencyEmployeeDto?,
     @SerializedName("telegramId") val telegramId: Long?,
+    // Signed by teamgram in the link proof and stored by the backend; null until the user re-links after that
+    @SerializedName("telegramAccessHash") val telegramAccessHash: Long? = null,
     @SerializedName("additionalInfo") val additionalInfo: Map<String, Any?>? = null,
 )
 
@@ -168,8 +172,11 @@ fun UserDataDto.toEntity(channels: List<org.telegram.divo.entity.UserChannel> = 
     // phone), that data belongs to the old, deleted Telegram user and must not be used.
     val infoTgId = (info?.get(AdditionalInfoKeys.TELEGRAM_ID) as? Number)?.toLong()
     val isInfoTgDataActual = infoTgId == null || telegramId == null || infoTgId == telegramId
-    val resolvedTgAccessHash = (info?.get(AdditionalInfoKeys.TELEGRAM_ACCESS_HASH) as? Number)?.toLong()
-        ?.takeIf { isInfoTgDataActual }
+    // The backend value is preferred: it always belongs to the current telegramId. additionalInfo is written by the
+    // client at sign-up and, parsed into Map<String, Any>, may lose int64 precision (Gson reads numbers as Double)
+    val resolvedTgAccessHash = telegramAccessHash
+        ?: (info?.get(AdditionalInfoKeys.TELEGRAM_ACCESS_HASH) as? Number)?.toLong()
+            ?.takeIf { isInfoTgDataActual }
     val resolvedTgUsername = (info?.get(AdditionalInfoKeys.TELEGRAM_USERNAME) as? String)
         ?.takeIf { isInfoTgDataActual }
 
@@ -189,6 +196,9 @@ fun UserDataDto.toEntity(channels: List<org.telegram.divo.entity.UserChannel> = 
         role = roleEnum,
         subrole = subrole.orEmpty(),
         roleLabel = roleLabel.orEmpty(),
+        // Registrations before the backend stored new_face sub-roles have it only in additionalInfo
+        isAiCreator = subrole.equals(Subrole.AI_CREATOR, ignoreCase = true) ||
+            (info?.get(AdditionalInfoKeys.SUB_ROLE) as? String).equals(AdditionalInfoKeys.SUB_ROLE_AI_CREATOR, ignoreCase = true),
         measuringSystem = measuringSystem.orEmpty(),
         pushNotifications = pushNotifications,
         isRegistrationFinished = isRegistrationFinished,
@@ -196,7 +206,7 @@ fun UserDataDto.toEntity(channels: List<org.telegram.divo.entity.UserChannel> = 
         customer = resolvedCustomer,
         agency = resolvedAgency,
 //        agencyEmployee = agencyEmployee,
-        statistic = statistic.toEntity(),
+        statistic = statistic?.toEntity() ?: Statistic(),
         isFavorite = isFavorite,
         isFollowed = isFollowed,
         isLikedByUser = isLikedByUser ?: false,
@@ -206,7 +216,7 @@ fun UserDataDto.toEntity(channels: List<org.telegram.divo.entity.UserChannel> = 
         telegramId = telegramId,
         telegramAccessHash = resolvedTgAccessHash,
         telegramUsername = resolvedTgUsername,
-        userSocialNetworks = userSocialNetworks.toEntities(),
+        userSocialNetworks = userSocialNetworks.orEmpty().toEntities(),
         channels = channels
     )
 }

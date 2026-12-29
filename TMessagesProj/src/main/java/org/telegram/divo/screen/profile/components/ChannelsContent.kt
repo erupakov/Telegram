@@ -67,7 +67,15 @@ fun ChannelsContent(
     val inset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val bottomPadding = if (!showBackButton) 68.dp + inset else inset + 8.dp
 
-    if (channels.isEmpty()) {
+    // Only broadcast channels belong here: a channel's discussion group registered as a channel
+    // (or any other group) is hidden once Telegram tells us what kind of chat it is
+    val account = org.telegram.messenger.UserConfig.selectedAccount
+    var hiddenGroupIds by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(emptySet<Long>()) }
+    val visibleChannels = channels.filter {
+        it.telegramChatId !in hiddenGroupIds && !isGroupChat(MessagesController.getInstance(account).getChat(it.telegramChatId))
+    }
+
+    if (visibleChannels.isEmpty()) {
         EmptyChannels(
             isOwnProfile = isOwnProfile,
             isModel = isModel,
@@ -87,15 +95,16 @@ fun ChannelsContent(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(
-                items = channels,
+                items = visibleChannels,
                 key = { it.telegramChatId }
             ) { channel ->
                 ChannelItem(
                     channel = channel,
                     isEvent = isEvent,
                     isRefreshing = isRefreshing,
+                    onResolvedAsGroup = { hiddenGroupIds = hiddenGroupIds + channel.telegramChatId },
                     onClicked = { 
-                        val link = channel.inviteLink ?: "https://t.me/${channel.username}"
+                        val link = channel.inviteLink ?: "https://t.divo.global/${channel.username}"
                         org.telegram.messenger.browser.Browser.openUrl(context, link)
                     }
                 )
@@ -109,6 +118,7 @@ private fun ChannelItem(
     channel: org.telegram.divo.entity.UserChannel,
     isEvent: Boolean,
     isRefreshing: Boolean = false,
+    onResolvedAsGroup: () -> Unit = {},
     onClicked: () -> Unit,
 ) {
     val account = org.telegram.messenger.UserConfig.selectedAccount
@@ -212,6 +222,10 @@ private fun ChannelItem(
         } else if (initialChatFull == null) {
             MessagesController.getInstance(account).loadFullChat(channel.telegramChatId, 0, true)
         }
+    }
+
+    androidx.compose.runtime.LaunchedEffect(chatObject) {
+        if (isGroupChat(chatObject)) onResolvedAsGroup()
     }
 
     val displayFollowers = LocaleController.formatPluralStringSpaced("Followers", chatParticipants)
@@ -321,7 +335,7 @@ private fun ChannelItem(
             UIButton(
                 modifier = Modifier
                     .height(32.dp),
-                text = "Apply",
+                text = stringResource(R.string.RequestToJoinChannel),
                 textStyle = AppTheme.typography.textButton.copy(
                     fontSize = 14.sp
                 ),
@@ -361,6 +375,7 @@ private fun EmptyChannels(
 
         Column(
             modifier = Modifier
+                .fillMaxWidth()
                 .offset(y = currentOffset),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -395,17 +410,23 @@ private fun EmptyChannels(
                 lineHeight = 18.sp,
                 textAlign = TextAlign.Center,
             )
-        }
-
-        if (isOwnProfile) {
-            UIButton(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = bottomPadding + 8.dp)
-                    .align(Alignment.BottomCenter),
-                text = stringResource(R.string.CreateNewChannel),
-                onClick = onClick
-            )
+            if (isOwnProfile) {
+                // Right under the text: pinned to the bottom of the page it sat below the screen
+                // edge until the profile header was scrolled away
+                Spacer(modifier = Modifier.height(20.dp))
+                UIButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = stringResource(R.string.CreateNewChannel),
+                    onClick = onClick
+                )
+            }
         }
     }
+}
+
+/** True for a basic group or supergroup (e.g. a channel's discussion group), false for a channel or unknown chat. */
+private fun isGroupChat(chat: org.telegram.tgnet.TLObject?): Boolean = when (chat) {
+    is TLRPC.Chat -> !org.telegram.messenger.ChatObject.isChannel(chat) || chat.megagroup
+    is TLRPC.ChatInvite -> chat.chat?.let { isGroupChat(it) } ?: !chat.broadcast
+    else -> false
 }
